@@ -5,12 +5,27 @@
 <p align="center"><img src="https://img.shields.io/badge/network-Base%20Sepolia-ff2f00" alt="Network: Base Sepolia"> <img src="https://img.shields.io/badge/tests-215%20vitest%20%C2%B7%2045%20forge-181818" alt="Tests: 215 vitest, 45 forge"> <img src="https://img.shields.io/badge/licence-MIT-181818" alt="Licence: MIT"></p>
 
 <p align="center"><b>Share-equivalent prices for B20 tokenized stocks on Base, as a feed your contract already knows how to read.</b> · <i>Harga setara saham untuk token saham B20 di Base, dalam bentuk suapan yang kontrak anda sudah tahu baca.</i><br>
-<a href="https://sharefeed.sasateguh.com"><b>live demo</b></a> · <a href="#run-it">Run it</a> · <a href="#tests-and-evidence">Tests and evidence</a> · <a href="#limits">Limits</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
+<a href="https://sharefeed.sasateguh.com"><b>live demo</b></a> · <a href="evidence/video/sharefeed-demo.mp4">▶︎ video, 84 s</a> · <a href="#run-it">Run it</a> · <a href="#tests-and-evidence">Tests and evidence</a> · <a href="#limits">Limits</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
-<p align="center">On 20 Nov 2026 the SNDKc multiplier went from 1 to 8 and the Coinbase SNDK feed moved × 0.933, not × 0.125: the feed prices one token, so one share costs the answer ÷ 8.</p>
+On 20 Nov 2026 the SNDKc multiplier went from 1 to 8 and the Coinbase SNDK feed moved × 0.933, not × 0.125: the feed prices one token, so one share costs the answer ÷ 8. Built for Stocks Maxxing Season on Base, Programmable Stock Markets track.
 
 <p align="center"><img src="evidence/shots/live-webkit-iphone13-en.jpg" width="300" alt="The live Sharefeed site on an iPhone 13 (WebKit), reading SNDKc from Base mainnet: token price, multiplier 8 and the share-equivalent price"> <img src="evidence/shots/webkit-iphone13-en-dark.jpg" width="300" alt="The Sharefeed demo in dark mode on an iPhone 13: token picker, scheduled-change warning and the TWAP chart across the 1 to 8 change"></p>
+
+## Judges in 2 minutes
+
+- **Watch:** [demo video, 84 s, captioned, no sound](evidence/video/sharefeed-demo.mp4): the live site reading Base mainnet, the TWAP
+  across the SNDKc 1 → 8 split, and real `cast call`s on the Base Sepolia contracts.
+- **Try:** [sharefeed.sasateguh.com](https://sharefeed.sasateguh.com): pick a token; every number is read from Base mainnet in
+  your browser.
+- **Check on chain:** [ShareFeed SNDKc on Blockscout](https://base-sepolia.blockscout.com/address/0x83d4d839d3cba3d66c86ed38a18aca291e87be3a)
+  and the two `cast call` lines under [Live contracts](#live-contracts-base-sepolia-chain-84532).
+- **Run the tests:** `pnpm install && pnpm test && (cd contracts && forge test)`, see [Run it](#run-it).
+- **What is new here:** `Ravenium22/erc8056-toolkit` and `lopeselio/base-stocks` give the ERC-8056 interface, a pending-change
+  rule and the feed list. Sharefeed adds the measured answer that the Coinbase feeds price one token, a drop-in
+  AggregatorV3 that divides by the live multiplier, a guard for the hours before a scheduled change, and a TWAP that
+  stays continuous across a split.
+- **For agents:** a [read-only Bankr skill file](content/bankr/sharefeed/SKILL.md).
 
 ## The problem
 

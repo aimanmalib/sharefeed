@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:07,102
+Coinbase B20 tokenized stocks on Base count tokens. A multiplier says how many shares one token is.
+
+2
+00:00:07,102 --> 00:00:14,113
+On 20 Nov the SNDKc multiplier went from 1 to 8. The price feed prices one token, so one share = price ÷ 8.
+
+3
+00:00:14,113 --> 00:00:23,421
+Live from Base mainnet, in your browser: token price, multiplier, share-equivalent price.
+
+4
+00:00:23,421 --> 00:00:30,692
+NVDAc sits a little above 1 after dividends. Any scheduled change shows here before it applies.
+
+5
+00:00:30,692 --> 00:00:39,733
+Across the 1 → 8 split, a naive share TWAP blends old and new shares. Sharefeed averages in today's shares.
+
+6
+00:00:39,733 --> 00:00:47,765
+ShareFeed on Base Sepolia speaks AggregatorV3: swap the feed address, keep your code.
+
+7
+00:00:47,765 --> 00:00:58,834
+Real calls: ShareFeed answer = mirrored token price ÷ 8. pendingAction() warns before the replay split.
+
+8
+00:00:58,834 --> 00:01:05,866
+Solidity and a TypeScript SDK share one test-vector file. Stale or non-positive prices revert by name.
+
+9
+00:01:05,866 --> 00:01:11,898
+No trading, no token, no transfers. Read-only on mainnet; testnet contracts only.
+
+10
+00:01:11,898 --> 00:01:17,927
+sharefeed.sasateguh.com · github.com/aimanmalib/sharefeed

@@ -5,12 +5,26 @@
 <p align="center"><img src="https://img.shields.io/badge/rangkaian-Base%20Sepolia-ff2f00" alt="Rangkaian: Base Sepolia"> <img src="https://img.shields.io/badge/ujian-215%20vitest%20%C2%B7%2045%20forge-181818" alt="Ujian: 215 vitest, 45 forge"> <img src="https://img.shields.io/badge/lesen-MIT-181818" alt="Lesen: MIT"></p>
 
 <p align="center"><b>Harga setara saham untuk token saham B20 di Base, dalam bentuk suapan yang kontrak anda sudah tahu baca.</b> · <i>Share-equivalent prices for B20 tokenized stocks on Base.</i><br>
-<a href="https://sharefeed.sasateguh.com/ms/"><b>demo hidup</b></a> · <a href="#cara-jalankan">Cara jalankan</a> · <a href="#ujian-dan-bukti">Ujian dan bukti</a> · <a href="#had">Had</a> · <a href="README.md">English</a><br>
+<a href="https://sharefeed.sasateguh.com/ms/"><b>demo hidup</b></a> · <a href="evidence/video/sharefeed-demo.mp4">▶︎ video, 84 s</a> · <a href="#cara-jalankan">Cara jalankan</a> · <a href="#ujian-dan-bukti">Ujian dan bukti</a> · <a href="#had">Had</a> · <a href="README.md">English</a><br>
 Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
-<p align="center">Pada 20 Nov 2026 multiplier SNDKc bertukar dari 1 ke 8 dan suapan Coinbase SNDK bergerak × 0.933, bukan × 0.125: suapan itu menilai satu token, jadi satu saham berharga jawapan ÷ 8.</p>
+Pada 20 Nov 2026 multiplier SNDKc bertukar dari 1 ke 8 dan suapan Coinbase SNDK bergerak × 0.933, bukan × 0.125: suapan itu menilai satu token, jadi satu saham berharga jawapan ÷ 8. Dibina untuk Stocks Maxxing Season di Base, trek Programmable Stock Markets.
 
 <p align="center"><img src="evidence/shots/live-webkit-iphone13-ms.jpg" width="300" alt="Laman Sharefeed hidup dalam Bahasa Melayu pada iPhone 13 (WebKit), membaca SNDKc dari Base mainnet"> <img src="evidence/shots/webkit-iphone13-ms-dark.jpg" width="300" alt="Demo Sharefeed mod gelap dalam Bahasa Melayu pada iPhone 13"></p>
+
+## Untuk juri, 2 minit
+
+- **Tonton:** [video demo, 84 s, berkapsyen EN, tanpa bunyi](evidence/video/sharefeed-demo.mp4): laman hidup membaca Base mainnet, TWAP merentas
+  pecahan SNDKc 1 → 8, dan `cast call` sebenar pada kontrak Base Sepolia.
+- **Cuba:** [sharefeed.sasateguh.com/ms/](https://sharefeed.sasateguh.com/ms/): pilih token; setiap nombor dibaca dari Base
+  mainnet dalam pelayar anda.
+- **Semak di rantaian:** [ShareFeed SNDKc di Blockscout](https://base-sepolia.blockscout.com/address/0x83d4d839d3cba3d66c86ed38a18aca291e87be3a).
+- **Jalankan ujian:** `pnpm install && pnpm test && (cd contracts && forge test)`.
+- **Apa yang baharu:** `Ravenium22/erc8056-toolkit` dan `lopeselio/base-stocks` memberi antara muka ERC-8056, peraturan
+  perubahan menunggu dan senarai suapan. Sharefeed menambah jawapan terukur bahawa suapan Coinbase menilai satu token,
+  AggregatorV3 sedia pasang yang membahagi dengan multiplier semasa, pengawal untuk jam sebelum perubahan berjadual,
+  dan TWAP yang selanjar merentas pecahan saham.
+- **Untuk ejen:** [fail skill Bankr baca-sahaja](content/bankr/sharefeed/SKILL.md).
 
 ## Masalah
 

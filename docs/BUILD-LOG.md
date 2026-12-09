@@ -100,3 +100,12 @@
   `aimanmalib/sharefeed-old-history-20261209` (private, archived); new private `aimanmalib/sharefeed` holds only the
   rewritten history (`ls-remote` = `aac0ce4`), added back to the Depot CI app. On the new repo `commits/c80492dc`,
   `commits/c6127cd`, `commits/dca059c…` = 422 "No commit found"; `git/trees/dca059c…` = "Invalid object requested".
+- 2026-12-10 02:15 — P7 submission package (ADR 0012). `docs/hantar/HANTAR.md` (every form field), `POS-HANTAR.md`
+  (257 chars, `entri.py pos semak` LULUS), `content/bankr/sharefeed/SKILL.md`. Honest count at Base Sepolia block 69,579,191:
+  `checkpoint()` callers outside the project = 0 (all 5 txs to the TWAP contracts came from the 2 project wallets).
+  Video: cast calls at block 69,579,808 (MockFeed SNDKc 74,412,540,000 → ShareFeed 9,301,567,500 = ÷ 8; replay
+  `pendingAction` = true, 1e18 → 8e18); live site recorded 1920 × 1080, encoded on the kolam pool (`berat --resepi ffmpeg`,
+  82 s): 83.6 s, H.264 + mov_text subtitles, no audio, 4.1 MB. First take had no captions (site CSP blocked the overlay
+  styles) → `bypassCSP`; second take: TWAP caption did not match the chart and the terminal overflowed → fixed. Entry:
+  `entri.py repo-lain … tambah ~/sharefeed` + `trek-projek … Programmable ~/sharefeed` rc 0. `gilap readme --profil kod`
+  LULUS ⚠1 (no community files).

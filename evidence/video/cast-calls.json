@@ -1,0 +1,33 @@
+{
+  "network": "base-sepolia",
+  "chainId": 84532,
+  "rpc": "https://sepolia.base.org",
+  "block": 69579808,
+  "readAt": "2026-12-09T17:37:17Z",
+  "calls": [
+    {
+      "label": "ShareFeed SNDKc",
+      "address": "0x83d4d839d3cba3d66c86ed38a18aca291e87be3a",
+      "sig": "description()(string)",
+      "output": "\"SNDKc share-equivalent (Sharefeed)\""
+    },
+    {
+      "label": "MockFeed SNDKc (token price mirrored from mainnet)",
+      "address": "0x4006ae1707f0f73309a4a57fdaba6f2ecf5d6204",
+      "sig": "latestRoundData()(uint80,int256,uint256,uint256,uint80)",
+      "output": "3\n74412540000 [7.441e10]\n1796832634 [1.796e9]\n1796832634 [1.796e9]\n3"
+    },
+    {
+      "label": "ShareFeed SNDKc",
+      "address": "0x83d4d839d3cba3d66c86ed38a18aca291e87be3a",
+      "sig": "latestRoundData()(uint80,int256,uint256,uint256,uint80)",
+      "output": "3\n9301567500 [9.301e9]\n1796832634 [1.796e9]\n1796832634 [1.796e9]\n3"
+    },
+    {
+      "label": "ShareFeed SNDKc replay",
+      "address": "0xfc4ec10d2b9103df0bcc8d593cf4dfdbee88cc59",
+      "sig": "pendingAction()(bool,uint256,uint256,uint256,uint256)",
+      "output": "true\n1000000000000000000 [1e18]\n8000000000000000000 [8e18]\n1797004107 [1.797e9]\n166277 [1.662e5]"
+    }
+  ]
+}

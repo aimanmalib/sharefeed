@@ -1,0 +1,90 @@
+{
+  "$comment": "Demo video (P7). scripts/video/record-demo.mjs records the LIVE site plus a terminal scene of real cast calls, with these captions burned in and written to .vtt/.srt. Change captions, timings or calls here, not in code. Captions only: no voice track (no cloned voice in entry videos). holdMs = time a scene stays on screen after its action. scroll = CSS selector scrolled into view; pick = token button clicked in #picker; terminal = the recorded cast calls scene; end = closing card. captionTop = caption at the top of the screen (when the scene's content sits at the bottom).",
+  "url": "https://sharefeed.sasateguh.com/",
+  "width": 1920,
+  "height": 1080,
+  "durationMinS": 60,
+  "durationMaxS": 120,
+  "caption": {
+    "fontPx": 36,
+    "maxWidthPx": 1500
+  },
+  "rpc": "https://sepolia.base.org",
+  "castCalls": [
+    {
+      "label": "ShareFeed SNDKc",
+      "address": "0x83d4d839d3cba3d66c86ed38a18aca291e87be3a",
+      "sig": "description()(string)"
+    },
+    {
+      "label": "MockFeed SNDKc (token price mirrored from mainnet)",
+      "address": "0x4006ae1707f0f73309a4a57fdaba6f2ecf5d6204",
+      "sig": "latestRoundData()(uint80,int256,uint256,uint256,uint80)"
+    },
+    {
+      "label": "ShareFeed SNDKc",
+      "address": "0x83d4d839d3cba3d66c86ed38a18aca291e87be3a",
+      "sig": "latestRoundData()(uint80,int256,uint256,uint256,uint80)"
+    },
+    {
+      "label": "ShareFeed SNDKc replay",
+      "address": "0xfc4ec10d2b9103df0bcc8d593cf4dfdbee88cc59",
+      "sig": "pendingAction()(bool,uint256,uint256,uint256,uint256)"
+    }
+  ],
+  "scenes": [
+    {
+      "scroll": "body",
+      "holdMs": 7000,
+      "caption": "Coinbase B20 tokenized stocks on Base count tokens. A multiplier says how many shares one token is."
+    },
+    {
+      "scroll": "body",
+      "holdMs": 7000,
+      "caption": "On 20 Nov the SNDKc multiplier went from 1 to 8. The price feed prices one token, so one share = price ÷ 8."
+    },
+    {
+      "scroll": "#try",
+      "pick": "SNDKc",
+      "holdMs": 8000,
+      "caption": "Live from Base mainnet, in your browser: token price, multiplier, share-equivalent price."
+    },
+    {
+      "scroll": "#try",
+      "pick": "NVDAc",
+      "holdMs": 6000,
+      "caption": "NVDAc sits a little above 1 after dividends. Any scheduled change shows here before it applies."
+    },
+    {
+      "scroll": "#twap",
+      "holdMs": 9000,
+      "caption": "Across the 1 → 8 split, a naive share TWAP blends old and new shares. Sharefeed averages in today's shares."
+    },
+    {
+      "scroll": "#sepolia",
+      "holdMs": 8000,
+      "caption": "ShareFeed on Base Sepolia speaks AggregatorV3: swap the feed address, keep your code."
+    },
+    {
+      "terminal": true,
+      "holdMs": 11000,
+      "caption": "Real calls: ShareFeed answer = mirrored token price ÷ 8. pendingAction() warns before the replay split."
+    },
+    {
+      "scroll": "#build",
+      "holdMs": 7000,
+      "caption": "Solidity and a TypeScript SDK share one test-vector file. Stale or non-positive prices revert by name."
+    },
+    {
+      "scroll": "#not",
+      "holdMs": 6000,
+      "caption": "No trading, no token, no transfers. Read-only on mainnet; testnet contracts only.",
+      "captionTop": true
+    },
+    {
+      "end": true,
+      "holdMs": 6000,
+      "caption": "sharefeed.sasateguh.com · github.com/aimanmalib/sharefeed"
+    }
+  ]
+}
