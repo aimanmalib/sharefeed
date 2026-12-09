@@ -95,3 +95,8 @@
   running image keeps its old tag name. Depot gate on the same tree: vitest 215, forge 45, coverage 100 %, Playwright 12.
   Jury README (EN) + `README.ms.md` written; `gilap readme --profil kod` rc 0 with ⚠2 named: no community files
   (CONTRIBUTING / CODE_OF_CONDUCT / issue templates) and no GitHub repo description (set at the publishing step, P7).
+- 2026-12-10 01:30 — Fresh GitHub repo (ADR 0011). GitHub still served the pre-rewrite commits after the force-push
+  (`commits/c80492dc` answered, tree `dca059c` listed `CLAUDE.md`). Old repo renamed to
+  `aimanmalib/sharefeed-old-history-20261209` (private, archived); new private `aimanmalib/sharefeed` holds only the
+  rewritten history (`ls-remote` = `aac0ce4`), added back to the Depot CI app. On the new repo `commits/c80492dc`,
+  `commits/c6127cd`, `commits/dca059c…` = 422 "No commit found"; `git/trees/dca059c…` = "Invalid object requested".
