@@ -83,3 +83,8 @@
   BM page at `/ms/`, EN + BM preview cards (real first screen, 86 / 92 KB), robots + sitemap. DNS A record
   `sharefeed.sasateguh.com` proxied via `cf-dns.py` (dig @1.1.1.1 = Cloudflare). Progress post draft
   `docs/bip/02` passes `entri.py pos semak`.
+- 2026-12-10 01:05 — P6 live. Deploy `cdc8ed7-202612091657`, then `e06d350-202612091659`; `--rollback` put
+  `cdc8ed7` back (/ 200, /ms/ 200, holder = e06d350), a second `--rollback` returned to `e06d350` (both 200).
+  `~/bin/meta-awam https://sharefeed.sasateguh.com/` rc 0 (og:image 86 KB; /ms/ 91 KB). Live WebKit iPhone 13:
+  EN + BM read Base mainnet under the CSP (SNDKc 734.17 ÷ 8 = 91.77, block 68,225,652), console clean, no overflow
+  (`evidence/shots/live-webkit-iphone13-{en,ms}.jpg`). `/ms` → 301 `/ms/`; HTML `no-cache, no-transform`, gzip.
