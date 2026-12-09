@@ -12,3 +12,4 @@
   on mainnet.base.org, 0 × 429. publicnode 403 on old `eth_getLogs` → drpc first.
 - 2026-12-09 20:25 — Sabotage: `isChangePending` → `newUIMultiplier !== 0n` makes `tests/evidence-p1.test.ts` pending-rule test
   fail (1 failed / 7 passed); restored.
+- 2026-12-09 20:35 — Depot gate run `4xkt1cp0l8` (log `l5gqcbb5pp`) on P1: vitest 32, forge 5, coverage 100 %, PASS.
