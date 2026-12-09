@@ -88,3 +88,10 @@
   `~/bin/meta-awam https://sharefeed.sasateguh.com/` rc 0 (og:image 86 KB; /ms/ 91 KB). Live WebKit iPhone 13:
   EN + BM read Base mainnet under the CSP (SNDKc 734.17 ÷ 8 = 91.77, block 68,225,652), console clean, no overflow
   (`evidence/shots/live-webkit-iphone13-{en,ms}.jpg`). `/ms` → 301 `/ms/`; HTML `no-cache, no-transform`, gzip.
+- 2026-12-10 01:20 — P19b internal notes out of history (ADR 0010). Commits that touched `CLAUDE.md` or `docs/PELAN-*.md`
+  (old SHAs): 1358745 c6127cd 028af04 87fb7d2 230e07f 8c440fb 9b0d277 32f7ab7 15f163f f4317ea. `git filter-repo` on a temp
+  mirror: 24 → 21 commits, HEAD tree diff vs old HEAD empty, `git log HEAD -- CLAUDE.md 'docs/PELAN-*.md'` empty.
+  Force-pushed with lease to GitHub + local mirror: old HEAD `c80492d` → new `3ccb5b1` (`e06d350` → `b33293c`); the
+  running image keeps its old tag name. Depot gate on the same tree: vitest 215, forge 45, coverage 100 %, Playwright 12.
+  Jury README (EN) + `README.ms.md` written; `gilap readme --profil kod` rc 0 with ⚠2 named: no community files
+  (CONTRIBUTING / CODE_OF_CONDUCT / issue templates) and no GitHub repo description (set at the publishing step, P7).

@@ -1,0 +1,72 @@
+<p align="center"><img src="apps/web/public/logo.svg" width="112" height="112" alt="Sharefeed"></p>
+
+<h1 align="center">Sharefeed</h1>
+
+<p align="center"><img src="https://img.shields.io/badge/rangkaian-Base%20Sepolia-ff2f00" alt="Rangkaian: Base Sepolia"> <img src="https://img.shields.io/badge/ujian-215%20vitest%20%C2%B7%2045%20forge-181818" alt="Ujian: 215 vitest, 45 forge"> <img src="https://img.shields.io/badge/lesen-MIT-181818" alt="Lesen: MIT"></p>
+
+<p align="center"><b>Harga setara saham untuk token saham B20 di Base, dalam bentuk suapan yang kontrak anda sudah tahu baca.</b> · <i>Share-equivalent prices for B20 tokenized stocks on Base.</i><br>
+<a href="https://sharefeed.sasateguh.com/ms/"><b>demo hidup</b></a> · <a href="#cara-jalankan">Cara jalankan</a> · <a href="#ujian-dan-bukti">Ujian dan bukti</a> · <a href="#had">Had</a> · <a href="README.md">English</a><br>
+Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
+
+<p align="center">Pada 20 Nov 2026 multiplier SNDKc bertukar dari 1 ke 8 dan suapan Coinbase SNDK bergerak × 0.933, bukan × 0.125: suapan itu menilai satu token, jadi satu saham berharga jawapan ÷ 8.</p>
+
+<p align="center"><img src="evidence/shots/live-webkit-iphone13-ms.jpg" width="300" alt="Laman Sharefeed hidup dalam Bahasa Melayu pada iPhone 13 (WebKit), membaca SNDKc dari Base mainnet"> <img src="evidence/shots/webkit-iphone13-ms-dark.jpg" width="300" alt="Demo Sharefeed mod gelap dalam Bahasa Melayu pada iPhone 13"></p>
+
+## Masalah
+
+Token B20 Coinbase di Base ialah saham bertoken yang mengikut ERC-8056. Bakinya dikira dalam token, dan multiplier
+(`uiMultiplier()`, 18 perpuluhan) menyatakan berapa saham yang diwakili satu token. Multiplier bermula pada 1 dan berubah
+bila penerbit menyalurkan dividen atau pecahan saham. SNDKc kini 8; NVDAc, JNJc dan PMc sedikit melebihi 1 selepas dividen.
+
+Kontrak yang menganggap harga token sebagai harga saham akan tersasar sebanyak multiplier itu, dan selepas pecahan
+saham ia tersasar 8 kali sekelip mata. Purata harga mengikut masa (TWAP) juga rosak kerana mencampurkan harga dalam
+unit saham lama dan baharu. Perubahan berjadual pula berkuat kuasa ikut masa sahaja: pada SNDKc, blok pertama pada
+`effectiveAt` membaca multiplier baharu tanpa sebarang log, jadi kontrak yang menunggu acara tidak akan nampak.
+
+## Apa Sharefeed buat
+
+- **`ShareFeed` (Solidity):** satu kontrak setiap token. `latestRoundData()` = `jawapan × 1e18 / uiMultiplier` (bundar ke
+  bawah) dalam antara muka `AggregatorV3Interface` Chainlink, jadi integrasi sedia ada hanya menukar alamat suapan.
+  Harga basi, harga ≤ 0 dan multiplier sifar = revert bernama. `pendingAction()` memberitahu perubahan berjadual;
+  `assertNoActionWithin(window)` membolehkan protokol menolak kedudukan baharu sebelum perubahan.
+- **`ShareTwap` (Solidity):** mengumpul harga TOKEN mengikut masa dan menukar dengan multiplier semasa, jadi tetingkap
+  yang merentas perubahan 1 → 8 memberi purata terlaras dalam unit saham semasa.
+- **`@sharefeed/sdk` (TypeScript, viem):** peraturan dan pembundaran yang sama di luar rantaian, diuji dengan fail vektor
+  yang sama dengan kontrak (`evidence/vectors.json`).
+
+Laman demo membaca Base mainnet terus dari pelayar anda (baca sahaja) dan kontrak Sharefeed di Base Sepolia. Pelawat boleh
+memanggil `checkpoint()` dari dompet sendiri jika mahu; tiada relayer dan tiada ganjaran.
+
+Bukti suapan per token, blok dan transaksi: [nota kajian](docs/RESEARCH.md) (Inggeris) dan
+[ADR 0002](docs/decisions/0002-feed-is-per-token.md). Alamat kontrak Sepolia: [deployments/base-sepolia.json](deployments/base-sepolia.json)
+dan jadual dalam [README Inggeris](README.md#live-contracts-base-sepolia-chain-84532).
+
+## Cara jalankan
+
+Perlu Node 22, pnpm dan Foundry.
+
+```sh
+git clone --recurse-submodules https://github.com/aimanmalib/sharefeed.git && cd sharefeed
+pnpm install
+pnpm test                          # vitest
+(cd contracts && forge test)       # Solidity
+pnpm --filter @sharefeed/web dev   # laman demo di http://localhost:5173
+```
+
+Semua nilai yang boleh berubah ada dalam `config/`, termasuk setiap baris teks laman (`config/i18n/ms.json`).
+
+## Ujian dan bukti
+
+Larian gerbang terkini di Depot CI: vitest 215 ujian lulus, forge 45 ujian lulus, liputan baris `contracts/src` 100 %,
+Playwright 12 lulus (WebKit iPhone 13, WebKit 320 px, Chromium 1440).
+
+## Had
+
+- Testnet sahaja; Base mainnet hanya dibaca. Token dan suapan Sepolia ialah tiruan yang dikemas kini dompet cermin
+  projek (kerja projek, tidak dikira penggunaan).
+- `getRoundData()` untuk pusingan lama revert. `ShareTwap` tiada keeper. Belum diaudit. Tiada dagangan atau pemindahan token.
+- Tidak rasmi: projek bebas tanpa kaitan dengan Base, Coinbase, Bankr atau mana-mana penerbit.
+
+## Lesen
+
+MIT. Lihat [LICENSE](LICENSE) dan [NOTICE](NOTICE).
