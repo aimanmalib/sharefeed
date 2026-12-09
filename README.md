@@ -8,7 +8,9 @@
 <a href="https://sharefeed.sasateguh.com"><b>live demo</b></a> · <a href="evidence/video/sharefeed-demo.mp4">▶︎ video, 84 s</a> · <a href="#run-it">Run it</a> · <a href="#tests-and-evidence">Tests and evidence</a> · <a href="#limits">Limits</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
-On 20 Nov 2026 the SNDKc multiplier went from 1 to 8 and the Coinbase SNDK feed moved × 0.933, not × 0.125: the feed prices one token, so one share costs the answer ÷ 8. Built for Stocks Maxxing Season on Base, Programmable Stock Markets track.
+On 20 Nov 2026 the SNDKc multiplier went from 1 to 8 and the Coinbase SNDK feed moved × 0.933, not × 0.125: the feed prices one token, so one share costs the answer ÷ 8.
+
+Built for Stocks Maxxing Season on Base, Programmable Stock Markets track.
 
 <p align="center"><img src="evidence/shots/live-webkit-iphone13-en.jpg" width="300" alt="The live Sharefeed site on an iPhone 13 (WebKit), reading SNDKc from Base mainnet: token price, multiplier 8 and the share-equivalent price"> <img src="evidence/shots/webkit-iphone13-en-dark.jpg" width="300" alt="The Sharefeed demo in dark mode on an iPhone 13: token picker, scheduled-change warning and the TWAP chart across the 1 to 8 change"></p>
 

@@ -8,7 +8,9 @@
 <a href="https://sharefeed.sasateguh.com/ms/"><b>demo hidup</b></a> · <a href="evidence/video/sharefeed-demo.mp4">▶︎ video, 84 s</a> · <a href="#cara-jalankan">Cara jalankan</a> · <a href="#ujian-dan-bukti">Ujian dan bukti</a> · <a href="#had">Had</a> · <a href="README.md">English</a><br>
 Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
-Pada 20 Nov 2026 multiplier SNDKc bertukar dari 1 ke 8 dan suapan Coinbase SNDK bergerak × 0.933, bukan × 0.125: suapan itu menilai satu token, jadi satu saham berharga jawapan ÷ 8. Dibina untuk Stocks Maxxing Season di Base, trek Programmable Stock Markets.
+Pada 20 Nov 2026 multiplier SNDKc bertukar dari 1 ke 8 dan suapan Coinbase SNDK bergerak × 0.933, bukan × 0.125: suapan itu menilai satu token, jadi satu saham berharga jawapan ÷ 8.
+
+Dibina untuk Stocks Maxxing Season di Base, trek Programmable Stock Markets.
 
 <p align="center"><img src="evidence/shots/live-webkit-iphone13-ms.jpg" width="300" alt="Laman Sharefeed hidup dalam Bahasa Melayu pada iPhone 13 (WebKit), membaca SNDKc dari Base mainnet"> <img src="evidence/shots/webkit-iphone13-ms-dark.jpg" width="300" alt="Demo Sharefeed mod gelap dalam Bahasa Melayu pada iPhone 13"></p>
 
