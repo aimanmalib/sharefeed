@@ -19,3 +19,8 @@ docs/PELAN-*.md
 test-results/
 playwright-report/
 .playwright-result.json
+
+# Host values and deploy tags stay on the host
+deploy/hos.env
+deploy/CURRENT_TAG
+deploy/PREVIOUS_TAG

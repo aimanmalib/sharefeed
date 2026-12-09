@@ -1,0 +1,34 @@
+# Route for the public host name to the sharefeed-web container. deploy/deploy.sh fills the @…@ values from deploy/hos.env
+# and copies the result into the proxy's dynamic configuration folder. HTML leaves nginx gzipped with
+# `Cache-Control: no-transform`, so the CDN in front passes it as is; `compress` covers anything nginx left plain.
+# Plain http redirects to https.
+http:
+  routers:
+    sharefeed:
+      entryPoints: [https]
+      rule: Host(`@DOMAIN@`)
+      service: sharefeed-svc
+      middlewares: [sharefeed-compress]
+      tls:
+        certResolver: @CERT_RESOLVER@
+      priority: 100
+    sharefeed-http:
+      entryPoints: [http]
+      rule: Host(`@DOMAIN@`)
+      service: sharefeed-svc
+      middlewares: [sharefeed-https]
+      priority: 100
+  middlewares:
+    sharefeed-compress:
+      compress:
+        minResponseBodyBytes: 256
+        excludedContentTypes: [image/jpeg, font/woff2]
+    sharefeed-https:
+      redirectScheme:
+        scheme: https
+        permanent: true
+  services:
+    sharefeed-svc:
+      loadBalancer:
+        servers:
+          - url: http://sharefeed-web:8080

@@ -1,19 +1,36 @@
 <!doctype html>
-<html lang="en">
+<html lang="%SF_LANG%">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sharefeed — share-equivalent prices for tokenized stocks</title>
-<meta name="description" content="A standard price feed that divides a B20 stock token's price by its multiplier, warns before scheduled multiplier changes, and keeps a TWAP that does not jump on splits.">
+<title>%SF_TITLE%</title>
+<meta name="description" content="%SF_DESC%">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fffcf6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1010" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="Sharefeed — share-equivalent prices for tokenized stocks">
-<meta property="og:description" content="Token price ÷ multiplier as a standard price feed, with warnings before multiplier changes and a TWAP that stays continuous across them.">
+<link rel="canonical" href="%SF_URL%">
+<link rel="alternate" hreflang="en" href="%SF_URL_EN%">
+<link rel="alternate" hreflang="ms" href="%SF_URL_MS%">
+<link rel="alternate" hreflang="x-default" href="%SF_URL_EN%">
 <meta property="og:type" content="website">
-<link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<link rel="preload" href="./fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./fonts/geist-mono-500.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:site_name" content="Sharefeed">
+<meta property="og:url" content="%SF_URL%">
+<meta property="og:locale" content="%SF_LOCALE%">
+<meta property="og:title" content="%SF_TITLE%">
+<meta property="og:description" content="%SF_DESC%">
+<meta property="og:image" content="%SF_OG_IMAGE%">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="%SF_OG_ALT%">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="%SF_TITLE%">
+<meta name="twitter:description" content="%SF_DESC%">
+<meta name="twitter:image" content="%SF_OG_IMAGE%">
+<meta name="twitter:image:alt" content="%SF_OG_ALT%">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono-500.woff2" as="font" type="font/woff2" crossorigin>
 <script>
   // theme before first paint: saved choice, else the system setting
   try { var s = localStorage.getItem("sharefeed.theme"); } catch (e) {}
@@ -24,7 +41,7 @@
 <a class="skip" href="#main" data-i="nav.try">Try a token</a>
 <div class="wrap">
   <header class="top">
-    <a class="brand" href="./">
+    <a class="brand" href="/">
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><circle cx="16" cy="8.5" r="3" fill="var(--accent)"/><rect x="6" y="14.5" width="20" height="3" rx="1.5" fill="var(--accent)"/><circle cx="16" cy="23.5" r="3" fill="var(--accent)"/></svg>
       Sharefeed
     </a>

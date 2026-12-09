@@ -1,6 +1,7 @@
 {
   "meta.title": "Sharefeed — harga setara saham untuk saham bertoken",
   "meta.description": "Suapan harga piawai yang membahagi harga token saham B20 dengan pengganda, memberi amaran sebelum perubahan pengganda berjadual, dan menyimpan TWAP yang tidak melonjak ketika pecahan saham.",
+  "meta.ogAlt": "Sharefeed: harga token saham dibahagi dengan pengganda memberi harga satu saham.",
   "label.tokenPrice": "Harga token",
   "label.multiplier": "Pengganda",
   "label.sharePrice": "Harga setara saham",

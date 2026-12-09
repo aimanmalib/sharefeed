@@ -1,6 +1,7 @@
 {
   "meta.title": "Sharefeed — share-equivalent prices for tokenized stocks",
   "meta.description": "A standard price feed that divides a B20 stock token's price by its multiplier, warns before scheduled multiplier changes, and keeps a TWAP that does not jump on splits.",
+  "meta.ogAlt": "Sharefeed: a stock token's price divided by its multiplier gives the price of one share.",
   "label.tokenPrice": "Token price",
   "label.multiplier": "Multiplier",
   "label.sharePrice": "Share-equivalent price",

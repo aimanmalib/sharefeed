@@ -1,0 +1,19 @@
+# The image is built from a clean `git archive`; this list also guards a build from a working folder.
+.git
+.env
+.env.*
+dalaman/
+state/
+data/
+**/node_modules
+**/dist
+contracts/
+docs/
+e2e/
+tests/
+test-results/
+playwright-report/
+deploy/hos.env
+deploy/CURRENT_TAG
+deploy/PREVIOUS_TAG
+*.log

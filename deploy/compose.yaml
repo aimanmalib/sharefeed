@@ -1,0 +1,19 @@
+# Sharefeed demo site: one static nginx container on the host's shared proxy network. No published port.
+# Run through deploy/deploy.sh, which sources deploy/hos.env (host values, not tracked) first.
+# The service and container name carry the project prefix: on the shared network a compose service name is a global alias.
+name: sharefeed
+services:
+  sharefeed-web:
+    image: sharefeed:${SHAREFEED_TAG:-latest}
+    container_name: sharefeed-web
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/var/cache/nginx, /var/run, /tmp]
+    cpus: 0.25
+    mem_limit: 128m
+    networks: [proxy]
+
+networks:
+  proxy:
+    name: ${SHAREFEED_NETWORK:?set SHAREFEED_NETWORK in deploy/hos.env}
+    external: true

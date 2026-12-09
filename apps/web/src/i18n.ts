@@ -63,12 +63,39 @@ export function setLang(next: Lang): void {
   } catch {
     /* storage blocked: language still switches for this view */
   }
+  syncPath(next);
   document.dispatchEvent(new CustomEvent("langchange"));
+}
+
+/** Language from the address: `/ms/` is the BM page, `/` the English one. */
+export function pathLang(pathname: string): Lang | null {
+  if (/^\/ms(\/|$)/.test(pathname)) return "ms";
+  return pathname === "/" || pathname === "/index.html" ? "en" : null;
+}
+
+/** On `/` or `/ms/`, keep the address on the chosen language so a shared or reloaded link opens the same page. */
+export function langPath(pathname: string, next: Lang): string | null {
+  if (pathLang(pathname) === null) return null;
+  return next === "ms" ? "/ms/" : "/";
+}
+
+function syncPath(next: Lang): void {
+  const target = langPath(location.pathname, next);
+  if (!target || target === location.pathname) return;
+  try {
+    const q = new URLSearchParams(location.search);
+    q.delete("lang");
+    const qs = q.toString();
+    history.replaceState(history.state, "", `${target}${qs ? `?${qs}` : ""}${location.hash}`);
+  } catch {
+    /* history blocked (sandboxed frame): the page still switches */
+  }
 }
 
 export function initialLang(): Lang {
   const q = new URLSearchParams(location.search).get("lang");
   if (q === "ms" || q === "en") return q;
+  if (pathLang(location.pathname) === "ms") return "ms";
   try {
     const s = localStorage.getItem("sharefeed.lang");
     if (s === "ms" || s === "en") return s;

@@ -53,6 +53,20 @@ test("Malay page: every text node comes from ms.json", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test("BM page at /ms/: own meta, and the switch keeps the address on the chosen language", async ({ page }) => {
+  const errors = await open(page, "ms/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "ms");
+  await expect(page.locator("h1")).toHaveText(ms["hero.h1"]);
+  await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute("content", "ms_MY");
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/og-ms\.jpg\?v=[0-9a-f]{10}$/);
+  await page.getByRole("button", { name: "EN" }).click();
+  await expect(page).toHaveURL(/127\.0\.0\.1:4317\/$/);
+  await page.getByRole("button", { name: "BM" }).click();
+  await expect(page).toHaveURL(/\/ms\/$/);
+  await noOverflow(page);
+  expect(errors).toEqual([]);
+});
+
 test("language and theme switches; token picker; offline fallback message", async ({ page }) => {
   await open(page, "?lang=en");
   await page.getByRole("button", { name: "BM" }).click();

@@ -79,3 +79,7 @@
   "change to ×8 in 1 d 23 h"); outside checkpoint callers = 0. Playwright offline: 9 checks + 3 screenshot runs pass
   (WebKit iPhone 13, WebKit 320, Chromium 1440); iPhone 13 EN/BM light/dark in `evidence/shots/`. Removing the
   `cp.btn` key from `ms.json` turns 2 vitest parity checks red. Mockups removed from the tree (history `d779ef1`).
+- 2026-12-10 01:00 — P6 site deploy pieces (ADR 0009): nginx image, deploy script with rollback holder, generated CSP,
+  BM page at `/ms/`, EN + BM preview cards (real first screen, 86 / 92 KB), robots + sitemap. DNS A record
+  `sharefeed.sasateguh.com` proxied via `cf-dns.py` (dig @1.1.1.1 = Cloudflare). Progress post draft
+  `docs/bip/02` passes `entri.py pos semak`.

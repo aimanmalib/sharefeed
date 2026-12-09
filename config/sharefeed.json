@@ -150,6 +150,24 @@
     "blockscoutApi": "https://base-sepolia.blockscout.com/api/v2",
     "countMaxPages": 5,
     "refreshSeconds": 60,
-    "repoUrl": "https://github.com/aimanmalib/sharefeed"
+    "repoUrl": "https://github.com/aimanmalib/sharefeed",
+    "site": {
+      "$comment": "Public address of the demo site (P6, ADR 0009). url = canonical origin used in og:url, og:image, hreflang and the sitemap; msPath = the BM page; ogImage = preview card per language (files in apps/web/public, made by scripts/site/og-capture.mjs, versioned with ?v=<content hash> at build). extraConnect = hosts the page may fetch besides the RPC hosts and blockscoutApi (CSP connect-src).",
+      "url": "https://sharefeed.sasateguh.com",
+      "msPath": "/ms/",
+      "ogImage": {
+        "en": "og.jpg",
+        "ms": "og-ms.jpg"
+      },
+      "extraConnect": [],
+      "ogCapture": {
+        "$comment": "scripts/site/og-capture.mjs: viewport of the captured first screen, JPEG quality, wait after fonts, and the size cap (link previews drop cards over ~300 KB).",
+        "width": 1200,
+        "height": 630,
+        "jpegQuality": 84,
+        "settleMs": 1200,
+        "maxKb": 250
+      }
+    }
   }
 }
