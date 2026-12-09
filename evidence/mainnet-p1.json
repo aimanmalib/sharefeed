@@ -1,0 +1,738 @@
+{
+  "$comment": "Recorded by scripts/spike/p1-mainnet.ts (read-only eth_call / eth_getLogs on public Base RPC). Tests read this file offline. Analysis: docs/RESEARCH.md.",
+  "chainId": 8453,
+  "recordedAt": "2026-12-09T12:21:12.139Z",
+  "head": {
+    "block": 68141626,
+    "timestamp": 1796818700
+  },
+  "hosts": {
+    "base-rpc.publicnode.com": 1,
+    "mainnet.base.org": 392,
+    "base.drpc.org": 3
+  },
+  "tokens": [
+    {
+      "symbol": "NVDAc",
+      "token": "0xb20000000000000000000078ee7ce2fe4908108c",
+      "feed": {
+        "address": "0x04689a41629776563E6822F76f2e57D148d28513",
+        "description": "Coinbase NVDA",
+        "decimals": 8
+      },
+      "change": {
+        "block": 52041960,
+        "timestamp": 1790873267,
+        "previousBlockTimestamp": 1790873265,
+        "uiMultiplierBefore": "1000000000000000000",
+        "uiMultiplierAfter": "1000537939576369481",
+        "stateBefore": {
+          "uiMultiplier": "1000000000000000000",
+          "newUIMultiplier": "1000000000000000000",
+          "effectiveAt": 0
+        },
+        "stateAfter": {
+          "uiMultiplier": "1000537939576369481",
+          "newUIMultiplier": "1000537939576369481",
+          "effectiveAt": 0
+        },
+        "logsHost": "base.drpc.org",
+        "logs": [
+          {
+            "logIndex": 65,
+            "topic0": "0xccebf8218a62875909564adef86a6f4df81503cb617221e793357d62f8e813f7",
+            "topics": 2,
+            "transactionHash": "0x7aef5d1292d0f78b1cdc05518301553fc7220e5a0022d98b822dc09ac925ddcd",
+            "dataBytes": 416
+          },
+          {
+            "logIndex": 66,
+            "topic0": "0x4dbe4840d7465bd162f67814cea0b519567a2e0e578bcde61e7f4ced361e5a3d",
+            "topics": 1,
+            "transactionHash": "0x7aef5d1292d0f78b1cdc05518301553fc7220e5a0022d98b822dc09ac925ddcd",
+            "dataBytes": 32
+          },
+          {
+            "logIndex": 67,
+            "topic0": "0x2205df4534432b2f60654a3fdb48737ffdaf3e9edb1a498bd985bc026b15b055",
+            "topics": 1,
+            "transactionHash": "0x7aef5d1292d0f78b1cdc05518301553fc7220e5a0022d98b822dc09ac925ddcd",
+            "dataBytes": 96
+          },
+          {
+            "logIndex": 68,
+            "topic0": "0x96d64dafe2c790596430196b982ad1da3221cb3b0f4e6e2df77f2e4f71a90037",
+            "topics": 1,
+            "transactionHash": "0x7aef5d1292d0f78b1cdc05518301553fc7220e5a0022d98b822dc09ac925ddcd",
+            "dataBytes": 128
+          },
+          {
+            "logIndex": 773,
+            "topic0": "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+            "topics": 3,
+            "transactionHash": "0x1d049590cdc19e165858fdb614829281245f645be88ade7de8680533070c2b2f",
+            "dataBytes": 32
+          },
+          {
+            "logIndex": 878,
+            "topic0": "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+            "topics": 3,
+            "transactionHash": "0x03c2849b3bb6e7a248d27a2beda8bc86898c12ef2d2f2151c1bd26f4ddba46bd",
+            "dataBytes": 32
+          },
+          {
+            "logIndex": 1135,
+            "topic0": "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+            "topics": 3,
+            "transactionHash": "0x250b1e24df91150e1543da5bde6c8d760843e39c92e96953b4958c4f807e4e96",
+            "dataBytes": 32
+          }
+        ]
+      },
+      "schedule": null,
+      "rounds": [
+        {
+          "roundId": "36893488147419103705",
+          "answer": "23025000000",
+          "startedAt": 1790871492,
+          "updatedAt": 1790871507,
+          "answeredInRound": "36893488147419103705",
+          "note": "latest round at change block - 1"
+        },
+        {
+          "roundId": "36893488147419103706",
+          "answer": "23141942273",
+          "startedAt": 1790876565,
+          "updatedAt": 1790876579,
+          "answeredInRound": "36893488147419103706",
+          "note": "round +1"
+        },
+        {
+          "roundId": "36893488147419103707",
+          "answer": "23259505481",
+          "startedAt": 1790928167,
+          "updatedAt": 1790928181,
+          "answeredInRound": "36893488147419103707",
+          "note": "round +2"
+        },
+        {
+          "roundId": "36893488147419103708",
+          "answer": "23377568957",
+          "startedAt": 1790933480,
+          "updatedAt": 1790933495,
+          "answeredInRound": "36893488147419103708",
+          "note": "round +3"
+        },
+        {
+          "roundId": "36893488147419103709",
+          "answer": "23495132166",
+          "startedAt": 1790939693,
+          "updatedAt": 1790939707,
+          "answeredInRound": "36893488147419103709",
+          "note": "round +4"
+        }
+      ],
+      "headRound": {
+        "roundId": "36893488147419105573",
+        "answer": "12856312200",
+        "startedAt": 1796817450,
+        "updatedAt": 1796817463,
+        "answeredInRound": "36893488147419105573"
+      },
+      "stateAtHead": {
+        "uiMultiplier": "1000537939576369481",
+        "newUIMultiplier": "1000537939576369481",
+        "effectiveAt": 0
+      },
+      "samples": [
+        {
+          "offsetSeconds": -604800,
+          "block": 51739560,
+          "timestamp": 1790268467,
+          "uiMultiplier": null,
+          "round": {
+            "roundId": "36893488147419103648",
+            "answer": "22419500000",
+            "startedAt": 1790268071,
+            "updatedAt": 1790268085,
+            "answeredInRound": "36893488147419103648"
+          }
+        },
+        {
+          "offsetSeconds": -259200,
+          "block": 51912360,
+          "timestamp": 1790614067,
+          "uiMultiplier": null,
+          "round": {
+            "roundId": "36893488147419103672",
+            "answer": "23100200000",
+            "startedAt": 1790613191,
+            "updatedAt": 1790613205,
+            "answeredInRound": "36893488147419103672"
+          }
+        },
+        {
+          "offsetSeconds": -86400,
+          "block": 51998760,
+          "timestamp": 1790786867,
+          "uiMultiplier": null,
+          "round": {
+            "roundId": "36893488147419103693",
+            "answer": "23011700000",
+            "startedAt": 1790781801,
+            "updatedAt": 1790781815,
+            "answeredInRound": "36893488147419103693"
+          }
+        },
+        {
+          "offsetSeconds": -21600,
+          "block": 52031160,
+          "timestamp": 1790851667,
+          "uiMultiplier": "1000000000000000000",
+          "round": {
+            "roundId": "36893488147419103697",
+            "answer": "22990400000",
+            "startedAt": 1790842195,
+            "updatedAt": 1790842209,
+            "answeredInRound": "36893488147419103697"
+          }
+        },
+        {
+          "offsetSeconds": -3600,
+          "block": 52040160,
+          "timestamp": 1790869667,
+          "uiMultiplier": "1000000000000000000",
+          "round": {
+            "roundId": "36893488147419103703",
+            "answer": "23023000000",
+            "startedAt": 1790868160,
+            "updatedAt": 1790868175,
+            "answeredInRound": "36893488147419103703"
+          }
+        },
+        {
+          "offsetSeconds": -2,
+          "block": 52041959,
+          "timestamp": 1790873265,
+          "uiMultiplier": "1000000000000000000",
+          "round": {
+            "roundId": "36893488147419103705",
+            "answer": "23025000000",
+            "startedAt": 1790871492,
+            "updatedAt": 1790871507,
+            "answeredInRound": "36893488147419103705"
+          }
+        },
+        {
+          "offsetSeconds": 0,
+          "block": 52041960,
+          "timestamp": 1790873267,
+          "uiMultiplier": "1000537939576369481",
+          "round": {
+            "roundId": "36893488147419103705",
+            "answer": "23025000000",
+            "startedAt": 1790871492,
+            "updatedAt": 1790871507,
+            "answeredInRound": "36893488147419103705"
+          }
+        },
+        {
+          "offsetSeconds": 2,
+          "block": 52041961,
+          "timestamp": 1790873269,
+          "uiMultiplier": "1000537939576369481",
+          "round": {
+            "roundId": "36893488147419103705",
+            "answer": "23025000000",
+            "startedAt": 1790871492,
+            "updatedAt": 1790871507,
+            "answeredInRound": "36893488147419103705"
+          }
+        },
+        {
+          "offsetSeconds": 3600,
+          "block": 52043760,
+          "timestamp": 1790876867,
+          "uiMultiplier": "1000537939576369481",
+          "round": {
+            "roundId": "36893488147419103706",
+            "answer": "23141942273",
+            "startedAt": 1790876565,
+            "updatedAt": 1790876579,
+            "answeredInRound": "36893488147419103706"
+          }
+        },
+        {
+          "offsetSeconds": 21600,
+          "block": 52052760,
+          "timestamp": 1790894867,
+          "uiMultiplier": "1000537939576369481",
+          "round": {
+            "roundId": "36893488147419103706",
+            "answer": "23141942273",
+            "startedAt": 1790876565,
+            "updatedAt": 1790876579,
+            "answeredInRound": "36893488147419103706"
+          }
+        },
+        {
+          "offsetSeconds": 86400,
+          "block": 52085160,
+          "timestamp": 1790959667,
+          "uiMultiplier": "1000537939576369481",
+          "round": {
+            "roundId": "36893488147419103716",
+            "answer": "23602079666",
+            "startedAt": 1790956975,
+            "updatedAt": 1790956989,
+            "answeredInRound": "36893488147419103716"
+          }
+        },
+        {
+          "offsetSeconds": 259200,
+          "block": 52171560,
+          "timestamp": 1791132467,
+          "uiMultiplier": "1000537939576369481",
+          "round": {
+            "roundId": "36893488147419103717",
+            "answer": "23468592897",
+            "startedAt": 1790960877,
+            "updatedAt": 1790960891,
+            "answeredInRound": "36893488147419103717"
+          }
+        },
+        {
+          "offsetSeconds": 604800,
+          "block": 52344360,
+          "timestamp": 1791478067,
+          "uiMultiplier": "1000537939576369481",
+          "round": {
+            "roundId": "36893488147419103750",
+            "answer": "23572673856",
+            "startedAt": 1791473943,
+            "updatedAt": 1791473957,
+            "answeredInRound": "36893488147419103750"
+          }
+        }
+      ],
+      "pool": {
+        "source": "GeckoTerminal pool 0xf668e21993f0acd7ab00bb1cfbaed0df28a3c8ec (NVDAc / USDC 0.352%)",
+        "candles": []
+      }
+    },
+    {
+      "symbol": "SNDKc",
+      "token": "0xb200000000000000000000397293cb8cda9a10c5",
+      "feed": {
+        "address": "0x388b0dC46C0Fb05A74BeE0994fa5b02c6Fcca2eA",
+        "description": "Coinbase SNDK",
+        "decimals": 8
+      },
+      "change": {
+        "block": 59802122,
+        "timestamp": 1795150800,
+        "previousBlockTimestamp": 1795150799,
+        "uiMultiplierBefore": "1000000000000000000",
+        "uiMultiplierAfter": "8000000000000000000",
+        "stateBefore": {
+          "uiMultiplier": "1000000000000000000",
+          "newUIMultiplier": "8000000000000000000",
+          "effectiveAt": 1795150800
+        },
+        "stateAfter": {
+          "uiMultiplier": "8000000000000000000",
+          "newUIMultiplier": "8000000000000000000",
+          "effectiveAt": 1795150800
+        },
+        "logsHost": "base.drpc.org",
+        "logs": []
+      },
+      "schedule": {
+        "block": 59674150,
+        "timestamp": 1795125205,
+        "leadSeconds": 25595,
+        "stateAtBlock": {
+          "uiMultiplier": "1000000000000000000",
+          "newUIMultiplier": "8000000000000000000",
+          "effectiveAt": 1795150800
+        },
+        "logsHost": "base.drpc.org",
+        "logs": [
+          {
+            "logIndex": 11,
+            "topic0": "0xccebf8218a62875909564adef86a6f4df81503cb617221e793357d62f8e813f7",
+            "topics": 2,
+            "transactionHash": "0x3f1dbf9658e3fc8f6d38d57793c7d864fe58647c9aae2fbf6c88eb25b67bdf65",
+            "dataBytes": 416
+          },
+          {
+            "logIndex": 12,
+            "topic0": "0x2205df4534432b2f60654a3fdb48737ffdaf3e9edb1a498bd985bc026b15b055",
+            "topics": 1,
+            "transactionHash": "0x3f1dbf9658e3fc8f6d38d57793c7d864fe58647c9aae2fbf6c88eb25b67bdf65",
+            "dataBytes": 96
+          },
+          {
+            "logIndex": 13,
+            "topic0": "0x96d64dafe2c790596430196b982ad1da3221cb3b0f4e6e2df77f2e4f71a90037",
+            "topics": 1,
+            "transactionHash": "0x3f1dbf9658e3fc8f6d38d57793c7d864fe58647c9aae2fbf6c88eb25b67bdf65",
+            "dataBytes": 128
+          }
+        ]
+      },
+      "rounds": [
+        {
+          "roundId": "36893488147419108419",
+          "answer": "75984100000",
+          "startedAt": 1795121250,
+          "updatedAt": 1795121263,
+          "answeredInRound": "36893488147419108419",
+          "note": "latest round at change block - 1"
+        },
+        {
+          "roundId": "36893488147419108420",
+          "answer": "70921999992",
+          "startedAt": 1795185173,
+          "updatedAt": 1795185186,
+          "answeredInRound": "36893488147419108420",
+          "note": "round +1"
+        },
+        {
+          "roundId": "36893488147419108421",
+          "answer": "70292999992",
+          "startedAt": 1795185203,
+          "updatedAt": 1795185216,
+          "answeredInRound": "36893488147419108421",
+          "note": "round +2"
+        },
+        {
+          "roundId": "36893488147419108422",
+          "answer": "69883999992",
+          "startedAt": 1795185233,
+          "updatedAt": 1795185246,
+          "answeredInRound": "36893488147419108422",
+          "note": "round +3"
+        },
+        {
+          "roundId": "36893488147419108423",
+          "answer": "69463500000",
+          "startedAt": 1795185263,
+          "updatedAt": 1795185276,
+          "answeredInRound": "36893488147419108423",
+          "note": "round +4"
+        }
+      ],
+      "headRound": {
+        "roundId": "36893488147419110149",
+        "answer": "68576000000",
+        "startedAt": 1796818574,
+        "updatedAt": 1796818586,
+        "answeredInRound": "36893488147419110149"
+      },
+      "stateAtHead": {
+        "uiMultiplier": "8000000000000000000",
+        "newUIMultiplier": "8000000000000000000",
+        "effectiveAt": 1795150800
+      },
+      "samples": [
+        {
+          "offsetSeconds": -604800,
+          "block": 56778126,
+          "timestamp": 1794546000,
+          "uiMultiplier": "1000000000000000000",
+          "round": {
+            "roundId": "36893488147419107820",
+            "answer": "92454381107",
+            "startedAt": 1794545495,
+            "updatedAt": 1794545508,
+            "answeredInRound": "36893488147419107820"
+          }
+        },
+        {
+          "offsetSeconds": -259200,
+          "block": 58506126,
+          "timestamp": 1794891600,
+          "uiMultiplier": "1000000000000000000",
+          "round": {
+            "roundId": "36893488147419108039",
+            "answer": "82342117632",
+            "startedAt": 1794891554,
+            "updatedAt": 1794891567,
+            "answeredInRound": "36893488147419108039"
+          }
+        },
+        {
+          "offsetSeconds": -86400,
+          "block": 59370126,
+          "timestamp": 1795064400,
+          "uiMultiplier": "1000000000000000000",
+          "round": {
+            "roundId": "36893488147419108319",
+            "answer": "78941942766",
+            "startedAt": 1795060946,
+            "updatedAt": 1795060960,
+            "answeredInRound": "36893488147419108319"
+          }
+        },
+        {
+          "offsetSeconds": -21600,
+          "block": 59694126,
+          "timestamp": 1795129200,
+          "uiMultiplier": "1000000000000000000",
+          "round": {
+            "roundId": "36893488147419108419",
+            "answer": "75984100000",
+            "startedAt": 1795121250,
+            "updatedAt": 1795121263,
+            "answeredInRound": "36893488147419108419"
+          }
+        },
+        {
+          "offsetSeconds": -3600,
+          "block": 59784126,
+          "timestamp": 1795147200,
+          "uiMultiplier": "1000000000000000000",
+          "round": {
+            "roundId": "36893488147419108419",
+            "answer": "75984100000",
+            "startedAt": 1795121250,
+            "updatedAt": 1795121263,
+            "answeredInRound": "36893488147419108419"
+          }
+        },
+        {
+          "offsetSeconds": -2,
+          "block": 59802116,
+          "timestamp": 1795150798,
+          "uiMultiplier": "1000000000000000000",
+          "round": {
+            "roundId": "36893488147419108419",
+            "answer": "75984100000",
+            "startedAt": 1795121250,
+            "updatedAt": 1795121263,
+            "answeredInRound": "36893488147419108419"
+          }
+        },
+        {
+          "offsetSeconds": 0,
+          "block": 59802122,
+          "timestamp": 1795150800,
+          "uiMultiplier": "8000000000000000000",
+          "round": {
+            "roundId": "36893488147419108419",
+            "answer": "75984100000",
+            "startedAt": 1795121250,
+            "updatedAt": 1795121263,
+            "answeredInRound": "36893488147419108419"
+          }
+        },
+        {
+          "offsetSeconds": 2,
+          "block": 59802136,
+          "timestamp": 1795150802,
+          "uiMultiplier": "8000000000000000000",
+          "round": {
+            "roundId": "36893488147419108419",
+            "answer": "75984100000",
+            "startedAt": 1795121250,
+            "updatedAt": 1795121263,
+            "answeredInRound": "36893488147419108419"
+          }
+        },
+        {
+          "offsetSeconds": 3600,
+          "block": 59820126,
+          "timestamp": 1795154400,
+          "uiMultiplier": "8000000000000000000",
+          "round": {
+            "roundId": "36893488147419108419",
+            "answer": "75984100000",
+            "startedAt": 1795121250,
+            "updatedAt": 1795121263,
+            "answeredInRound": "36893488147419108419"
+          }
+        },
+        {
+          "offsetSeconds": 21600,
+          "block": 59910126,
+          "timestamp": 1795172400,
+          "uiMultiplier": "8000000000000000000",
+          "round": {
+            "roundId": "36893488147419108419",
+            "answer": "75984100000",
+            "startedAt": 1795121250,
+            "updatedAt": 1795121263,
+            "answeredInRound": "36893488147419108419"
+          }
+        },
+        {
+          "offsetSeconds": 86400,
+          "block": 60234126,
+          "timestamp": 1795237200,
+          "uiMultiplier": "8000000000000000000",
+          "round": {
+            "roundId": "36893488147419108543",
+            "answer": "64944000000",
+            "startedAt": 1795217921,
+            "updatedAt": 1795217935,
+            "answeredInRound": "36893488147419108543"
+          }
+        },
+        {
+          "offsetSeconds": 259200,
+          "block": 61098126,
+          "timestamp": 1795410000,
+          "uiMultiplier": "8000000000000000000",
+          "round": {
+            "roundId": "36893488147419108554",
+            "answer": "66667954056",
+            "startedAt": 1795405037,
+            "updatedAt": 1795405050,
+            "answeredInRound": "36893488147419108554"
+          }
+        },
+        {
+          "offsetSeconds": 604800,
+          "block": 62826126,
+          "timestamp": 1795755600,
+          "uiMultiplier": "8000000000000000000",
+          "round": {
+            "roundId": "36893488147419109064",
+            "answer": "64402890536",
+            "startedAt": 1795754248,
+            "updatedAt": 1795754261,
+            "answeredInRound": "36893488147419109064"
+          }
+        }
+      ],
+      "pool": {
+        "source": "GeckoTerminal pool 0x2836e062a3fe75943a7f4a552e2365b98e414e75 (SNDKc / USDC 0.177%)",
+        "candles": [
+          {
+            "t": 1795132800,
+            "open": 753.617584117705,
+            "high": 756.0850461485938,
+            "low": 728.249835385045,
+            "close": 733.1246210105239,
+            "volumeUsd": 1077168.6198476986
+          },
+          {
+            "t": 1795136400,
+            "open": 733.1246210105239,
+            "high": 739.172578462496,
+            "low": 727.924879843414,
+            "close": 736.46119380521,
+            "volumeUsd": 506120.9916661402
+          },
+          {
+            "t": 1795140000,
+            "open": 736.46119380521,
+            "high": 738.1894104610689,
+            "low": 729.3547008060699,
+            "close": 731.7335178509269,
+            "volumeUsd": 147472.19751354415
+          },
+          {
+            "t": 1795143600,
+            "open": 731.7335178509269,
+            "high": 736.6771238780509,
+            "low": 720.8409175912079,
+            "close": 724.8836770172209,
+            "volumeUsd": 160482.03379143635
+          },
+          {
+            "t": 1795147200,
+            "open": 724.8836770172209,
+            "high": 728.3840146506999,
+            "low": 716.155506121894,
+            "close": 721.240042957282,
+            "volumeUsd": 87368.34770592494
+          },
+          {
+            "t": 1795150800,
+            "open": 721.240042957282,
+            "high": 721.8015882492639,
+            "low": 691.5876030250149,
+            "close": 698.133492542362,
+            "volumeUsd": 309811.11540926294
+          },
+          {
+            "t": 1795154400,
+            "open": 698.133492542362,
+            "high": 715.329844330651,
+            "low": 697.511224938368,
+            "close": 708.354611770615,
+            "volumeUsd": 213250.63532253398
+          },
+          {
+            "t": 1795158000,
+            "open": 708.354611770615,
+            "high": 711.488365271347,
+            "low": 699.700006432557,
+            "close": 710.1369028518419,
+            "volumeUsd": 351322.23242615955
+          },
+          {
+            "t": 1795161600,
+            "open": 710.1369028518419,
+            "high": 719.6934149889349,
+            "low": 704.22552424015,
+            "close": 706.5237988778289,
+            "volumeUsd": 572490.3723003735
+          },
+          {
+            "t": 1795165200,
+            "open": 706.5237988778289,
+            "high": 722.261876910408,
+            "low": 700.8019602851099,
+            "close": 704.8750412074929,
+            "volumeUsd": 772322.6904043438
+          },
+          {
+            "t": 1795168800,
+            "open": 704.8750412074929,
+            "high": 720.190675788436,
+            "low": 702.895652187058,
+            "close": 709.350758046866,
+            "volumeUsd": 472208.5426995022
+          },
+          {
+            "t": 1795172400,
+            "open": 709.350758046866,
+            "high": 714.2773773164929,
+            "low": 697.7296025977969,
+            "close": 699.2962685073979,
+            "volumeUsd": 629857.5221141782
+          }
+        ]
+      }
+    }
+  ],
+  "pendingCheck": [
+    {
+      "symbol": "NVDAc",
+      "uiMultiplier": "1000537939576369481",
+      "newUIMultiplier": "1000537939576369481",
+      "effectiveAt": 0
+    },
+    {
+      "symbol": "SNDKc",
+      "uiMultiplier": "8000000000000000000",
+      "newUIMultiplier": "8000000000000000000",
+      "effectiveAt": 1795150800
+    },
+    {
+      "symbol": "JNJc",
+      "uiMultiplier": "1003239311880434782",
+      "newUIMultiplier": "1003239311880434782",
+      "effectiveAt": 0
+    },
+    {
+      "symbol": "PMc",
+      "uiMultiplier": "1558821201905386994",
+      "newUIMultiplier": "1558821201905386994",
+      "effectiveAt": 0
+    }
+  ]
+}

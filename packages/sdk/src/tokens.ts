@@ -6,6 +6,8 @@ export interface TokenEntry {
   symbol: string;
   ticker: string;
   address: Address;
+  /** Chainlink AggregatorV3 price feed for this token, when one is documented. */
+  feed?: Address;
 }
 
 export interface TokenList {
@@ -31,10 +33,15 @@ export function parseTokenList(raw: unknown): TokenList {
     if (typeof e?.symbol !== "string" || e.symbol === "") fail(`tokens[${i}].symbol missing`);
     if (typeof e.ticker !== "string" || e.ticker === "") fail(`tokens[${i}].ticker missing`);
     if (typeof e.address !== "string" || !ADDRESS.test(e.address)) fail(`tokens[${i}].address is not a 20-byte hex address`);
+    if (e.feed !== undefined && (typeof e.feed !== "string" || !ADDRESS.test(e.feed))) {
+      fail(`tokens[${i}].feed is not a 20-byte hex address`);
+    }
     const key = e.address.toLowerCase();
     if (seen.has(key)) fail(`tokens[${i}].address duplicated`);
     seen.add(key);
-    return { symbol: e.symbol, ticker: e.ticker, address: e.address as Address };
+    const entry: TokenEntry = { symbol: e.symbol, ticker: e.ticker, address: e.address as Address };
+    if (e.feed !== undefined) entry.feed = e.feed as Address;
+    return entry;
   });
   return { chainId: obj.chainId as number, tokens };
 }

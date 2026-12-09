@@ -15,6 +15,14 @@ describe("parseTokenList", () => {
     expect(() => parseTokenList({ chainId: 8453, tokens: [{ symbol: "X", ticker: "X", address: "0x12" }] })).toThrow(/address/);
   });
 
+  it("keeps an optional feed address and rejects a bad one", () => {
+    const address = "0xb200000000000000000000397293cb8cda9a10c5";
+    const feed = "0x388b0dC46C0Fb05A74BeE0994fa5b02c6Fcca2eA";
+    expect(parseTokenList({ chainId: 8453, tokens: [{ symbol: "A", ticker: "A", address, feed }] }).tokens[0]?.feed).toBe(feed);
+    expect(parseTokenList({ chainId: 8453, tokens: [{ symbol: "A", ticker: "A", address }] }).tokens[0]?.feed).toBeUndefined();
+    expect(() => parseTokenList({ chainId: 8453, tokens: [{ symbol: "A", ticker: "A", address, feed: "0x1" }] })).toThrow(/feed/);
+  });
+
   it("rejects duplicates regardless of case", () => {
     const a = "0xb200000000000000000000397293cb8cda9a10c5";
     const tokens = [

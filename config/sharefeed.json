@@ -15,13 +15,26 @@
     "baseMainnet": {
       "chainId": 8453,
       "primary": "https://base-rpc.publicnode.com",
-      "fallbacks": ["https://base.drpc.org", "https://1rpc.io/base", "https://mainnet.base.org"],
-      "explorer": "https://basescan.org"
+      "fallbacks": [
+        "https://base.drpc.org",
+        "https://1rpc.io/base",
+        "https://mainnet.base.org"
+      ],
+      "explorer": "https://basescan.org",
+      "archive": "https://mainnet.base.org",
+      "logs": [
+        "https://base.drpc.org",
+        "https://base-rpc.publicnode.com"
+      ],
+      "$comment": "primary/fallbacks = head reads. archive = state at old blocks (publicnode wants a token for archive reads). logs = eth_getLogs hosts in order (publicnode answered HTTP 403 to an old single-block getLogs on 9 Dec 2026). historyStartBlock = lower bound for multiplier-change bisection (before the first B20 mint).",
+      "historyStartBlock": 48000000
     },
     "baseSepolia": {
       "chainId": 84532,
       "primary": "https://sepolia.base.org",
-      "fallbacks": ["https://base-sepolia-rpc.publicnode.com"],
+      "fallbacks": [
+        "https://base-sepolia-rpc.publicnode.com"
+      ],
       "explorer": "https://base-sepolia.blockscout.com"
     }
   },
@@ -42,5 +55,33 @@
   },
   "gate": {
     "contractLineCoverageMinPct": 95
+  },
+  "feedSelectors": {
+    "$comment": "Chainlink AggregatorV3 view selectors used by read-only scripts.",
+    "latestRoundData": "0xfeaf968c",
+    "description": "0x7284e416",
+    "decimals": "0x313ce567",
+    "getRoundData": "0x9a6fc8f5"
+  },
+  "spike": {
+    "$comment": "P1 mainnet spike (scripts/spike/p1-mainnet.ts): feed + multiplier samples at these offsets (seconds) from the multiplier change, located by block timestamp (Base block time is not constant). roundsAfterChange = feed rounds read after the last round before the change.",
+    "sampleOffsetsSeconds": [
+      -604800,
+      -259200,
+      -86400,
+      -21600,
+      -3600,
+      -2,
+      0,
+      2,
+      3600,
+      21600,
+      86400,
+      259200,
+      604800
+    ],
+    "geckoTerminal": "https://api.geckoterminal.com/api/v2",
+    "geckoMinIntervalMs": 2500,
+    "roundsAfterChange": 4
   }
 }

@@ -6,3 +6,9 @@
   exits 0 with no "tests passed" line → gate's count is empty → fails; `vitest run zzz-none` exits 1. `entri.py trek-projek`
   refused the folder (not yet an entry repo) → moved to P7 (ADR 0001).
 - 2026-12-09 20:25 — Depot gate run `s6wwg380zb` (log `zlscl7g10p`) on `15f163f`: vitest 14, forge 5, coverage 100 %, PASS.
+- 2026-12-09 20:22 — P1 mainnet spike (`scripts/spike/p1-mainnet.ts`, read-only, head 68,141,626): SNDKc 1 → 8 announced
+  block 59,674,150, effective by time at block 59,802,122 (no logs); NVDAc dividend change block 52,041,960 (tx).
+  SNDK feed 759.84 → 709.22 across the change ⇒ feed is per token (ADR 0002, `docs/RESEARCH.md`). 392 archive calls
+  on mainnet.base.org, 0 × 429. publicnode 403 on old `eth_getLogs` → drpc first.
+- 2026-12-09 20:25 — Sabotage: `isChangePending` → `newUIMultiplier !== 0n` makes `tests/evidence-p1.test.ts` pending-rule test
+  fail (1 failed / 7 passed); restored.
