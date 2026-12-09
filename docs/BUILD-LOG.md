@@ -19,3 +19,4 @@
   vitest `tests/vectors.test.ts` 6. SNDKc replay: TWAP across 1 → 8 within 1 % of spot; naive share-price blend > 300 % off.
 - 2026-12-09 20:50 — Sabotage: `÷ multiplier` → `× multiplier` in `ShareFeed.toSharePrice` → forge 9 failed / 33 passed;
   restored. `grep -E "payable|transfer\(|delegatecall|selfdestruct" contracts/src` = no match.
+- 2026-12-09 21:00 — Depot gate run `wc09s7rxb9` (log `1rsp9pqvt0`) on `09b166b`: vitest 38, forge 42, coverage 100 %, PASS.
