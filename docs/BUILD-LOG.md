@@ -66,3 +66,11 @@
   and wallets moved to `deployments/base-sepolia.txs.json`. `eth_getCode` non-empty for all 11 addresses left in the
   record. New test "holds addresses only" fails on the old record (60-char builder suffix) and passes now; verify script
   test covers the split record (vitest 11 in the two files).
+- 2026-12-10 00:15 — P4b (ADR 0007): `deploy-sepolia.ts mirror` + `scripts/chain/mirror-plan.ts` + cron wrapper
+  `scripts/chain/mirror-cron.sh`. Anvil rehearsal (port 8547): after a sabotaged old SNDKc round and NVDAc multiplier
+  set to 1e18, `mirror` sent `NVDAc b20.setMultiplier(1000537939576369481)` + `SNDKc feed.set`, all three ShareFeeds
+  answered again (SNDKc had reverted `StalePrice`), a rerun sent nothing. Base Sepolia: first run sent NVDAc
+  `0x723520e8…` + SNDKc `0x1749eba6…` feed rounds; the cron wrapper under `env -i HOME PATH=/usr/bin:/bin` sent SNDKc
+  `0x43bd0bf6…`, then ShareFeed NVDAc 13,335,999,999 / SNDKc 9,301,567,500, fresh for ≈ 258,000 s. Crontab line
+  `SHAREFEED-MIRROR` installed (`17 1,7,13,19 * * 1-6`). ≈ 4.4e11 wei per mirror tx; mirror wallet holds ≈ 9.96e14 wei.
+  vitest +15 (`tests/mirror-plan.test.ts` 12, `tests/mirror-cron.test.ts` 3).

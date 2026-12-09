@@ -6,12 +6,16 @@
 //   node scripts/chain/deploy-sepolia.ts --check          plan + balances, no transaction
 //   node scripts/chain/deploy-sepolia.ts                  deploy to Base Sepolia -> deployments/base-sepolia.json
 //   node scripts/chain/deploy-sepolia.ts --rpc http://127.0.0.1:8545   local rehearsal -> state/anvil-deployments.json
+//   node scripts/chain/deploy-sepolia.ts mirror [--check]  copy the latest mainnet rounds/multipliers onto the deployed
+//                                                          mocks (mirror wallet; ADR 0007); writes only state/, never
+//                                                          tracked files, so a cron run leaves the tree clean
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname } from "node:path";
 import { createPublicClient, createWalletClient, custom, defineChain, encodeDeployData, encodeFunctionData, type Abi } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { createRpc, HostStopped, type RpcCall } from "../spike/rpc.ts";
+import { freshForSeconds, planMirror, type MainnetToken, type SepoliaToken } from "./mirror-plan.ts";
 import { builderSuffix, endsWithSuffix, expectedSharePrice, planDeployment, resolveArgs, withSuffix, type ContractName, type DemoConfig, type Hex, type MirrorValue, type Role } from "./sepolia-plan.ts";
 
 const root = new URL("../../", import.meta.url);
@@ -26,6 +30,7 @@ const opt = (name: string) => {
   return i >= 0 ? argv[i + 1] : undefined;
 };
 const checkOnly = argv.includes("--check");
+const mirrorMode = argv[0] === "mirror";
 const rpcUrl = opt("--rpc") ?? cfg.rpc.baseSepolia.primary;
 const isLocal = /^http:\/\/(127\.0\.0\.1|localhost)/.test(rpcUrl);
 const outPath = opt("--out") ?? (isLocal ? "state/anvil-deployments.json" : "deployments/base-sepolia.json");
@@ -94,21 +99,45 @@ function save(path: string, v: unknown) {
   writeFileSync(file(path), json(v));
 }
 
-async function main() {
+type Account = ReturnType<typeof privateKeyToAccount>;
+type Pub = ReturnType<typeof createPublicClient>;
+
+/** Sepolia (or local) clients for the project wallets in `roles`; keys must match config projectWallets. */
+async function connect(roles: Role[]) {
   const call: RpcCall = rpc;
   const transport = custom({ request: ({ method, params }) => call(rpcUrl, method, (params ?? []) as unknown[]) });
   const pub = createPublicClient({ transport });
   const chainId = await pub.getChainId();
   if (!isLocal && chainId !== cfg.rpc.baseSepolia.chainId) throw new Error(`refusing chain ${chainId}: Base Sepolia only`);
   const chain = defineChain({ id: chainId, name: `chain-${chainId}`, nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 }, rpcUrls: { default: { http: [rpcUrl] } } });
-  const accounts = Object.fromEntries(
-    (["deployer", "cermin"] as Role[]).map((r) => [r, privateKeyToAccount(readFileSync(`${keysDir}/sepolia-${r}`, "utf8").trim() as Hex)]),
-  ) as Record<Role, ReturnType<typeof privateKeyToAccount>>;
+  const accounts = Object.fromEntries(roles.map((r) => [r, privateKeyToAccount(readFileSync(`${keysDir}/sepolia-${r}`, "utf8").trim() as Hex)])) as Record<Role, Account>;
   for (const w of demo.projectWallets as { role: Role; address: string }[]) {
-    if (accounts[w.role].address.toLowerCase() !== w.address.toLowerCase()) throw new Error(`key for ${w.role} does not match config projectWallets`);
+    if (accounts[w.role] && accounts[w.role].address.toLowerCase() !== w.address.toLowerCase()) throw new Error(`key for ${w.role} does not match config projectWallets`);
   }
   const suffix = builderSuffix([demo.builderCode.code]);
   const wallet = (r: Role) => createWalletClient({ account: accounts[r], chain, transport });
+  return { pub, chainId, accounts, suffix, wallet };
+}
+
+/** Sends one suffixed transaction, waits for success and proves the suffix is on chain; `onRecord` persists it. */
+function makeSend(pub: Pub, wallet: (r: Role) => ReturnType<typeof createWalletClient>, suffix: Hex, onRecord: (rec: TxRecord) => void) {
+  return async (step: string, from: Role, req: { to?: Hex; data: Hex; value?: bigint }) => {
+    const data = withSuffix(req.data, suffix);
+    const hash = await wallet(from).sendTransaction({ to: req.to ?? null, data, value: req.value ?? 0n } as never);
+    const r = await pub.waitForTransactionReceipt({ hash, timeout: demo.receiptTimeoutMs, pollingInterval: isLocal ? 200 : 2000 });
+    if (r.status !== "success") throw new Error(`${step}: reverted (${hash})`);
+    const tx = await pub.getTransaction({ hash });
+    if (!endsWithSuffix(tx.input, suffix)) throw new Error(`${step}: builder suffix missing (${hash})`);
+    const rec: TxRecord = { step, from, hash, block: Number(r.blockNumber), gasUsed: r.gasUsed.toString(), suffix: true };
+    if (r.contractAddress) rec.address = r.contractAddress;
+    onRecord(rec);
+    log(`ok ${step} ${hash}${rec.address ? ` -> ${rec.address}` : ""}`);
+    return rec;
+  };
+}
+
+async function main() {
+  const { pub, chainId, accounts, suffix, wallet } = await connect(["deployer", "cermin"]);
 
   let state = loadState(chainId);
   if (!state) {
@@ -128,20 +157,10 @@ async function main() {
     return;
   }
 
-  const send = async (step: string, from: Role, req: { to?: Hex; data: Hex; value?: bigint }) => {
-    const data = withSuffix(req.data, suffix);
-    const hash = await wallet(from).sendTransaction({ to: req.to ?? null, data, value: req.value ?? 0n } as never);
-    const r = await pub.waitForTransactionReceipt({ hash, timeout: demo.receiptTimeoutMs, pollingInterval: isLocal ? 200 : 2000 });
-    if (r.status !== "success") throw new Error(`${step}: reverted (${hash})`);
-    const tx = await pub.getTransaction({ hash });
-    if (!endsWithSuffix(tx.input, suffix)) throw new Error(`${step}: builder suffix missing (${hash})`);
-    const rec: TxRecord = { step, from, hash, block: Number(r.blockNumber), gasUsed: r.gasUsed.toString(), suffix: true };
-    if (r.contractAddress) rec.address = r.contractAddress;
+  const send = makeSend(pub, wallet, suffix, (rec) => {
     state!.txs.push(rec);
     save(statePath, state);
-    log(`ok ${step} ${hash}${rec.address ? ` -> ${rec.address}` : ""}`);
-    return rec;
-  };
+  });
 
   // The mirror wallet pays for its own calls: top it up from the deployer once (testnet ETH between project wallets).
   if (!done.has("fund.cermin") && bal.cermin < BigInt(demo.minMirrorBalanceWei)) {
@@ -214,7 +233,67 @@ function txLogPath(p: string) {
   return p.replace(/\.json$/, "") + ".txs.json";
 }
 
-main().catch((e) => {
+/**
+ * Mirror refresh (P4b): mainnet feed rounds + multipliers -> the deployed Sepolia mocks, sent by the mirror wallet
+ * (project work, never usage). Then every deployed ShareFeed is read; one that still reverts exits 2 for the cron log.
+ */
+async function mirror() {
+  const { pub, chainId, accounts, suffix, wallet } = await connect(["cermin"]);
+  const recordPath = opt("--deployments") ?? outPath;
+  const record = JSON.parse(readFileSync(file(recordPath), "utf8"));
+  if (record.chainId !== chainId) throw new Error(`${recordPath} is for chain ${record.chainId}, not ${chainId}`);
+  const feedAbi = artifact("MockFeed").abi;
+  const tokAbi = artifact("MockB20").abi;
+  const mainnetBlock = await mainClient.getBlockNumber();
+  const mainnet: MainnetToken[] = [];
+  const sepolia: SepoliaToken[] = [];
+  for (const sym of demo.mirrorTokens as string[]) {
+    const t = tokenList.tokens.find((x: { symbol: string }) => x.symbol === sym);
+    const dep = record.contracts[sym];
+    if (!t?.feed || !dep) throw new Error(`${sym}: needs a mainnet feed in config/tokens.json and a Sepolia deployment in ${recordPath}`);
+    const m = (address: string, abi: Abi, functionName: string) => mainClient.readContract({ address: address as Hex, abi, functionName, blockNumber: mainnetBlock });
+    const sp = (address: string, abi: Abi, functionName: string) => pub.readContract({ address: address as Hex, abi, functionName });
+    const mr = (await m(t.feed, feedAbi, "latestRoundData")) as readonly bigint[];
+    mainnet.push({ symbol: sym, answer: mr[1]!, updatedAt: mr[3]!, uiMultiplier: (await m(t.address, tokAbi, "uiMultiplier")) as bigint, newUIMultiplier: (await m(t.address, tokAbi, "newUIMultiplier")) as bigint, effectiveAt: (await m(t.address, tokAbi, "effectiveAt")) as bigint });
+    const sr = (await sp(dep.feed, feedAbi, "latestRoundData")) as readonly bigint[];
+    sepolia.push({ symbol: sym, feed: dep.feed, b20: dep.b20, answer: sr[1]!, updatedAt: sr[3]!, uiMultiplier: (await sp(dep.b20, tokAbi, "uiMultiplier")) as bigint, newUIMultiplier: (await sp(dep.b20, tokAbi, "newUIMultiplier")) as bigint, effectiveAt: (await sp(dep.b20, tokAbi, "effectiveAt")) as bigint });
+  }
+  const now = (await pub.getBlock()).timestamp;
+  const { actions, skipped } = planMirror(mainnet, sepolia, now);
+  log(`${new Date().toISOString()} mirror: mainnet block ${mainnetBlock}, Sepolia time ${now}, cermin ${await pub.getBalance({ address: accounts.cermin.address })} wei`);
+  for (const k of skipped) log(`skip ${k.symbol}: ${k.reason}`);
+  for (const a of actions) log(`${checkOnly ? "todo" : "send"} ${a.symbol} ${a.kind}(${a.args.join(", ")})`);
+  if (!checkOnly) {
+    const logPath = opt("--mirror-state") ?? `state/${isLocal ? "anvil" : "sepolia"}-mirror.json`;
+    const runs = existsSync(file(logPath)) ? JSON.parse(readFileSync(file(logPath), "utf8")) : { chainId, runs: [] };
+    const run = { at: new Date().toISOString(), mainnetBlock: mainnetBlock.toString(), txs: [] as TxRecord[] };
+    runs.runs.push(run);
+    const send = makeSend(pub, wallet, suffix, (rec) => {
+      run.txs.push(rec);
+      save(logPath, runs);
+    });
+    for (const a of actions) {
+      const abi = a.kind === "feed.set" ? feedAbi : tokAbi;
+      await send(`mirror.${a.symbol}.${a.kind}`, "cermin", { to: a.target, data: encodeFunctionData({ abi, functionName: a.fn, args: a.args }) });
+    }
+    save(logPath, runs);
+  }
+  const sfAbi = artifact("ShareFeed").abi;
+  const head = (await pub.getBlock()).timestamp;
+  let bad = 0;
+  for (const [sym, c] of Object.entries(record.contracts as Record<string, { shareFeed: Hex }>)) {
+    try {
+      const r = (await pub.readContract({ address: c.shareFeed, abi: sfAbi, functionName: "latestRoundData" })) as readonly bigint[];
+      log(`shareFeed ${sym}: answer ${r[1]}, fresh for ${freshForSeconds(r[3]!, head, cfg.feed.maxStalenessSeconds)} s`);
+    } catch (e) {
+      bad++;
+      log(`shareFeed ${sym}: REVERTS ${e instanceof Error ? e.message.split("\n")[0] : e}`);
+    }
+  }
+  if (bad) process.exit(2);
+}
+
+(mirrorMode ? mirror() : main()).catch((e) => {
   console.error(e instanceof Error ? e.message : e);
   process.exit(1);
 });

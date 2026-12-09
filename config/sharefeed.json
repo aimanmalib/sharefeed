@@ -123,6 +123,13 @@
     },
     "minDeployerBalanceWei": "2000000000000000",
     "minMirrorBalanceWei": "500000000000000",
-    "receiptTimeoutMs": 120000
+    "receiptTimeoutMs": 120000,
+    "mirror": {
+      "$comment": "Mirror refresh (P4b, ADR 0007): scripts/chain/mirror-cron.sh runs `deploy-sepolia.ts mirror` on this schedule (host crontab, UTC). Mainnet stock feeds update Mon-Fri; Saturday runs pick up Friday's last rounds, and a run sends nothing when mainnet has not moved. Cron has PATH /usr/bin:/bin, so node is called by full path (~ = $HOME). Log and lock live outside the repo.",
+      "cron": "17 1,7,13,19 * * 1-6",
+      "nodeBin": "~/.nvm/versions/node/v22.23.1/bin/node",
+      "logFile": "~/.local/share/sharefeed/mirror.log",
+      "lockFile": "~/.local/share/sharefeed/mirror.lock"
+    }
   }
 }
