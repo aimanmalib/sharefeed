@@ -131,5 +131,25 @@
       "logFile": "~/.local/share/sharefeed/mirror.log",
       "lockFile": "~/.local/share/sharefeed/mirror.lock"
     }
+  },
+  "web": {
+    "$comment": "Demo site (apps/web, P5). The site reads Base mainnet live (read-only) with the rpc.baseMainnet hosts and limits above, and the Base Sepolia demo contracts from deployments/base-sepolia.json.",
+    "heroToken": "SNDKc",
+    "defaultToken": "SNDKc",
+    "chart": {
+      "$comment": "TWAP chart from the recorded SNDKc samples (evidence/vectors.json twapSndkc). windowSeconds = TWAP window drawn; compareWindowSeconds = the headline comparison.",
+      "windowSeconds": 604800,
+      "compareWindowSeconds": 1209600
+    },
+    "sepoliaFeeds": [
+      "SNDKc-replay",
+      "SNDKc",
+      "NVDAc"
+    ],
+    "checkpointToken": "SNDKc-replay",
+    "blockscoutApi": "https://base-sepolia.blockscout.com/api/v2",
+    "countMaxPages": 5,
+    "refreshSeconds": 60,
+    "repoUrl": "https://github.com/aimanmalib/sharefeed"
   }
 }

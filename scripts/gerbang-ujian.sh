@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Heavy repository gate (runs on Depot CI, see .depot/workflows/gerbang.yml). Offline: no RPC calls from tests.
-# Fails when forge or vitest collects ZERO tests, and prints both counts. No --passWithNoTests.
+# Fails when forge, vitest or Playwright collects ZERO tests, and prints the counts. No --passWithNoTests.
 set -euo pipefail
 
 # Git hooks export GIT_DIR and friends; tests that run git in temp folders must never see them.
@@ -38,5 +38,11 @@ command -v forge >/dev/null || { echo "forge not found" >&2; exit 1; }
   echo "contracts/src line coverage: ${pct}% (min ${min}%)"
   awk -v p="$pct" -v m="$min" 'BEGIN{exit !(p+0 >= m+0)}' || { echo "coverage below ${min}%" >&2; exit 1; }
 )
+
+step "demo site: build + Playwright (WebKit iPhone 13, WebKit 320, Chromium 1440)"
+pnpm --filter @sharefeed/web build
+CI=1 pnpm exec playwright test || { echo "playwright failed" >&2; exit 1; }
+n=$(node -e 'const r=require("./.playwright-result.json"); console.log(r.stats.expected + r.stats.flaky)')
+need_tests playwright "$n"
 
 echo; echo "gerbang-ujian: PASS"

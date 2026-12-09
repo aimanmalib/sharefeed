@@ -11,6 +11,7 @@
     "gate": "bash scripts/gerbang-ujian.sh"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.1",
     "@sharefeed/sdk": "workspace:*",
     "@types/node": "^22.20.5",
     "ox": "0.14.67",

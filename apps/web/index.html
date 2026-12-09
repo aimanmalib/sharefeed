@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharefeed — share-equivalent prices for tokenized stocks</title>
+<meta name="description" content="A standard price feed that divides a B20 stock token's price by its multiplier, warns before scheduled multiplier changes, and keeps a TWAP that does not jump on splits.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fffcf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1010" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Sharefeed — share-equivalent prices for tokenized stocks">
+<meta property="og:description" content="Token price ÷ multiplier as a standard price feed, with warnings before multiplier changes and a TWAP that stays continuous across them.">
+<meta property="og:type" content="website">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="preload" href="./fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/geist-mono-500.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  // theme before first paint: saved choice, else the system setting
+  try { var s = localStorage.getItem("sharefeed.theme"); } catch (e) {}
+  document.documentElement.dataset.theme = s || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i="nav.try">Try a token</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><circle cx="16" cy="8.5" r="3" fill="var(--accent)"/><rect x="6" y="14.5" width="20" height="3" rx="1.5" fill="var(--accent)"/><circle cx="16" cy="23.5" r="3" fill="var(--accent)"/></svg>
+      Sharefeed
+    </a>
+    <nav class="nav">
+      <a class="hide-s" href="#try" data-i="nav.try">Try a token</a>
+      <a class="hide-s" href="#twap" data-i="nav.twap">TWAP</a>
+      <a class="hide-s" href="#build" data-i="nav.build">For builders</a>
+      <div class="lang" role="group" data-i-label="nav.lang"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ms">BM</button></div>
+      <button type="button" class="theme" id="theme" data-i-label="nav.theme">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 0 0 14z" fill="currentColor"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+  <section class="hero">
+    <div class="eq num" id="eq" role="img"><span id="eq-token">685.76</span><span class="op">÷</span><span id="eq-mult">8</span><span class="op">=</span><span id="eq-share">85.72</span></div>
+    <div class="eqcap"><span id="cap-token"></span><span id="cap-mult"></span><span id="cap-share"></span></div>
+
+    <div class="grid">
+      <div class="copy">
+        <h1 data-i="hero.h1">A stock token is not always one share.</h1>
+        <p class="lede" data-i="hero.lede"></p>
+        <div class="actions"><a class="btn primary" href="#try" data-i="hero.cta1">Try a token</a><a class="btn" href="#build" data-i="hero.cta2">Read the contract</a></div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="browser"><div class="bar"><i></i><i></i><i></i><span>sharefeed.sasateguh.com</span></div>
+          <div class="desk">
+            <div class="vals">
+              <div><div class="lbl" data-i="label.tokenPrice"></div><div class="v num" data-f="token"></div></div>
+              <div><div class="lbl" data-i="label.multiplier"></div><div class="v num" data-f="multX"></div></div>
+              <div><div class="lbl" data-i="label.sharePrice"></div><div class="v acc num" data-f="share"></div></div>
+            </div>
+            <div><div class="lbl">latestRoundData()</div><pre data-f="pre"></pre></div>
+          </div>
+        </div>
+        <div class="phone"><div class="screen"><div class="app">
+          <div class="chips" data-f="chips"></div>
+          <div><div class="lbl" data-i="label.sharePrice"></div><div class="big num" data-f="share"></div></div>
+          <dl><dt data-i="label.tokenPrice"></dt><dd data-f="token"></dd><dt data-i="label.multiplier"></dt><dd data-f="multX"></dd></dl>
+          <div class="alert"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="8"/><path d="M10 5.5v5l3 2"/></svg><span data-f="alert"></span></div>
+          <div class="note" data-f="src"></div>
+        </div></div></div>
+      </div>
+    </div>
+
+    <canvas class="ribbon" id="ribbon" role="img"></canvas>
+    <div class="legend"><span id="leg-token"></span><span id="leg-share"></span></div>
+  </section>
+
+  <section class="section" id="try">
+    <div class="split">
+      <div>
+        <h2 data-i="try.h">Pick a token. Read it live.</h2>
+        <p class="lede" data-i="try.p"></p>
+      </div>
+      <div class="picker" role="group" id="picker"></div>
+    </div>
+    <div class="reader" id="reader" aria-live="polite">
+      <div class="vals3">
+        <div><div class="lbl" data-i="label.tokenPrice"></div><div class="v num" data-f="token"></div></div>
+        <div class="op num" aria-hidden="true">÷</div>
+        <div><div class="lbl" data-i="label.multiplier"></div><div class="v num" data-f="mult"></div></div>
+        <div class="op num" aria-hidden="true">=</div>
+        <div><div class="lbl" data-i="label.sharePrice"></div><div class="v acc num" data-f="share"></div></div>
+      </div>
+      <div class="alert" data-f="alertBox"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 5.5v5l3 2"/></svg><span data-f="alert"></span></div>
+      <div class="readfoot"><span class="fine" data-f="src"></span><span class="fine" data-f="updated"></span><button type="button" class="btn small" id="refresh" data-i="try.refresh">Read again</button></div>
+      <p class="fine warn" data-f="err" hidden></p>
+    </div>
+  </section>
+
+  <section class="section" id="twap">
+    <div class="twap">
+      <div><h2 data-i="twap.h"></h2><p class="lede" id="twap-p"></p></div>
+      <div class="pair">
+        <div><div class="n bad num" id="twap-naive"></div><div class="fine" id="twap-naive-l"></div></div>
+        <div><div class="n num" id="twap-ours"></div><div class="fine" id="twap-ours-l"></div></div>
+      </div>
+    </div>
+    <canvas class="chart" id="twap-chart" role="img"></canvas>
+    <div class="legend"><span data-i="twap.legNaive"></span><span data-i="twap.legOurs"></span></div>
+    <p class="fine" id="twap-note"></p>
+  </section>
+
+  <section class="section" id="sepolia">
+    <h2 data-i="sep.h"></h2>
+    <p class="lede" data-i="sep.p"></p>
+    <div class="feeds" id="feeds"></div>
+    <div class="cp">
+      <div>
+        <h3 data-i="cp.h"></h3>
+        <p data-i="cp.p"></p>
+        <div class="actions"><button type="button" class="btn primary" id="cp-btn" data-i="cp.btn">Call checkpoint()</button></div>
+        <p class="fine" id="cp-status" aria-live="polite"></p>
+      </div>
+      <div class="count">
+        <h3 data-i="count.h"></h3>
+        <div class="countn" id="count"></div>
+        <p class="fine" id="count-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="build">
+    <h2 data-i="build.h"></h2>
+    <p class="lede" data-i="build.p"></p>
+    <div class="code">
+      <div><h3 data-i="build.sol"></h3><pre><code id="code-sol"></code></pre></div>
+      <div><h3 data-i="build.ts"></h3><pre><code id="code-ts"></code></pre></div>
+    </div>
+    <div class="actions"><a class="btn" id="repo" href="#" data-i="build.repo">Read the source</a></div>
+  </section>
+
+  <section class="section" id="not">
+    <h2 data-i="not.h"></h2>
+    <ul class="not"><li data-i="not.1"></li><li data-i="not.2"></li><li data-i="not.3"></li><li data-i="not.4"></li></ul>
+  </section>
+  </main>
+</div>
+<footer><div class="wrap" data-i="foot"></div></footer>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>

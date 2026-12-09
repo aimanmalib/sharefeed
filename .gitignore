@@ -16,3 +16,6 @@ coverage/
 dalaman/
 CLAUDE.md
 docs/PELAN-*.md
+test-results/
+playwright-report/
+.playwright-result.json

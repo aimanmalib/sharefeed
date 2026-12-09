@@ -74,3 +74,8 @@
   `0x43bd0bf6…`, then ShareFeed NVDAc 13,335,999,999 / SNDKc 9,301,567,500, fresh for ≈ 258,000 s. Crontab line
   `SHAREFEED-MIRROR` installed (`17 1,7,13,19 * * 1-6`). ≈ 4.4e11 wei per mirror tx; mirror wallet holds ≈ 9.96e14 wei.
   vitest +15 (`tests/mirror-plan.test.ts` 12, `tests/mirror-cron.test.ts` 3).
+- 2026-12-10 00:40 — P5 demo site (`apps/web`, ADR 0008) in the approved direction A. Live mainnet read checked once
+  from the host (Chromium): SNDKc 738.75 ÷ 8 = 92.34 at block 68,217,707; Sepolia ShareFeeds answered (replay token
+  "change to ×8 in 1 d 23 h"); outside checkpoint callers = 0. Playwright offline: 9 checks + 3 screenshot runs pass
+  (WebKit iPhone 13, WebKit 320, Chromium 1440); iPhone 13 EN/BM light/dark in `evidence/shots/`. Removing the
+  `cp.btn` key from `ms.json` turns 2 vitest parity checks red. Mockups removed from the tree (history `d779ef1`).
