@@ -36,3 +36,6 @@
   pendingAction = (true, 1e18, 8e18, now + 172,800 s). Rerun resumes and only rewrites the summary.
   Record: `evidence/anvil-rehearsal-p4.json`. Tests: vitest +14 (`tests/sepolia-plan.test.ts`), forge +2 (`BuilderSuffix.t.sol`).
 - 2026-12-09 21:30 — BIP draft `docs/bip/01-20261209-share-price.md` (266 chars): `entri.py pos … semak` LULUS rc 0.
+- 2026-12-09 21:45 — Review fix: `scripts/chain/verify-sepolia.sh` cd'd to `scripts/contracts` (missing). Now resolves
+  `contracts/` from its own dir, resolves a relative `$1` before cd, and takes `FORGE`/`VERIFY_GAP_S` for tests. Regression
+  `tests/verify-sepolia.test.ts` runs it on `evidence/anvil-rehearsal-p4.json` with a fake forge (2 tests; red on old script).
