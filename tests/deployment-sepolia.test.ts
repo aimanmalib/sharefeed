@@ -8,26 +8,41 @@ import { builderSuffix } from "../scripts/chain/sepolia-plan.ts";
 
 const read = (p: string) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), "utf8"));
 const dep = read("deployments/base-sepolia.json");
+const txLog = read("deployments/base-sepolia.txs.json");
 const sourcify = read("evidence/sourcify-base-sepolia.json");
 const cfg = read("config/sharefeed.json");
 const demo = cfg.sepoliaDemo;
 const WAD = 10n ** 18n;
 
 type Tx = { step: string; from: string; hash: string; block: number; suffix: boolean; address?: string; contract?: string; ctorArgs?: string };
-const txs: Tx[] = dep.txs;
+const txs: Tx[] = txLog.txs;
 const created = txs.filter((t) => t.address);
 
 describe("deployments/base-sepolia.json", () => {
   it("is Base Sepolia, built with the configured builder code, from project wallets only", () => {
     expect(dep.chainId).toBe(cfg.rpc.baseSepolia.chainId);
     expect(dep.builderCode).toBe(demo.builderCode.code);
-    expect(dep.builderSuffix).toBe(builderSuffix([demo.builderCode.code]));
+    expect(txLog.chainId).toBe(dep.chainId);
+    expect(txLog.builderCode).toBe(dep.builderCode);
+    expect(txLog.builderSuffix).toBe(builderSuffix([demo.builderCode.code]));
     const roles = new Set(demo.projectWallets.map((w: { role: string }) => w.role));
     for (const t of txs) {
       expect(roles.has(t.from)).toBe(true);
       expect(t.suffix).toBe(true);
       expect(t.hash).toMatch(/^0x[0-9a-f]{64}$/);
     }
+  });
+
+  // Address scanners (the project gate checks eth_getCode on every 0x…40-hex match) must never read a tx hash or
+  // calldata as an address: the record holds contract addresses only; hashes, calldata and wallets live in base-sepolia.txs.json.
+  it("holds addresses only: every 0x hex value is exactly 20 bytes", () => {
+    const hex = JSON.stringify(dep).match(/0x[0-9a-fA-F]+/g) ?? [];
+    expect(hex.length).toBeGreaterThan(0);
+    for (const h of hex) expect(h.length, h).toBe(42);
+    expect(dep.txs).toBeUndefined();
+    // EOAs have no code: wallets belong to the tx log, so every address here is a deployed contract.
+    expect(dep.projectWallets).toBeUndefined();
+    expect(txLog.projectWallets).toEqual(demo.projectWallets);
   });
 
   it("has one transaction per step, in non-decreasing block order", () => {

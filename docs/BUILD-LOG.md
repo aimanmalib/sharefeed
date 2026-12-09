@@ -61,3 +61,8 @@
   mirrored token answer 74,873,600,000 ÷ 8. `scripts/chain/verify-sepolia.sh`: Sourcify `exact_match` (runtime) for all
   11, recorded in `evidence/sourcify-base-sepolia.json` (creation match is null by design: the suffix). New offline test
   `tests/deployment-sepolia.test.ts` (7) checks the record's shape, arithmetic and Sourcify coverage.
+- 2026-12-10 00:10 — P4 gate fix (ADR 0006): the gate read padded ctor args in `deployments/base-sepolia.json` as the
+  address `0x…4006ae1707f0f733` (no code). Record now holds contract addresses only; hashes, ctor args, builder suffix
+  and wallets moved to `deployments/base-sepolia.txs.json`. `eth_getCode` non-empty for all 11 addresses left in the
+  record. New test "holds addresses only" fails on the old record (60-char builder suffix) and passes now; verify script
+  test covers the split record (vitest 11 in the two files).

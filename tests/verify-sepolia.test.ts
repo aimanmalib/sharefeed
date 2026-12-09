@@ -50,3 +50,22 @@ describe("verify-sepolia.sh", () => {
     });
   });
 });
+
+describe("verify-sepolia.sh on the split deployments record", () => {
+  // deployments/base-sepolia.json keeps addresses only; the script must find the transactions in base-sepolia.txs.json.
+  const log = join(work, "forge-split.log");
+  const fake = join(work, "fake-forge-split");
+  writeFileSync(fake, `#!/usr/bin/env bash\necho "$*" >> "${log}"\n`);
+  chmodSync(fake, 0o755);
+  execFileSync("bash", [script], { cwd: root, env: { ...process.env, FORGE: fake, VERIFY_GAP_S: "0" }, encoding: "utf8" });
+  const calls = readFileSync(log, "utf8").trim().split("\n");
+  const created = JSON.parse(readFileSync(join(root, "deployments/base-sepolia.txs.json"), "utf8")).txs.filter((t: { address?: string }) => t.address);
+
+  it("verifies every created contract with its recorded ctor args", () => {
+    expect(calls.length).toBe(created.length);
+    created.forEach((t: { address: string; ctorArgs: string }, i: number) => {
+      expect(calls[i]).toContain(`verify-contract ${t.address} `);
+      expect(calls[i]).toContain(`--constructor-args ${t.ctorArgs} `);
+    });
+  });
+});

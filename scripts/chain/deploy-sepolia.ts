@@ -164,8 +164,10 @@ async function main() {
       await send(s.id, s.from, { to: state.addresses[s.target] as Hex, data: encodeFunctionData({ abi, functionName: s.fn, args }) });
     }
   }
-  save(outPath, await summary(pub, state, suffix));
-  log(`wrote ${outPath}`);
+  const { record, txLog } = await summary(pub, state, suffix);
+  save(outPath, record);
+  save(txLogPath(outPath), txLog);
+  log(`wrote ${outPath} + ${txLogPath(outPath)}`);
 }
 
 async function summary(pub: ReturnType<typeof createPublicClient>, state: State, suffix: Hex) {
@@ -185,19 +187,31 @@ async function summary(pub: ReturnType<typeof createPublicClient>, state: State,
     if (round[1] !== expected) throw new Error(`${sym}: latestRoundData ${round[1]} != expected ${expected}`);
     checks[sym] = { latestRoundDataAnswer: round[1], expected, mirroredTokenAnswer: src.feed.answer, multiplier: mult, pendingAction: pending };
   }
-  return {
+  const record = {
     $comment: "Base Sepolia demo deployment (ADR 0005). Values mirrored from Base mainnet by the project's mirror wallet: project work, never usage.",
     chainId: state.chainId,
     deployedAt: state.startedAt,
     mainnetMirrorBlock: Number(state.mainnetBlock),
     explorer: isLocal ? null : cfg.rpc.baseSepolia.explorer,
     builderCode: demo.builderCode.code,
-    builderSuffix: suffix,
-    projectWallets: demo.projectWallets,
     contracts,
     checks,
+  };
+  const txLog = {
+    $comment: "Transaction log of the Base Sepolia demo deployment (ADR 0005): hashes, creation ctor args for Sourcify, the builder-code suffix and the project wallets that sent them. Kept apart from base-sepolia.json so that file holds addresses only.",
+    chainId: state.chainId,
+    builderCode: demo.builderCode.code,
+    builderSuffix: suffix,
+    projectWallets: demo.projectWallets,
     txs: state.txs,
   };
+  return { record, txLog };
+}
+
+// The record keeps only contract addresses (no EOAs, no hashes, no calldata) so address scanners never read a hash or calldata as an address;
+// hashes and ctor args live next to it in <name>.txs.json.
+function txLogPath(p: string) {
+  return p.replace(/\.json$/, "") + ".txs.json";
 }
 
 main().catch((e) => {
