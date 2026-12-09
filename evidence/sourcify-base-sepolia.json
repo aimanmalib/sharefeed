@@ -1,0 +1,117 @@
+{
+  "$comment": "Sourcify status of every Base Sepolia contract in deployments/base-sepolia.json, read from https://sourcify.dev/server/v2/contract/84532/<address> after scripts/chain/verify-sepolia.sh. creationMatch is null by design: creation inputs end with the ERC-8021 builder-code suffix (ADR 0005), so only runtime code can match.",
+  "chainId": 84532,
+  "checkedAt": "2026-12-09T15:52:07Z",
+  "contracts": [
+    {
+      "step": "NVDAc.feed",
+      "contract": "MockFeed",
+      "address": "0x8bf307a0e1f9ee94f572c35099ff800739ad3074",
+      "match": "exact_match",
+      "runtimeMatch": "exact_match",
+      "creationMatch": null,
+      "verifiedAt": "2026-12-09T15:50:08Z",
+      "url": "https://repo.sourcify.dev/84532/0x8bf307a0e1f9ee94f572c35099ff800739ad3074"
+    },
+    {
+      "step": "NVDAc.token",
+      "contract": "MockB20",
+      "address": "0xe7630b22393c5ab49c9a846ac4c21f269e561a7e",
+      "match": "exact_match",
+      "runtimeMatch": "exact_match",
+      "creationMatch": null,
+      "verifiedAt": "2026-12-09T15:50:17Z",
+      "url": "https://repo.sourcify.dev/84532/0xe7630b22393c5ab49c9a846ac4c21f269e561a7e"
+    },
+    {
+      "step": "NVDAc.shareFeed",
+      "contract": "ShareFeed",
+      "address": "0xc92f17ebd6cf4dfe6c84fd7909855097c881bc91",
+      "match": "exact_match",
+      "runtimeMatch": "exact_match",
+      "creationMatch": null,
+      "verifiedAt": "2026-12-09T15:50:24Z",
+      "url": "https://repo.sourcify.dev/84532/0xc92f17ebd6cf4dfe6c84fd7909855097c881bc91"
+    },
+    {
+      "step": "NVDAc.twap",
+      "contract": "ShareTwap",
+      "address": "0xf1b06077b8467c9d57a2eab32daf979a5d5003be",
+      "match": "exact_match",
+      "runtimeMatch": "exact_match",
+      "creationMatch": null,
+      "verifiedAt": "2026-12-09T15:50:27Z",
+      "url": "https://repo.sourcify.dev/84532/0xf1b06077b8467c9d57a2eab32daf979a5d5003be"
+    },
+    {
+      "step": "SNDKc.feed",
+      "contract": "MockFeed",
+      "address": "0x4006ae1707f0f73309a4a57fdaba6f2ecf5d6204",
+      "match": "exact_match",
+      "runtimeMatch": "exact_match",
+      "creationMatch": null,
+      "verifiedAt": "2026-12-09T15:50:35Z",
+      "url": "https://repo.sourcify.dev/84532/0x4006ae1707f0f73309a4a57fdaba6f2ecf5d6204"
+    },
+    {
+      "step": "SNDKc.token",
+      "contract": "MockB20",
+      "address": "0x58be0ff9cf5a2351680c4895e053f04cf0ded9aa",
+      "match": "exact_match",
+      "runtimeMatch": "exact_match",
+      "creationMatch": null,
+      "verifiedAt": "2026-12-09T15:50:39Z",
+      "url": "https://repo.sourcify.dev/84532/0x58be0ff9cf5a2351680c4895e053f04cf0ded9aa"
+    },
+    {
+      "step": "SNDKc.shareFeed",
+      "contract": "ShareFeed",
+      "address": "0x83d4d839d3cba3d66c86ed38a18aca291e87be3a",
+      "match": "exact_match",
+      "runtimeMatch": "exact_match",
+      "creationMatch": null,
+      "verifiedAt": "2026-12-09T15:50:49Z",
+      "url": "https://repo.sourcify.dev/84532/0x83d4d839d3cba3d66c86ed38a18aca291e87be3a"
+    },
+    {
+      "step": "SNDKc.twap",
+      "contract": "ShareTwap",
+      "address": "0x1a380f4e13cf044eae45f60278c642aa006d7826",
+      "match": "exact_match",
+      "runtimeMatch": "exact_match",
+      "creationMatch": null,
+      "verifiedAt": "2026-12-09T15:50:55Z",
+      "url": "https://repo.sourcify.dev/84532/0x1a380f4e13cf044eae45f60278c642aa006d7826"
+    },
+    {
+      "step": "SNDKc-replay.token",
+      "contract": "MockB20",
+      "address": "0x5b777ef431e49d6e8f84530d2e5ecc057db99bd7",
+      "match": "exact_match",
+      "runtimeMatch": "exact_match",
+      "creationMatch": null,
+      "verifiedAt": "2026-12-09T15:51:06Z",
+      "url": "https://repo.sourcify.dev/84532/0x5b777ef431e49d6e8f84530d2e5ecc057db99bd7"
+    },
+    {
+      "step": "SNDKc-replay.shareFeed",
+      "contract": "ShareFeed",
+      "address": "0xfc4ec10d2b9103df0bcc8d593cf4dfdbee88cc59",
+      "match": "exact_match",
+      "runtimeMatch": "exact_match",
+      "creationMatch": null,
+      "verifiedAt": "2026-12-09T15:51:12Z",
+      "url": "https://repo.sourcify.dev/84532/0xfc4ec10d2b9103df0bcc8d593cf4dfdbee88cc59"
+    },
+    {
+      "step": "SNDKc-replay.twap",
+      "contract": "ShareTwap",
+      "address": "0x0a47947f586af2a6367c1fafbe93c678fa9e81c7",
+      "match": "exact_match",
+      "runtimeMatch": "exact_match",
+      "creationMatch": null,
+      "verifiedAt": "2026-12-09T15:51:24Z",
+      "url": "https://repo.sourcify.dev/84532/0x0a47947f586af2a6367c1fafbe93c678fa9e81c7"
+    }
+  ]
+}

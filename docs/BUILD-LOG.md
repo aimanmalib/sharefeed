@@ -52,3 +52,12 @@
   errors. Owner-taste scan: A clean; B one warning (device frame inside the scope counts as a nested card); C clean after
   the clock digits stopped being bare two-digit leaves. Fonts are self-hosted (OFL, see NOTICE). The chosen direction is
   carried into `apps/web`; the other two are deleted then.
+- 2026-12-09 23:50 — Base Sepolia deploy (P4), from the project test wallets only. The deployer had 0.0495 test ETH;
+  `node scripts/chain/deploy-sepolia.ts` sent 17 transactions, every one carrying the `bc_bhch2dwq` ERC-8021 suffix (read
+  back per tx): fund the mirror wallet, 11 creations (MockFeed ×2, MockB20 ×3, ShareFeed ×3, ShareTwap ×3), two feed
+  sets, the replay token's scheduled 1 → 8 change (effective 2026-12-11 15:48:27 UTC), two `checkpoint()` calls from the
+  mirror wallet (project work, never usage). Mainnet mirror block 68,204,639. `cast code` non-empty for all 11 addresses.
+  `cast call 0x83d4d839d3cba3d66c86ed38a18aca291e87be3a "latestRoundData()"` (SNDKc ShareFeed) = 9,359,200,000 =
+  mirrored token answer 74,873,600,000 ÷ 8. `scripts/chain/verify-sepolia.sh`: Sourcify `exact_match` (runtime) for all
+  11, recorded in `evidence/sourcify-base-sepolia.json` (creation match is null by design: the suffix). New offline test
+  `tests/deployment-sepolia.test.ts` (7) checks the record's shape, arithmetic and Sourcify coverage.
