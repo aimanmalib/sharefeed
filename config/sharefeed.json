@@ -83,5 +83,46 @@
     "geckoTerminal": "https://api.geckoterminal.com/api/v2",
     "geckoMinIntervalMs": 2500,
     "roundsAfterChange": 4
+  },
+  "sepoliaDemo": {
+    "$comment": "Base Sepolia demo (P4, ADR 0005). Mock B20 tokens + mock feeds hold values copied from Base mainnet by the project's mirror wallet: project work, never usage. Keys live outside the repo (keysDir, files sepolia-<role>, 0600). guardWindow = alerts.warningWindowSeconds, maxStaleness = feed.maxStalenessSeconds.",
+    "keysDir": "~/.config/sharefeed/keys",
+    "projectWallets": [
+      {
+        "role": "deployer",
+        "address": "0x3035d5781e8F20f6cFeF01E6D0f6379Adacb7F5e"
+      },
+      {
+        "role": "cermin",
+        "address": "0x7e50AC64958D50b28eb330d083CF23e4de896aA8"
+      }
+    ],
+    "builderCode": {
+      "$comment": "ERC-8021 schema-0 suffix on every transaction, creations included. Registered for the deployer wallet; the same wallet always gets the same code.",
+      "code": "bc_bhch2dwq",
+      "wallet": "0x3035d5781e8F20f6cFeF01E6D0f6379Adacb7F5e",
+      "registeredAt": "2026-12-09T13:10:00Z",
+      "source": "POST https://api.base.dev/v1/agents/builder-codes"
+    },
+    "mirrorTokens": [
+      "NVDAc",
+      "SNDKc"
+    ],
+    "twapCapacity": 64,
+    "replay": {
+      "$comment": "Demo token that replays the real SNDKc 1 -> 8 change (mainnet block 59,802,122) on the SNDKc mock feed, scheduled leadSeconds after deployment so the warning is visible.",
+      "symbol": "SNDKc-replay",
+      "feedOf": "SNDKc",
+      "fromMultiplier": "1000000000000000000",
+      "toMultiplier": "8000000000000000000",
+      "leadSeconds": 172800
+    },
+    "checkpoints": {
+      "symbol": "SNDKc-replay",
+      "count": 2
+    },
+    "minDeployerBalanceWei": "2000000000000000",
+    "minMirrorBalanceWei": "500000000000000",
+    "receiptTimeoutMs": 120000
   }
 }

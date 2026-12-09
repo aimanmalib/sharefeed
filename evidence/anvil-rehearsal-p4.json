@@ -1,0 +1,251 @@
+{
+  "$comment": "Base Sepolia demo deployment (ADR 0005). Values mirrored from Base mainnet by the project's mirror wallet: project work, never usage.",
+  "chainId": 31337,
+  "deployedAt": "2026-12-09T13:15:00.789Z",
+  "mainnetMirrorBlock": 68158610,
+  "explorer": null,
+  "builderCode": "bc_bhch2dwq",
+  "builderSuffix": "0x62635f62686368326477710b0080218021802180218021802180218021",
+  "projectWallets": [
+    {
+      "role": "deployer",
+      "address": "0x3035d5781e8F20f6cFeF01E6D0f6379Adacb7F5e"
+    },
+    {
+      "role": "cermin",
+      "address": "0x7e50AC64958D50b28eb330d083CF23e4de896aA8"
+    }
+  ],
+  "contracts": {
+    "NVDAc": {
+      "b20": "0xe7630b22393c5ab49c9a846ac4c21f269e561a7e",
+      "feed": "0x8bf307a0e1f9ee94f572c35099ff800739ad3074",
+      "shareFeed": "0xc92f17ebd6cf4dfe6c84fd7909855097c881bc91",
+      "twap": "0xf1b06077b8467c9d57a2eab32daf979a5d5003be"
+    },
+    "SNDKc": {
+      "b20": "0x58be0ff9cf5a2351680c4895e053f04cf0ded9aa",
+      "feed": "0x4006ae1707f0f73309a4a57fdaba6f2ecf5d6204",
+      "shareFeed": "0x83d4d839d3cba3d66c86ed38a18aca291e87be3a",
+      "twap": "0x1a380f4e13cf044eae45f60278c642aa006d7826"
+    },
+    "SNDKc-replay": {
+      "b20": "0x5b777ef431e49d6e8f84530d2e5ecc057db99bd7",
+      "feed": "0x4006ae1707f0f73309a4a57fdaba6f2ecf5d6204",
+      "shareFeed": "0xfc4ec10d2b9103df0bcc8d593cf4dfdbee88cc59",
+      "twap": "0x0a47947f586af2a6367c1fafbe93c678fa9e81c7"
+    }
+  },
+  "checks": {
+    "NVDAc": {
+      "latestRoundDataAnswer": "13233999999",
+      "expected": "13233999999",
+      "mirroredTokenAnswer": "13241119092",
+      "multiplier": "1000537939576369481",
+      "pendingAction": [
+        false,
+        "1000537939576369481",
+        "1000537939576369481",
+        "0",
+        "0"
+      ]
+    },
+    "SNDKc": {
+      "latestRoundDataAnswer": "8766000000",
+      "expected": "8766000000",
+      "mirroredTokenAnswer": "70128000000",
+      "multiplier": "8000000000000000000",
+      "pendingAction": [
+        false,
+        "8000000000000000000",
+        "8000000000000000000",
+        "0",
+        "0"
+      ]
+    },
+    "SNDKc-replay": {
+      "latestRoundDataAnswer": "70128000000",
+      "expected": "70128000000",
+      "mirroredTokenAnswer": "70128000000",
+      "multiplier": "1000000000000000000",
+      "pendingAction": [
+        true,
+        "1000000000000000000",
+        "8000000000000000000",
+        "1796994894",
+        "172792"
+      ]
+    }
+  },
+  "txs": [
+    {
+      "step": "fund.cermin",
+      "from": "deployer",
+      "hash": "0x25abf6f2589f62680d98c0e8b677d8fa813b68b9662b4c61a0f0bf67a3484a5b",
+      "block": 1,
+      "gasUsed": "22130",
+      "suffix": true
+    },
+    {
+      "step": "NVDAc.feed",
+      "from": "deployer",
+      "hash": "0xa60ce651d1484cf9a2ff0e58d0761978c389d1f73da961ca4707712e6cfe6662",
+      "block": 2,
+      "gasUsed": "378475",
+      "suffix": true,
+      "address": "0x8bf307a0e1f9ee94f572c35099ff800739ad3074",
+      "contract": "MockFeed",
+      "ctorArgs": "0x0000000000000000000000007e50ac64958d50b28eb330d083cf23e4de896aa800000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000000d436f696e62617365204e56444100000000000000000000000000000000000000"
+    },
+    {
+      "step": "NVDAc.token",
+      "from": "deployer",
+      "hash": "0xa6cde8d0edf4f5ace2ac0edf16420803b941822c1dba303eb902ea2e777f77d2",
+      "block": 3,
+      "gasUsed": "392684",
+      "suffix": true,
+      "address": "0xe7630b22393c5ab49c9a846ac4c21f269e561a7e",
+      "contract": "MockB20",
+      "ctorArgs": "0x0000000000000000000000007e50ac64958d50b28eb330d083cf23e4de896aa800000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000de29ff478c0314900000000000000000000000000000000000000000000000000000000000000054e56444163000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "step": "NVDAc.shareFeed",
+      "from": "deployer",
+      "hash": "0xb754d333b2199aa61693ffd93d3d4c1cc2057b06c5e80cbad960e3a48397b3c4",
+      "block": 4,
+      "gasUsed": "759118",
+      "suffix": true,
+      "address": "0xc92f17ebd6cf4dfe6c84fd7909855097c881bc91",
+      "contract": "ShareFeed",
+      "ctorArgs": "0x0000000000000000000000008bf307a0e1f9ee94f572c35099ff800739ad3074000000000000000000000000e7630b22393c5ab49c9a846ac4c21f269e561a7e000000000000000000000000000000000000000000000000000000000003f480000000000000000000000000000000000000000000000000000000000001518000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000054e56444163000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "step": "NVDAc.twap",
+      "from": "deployer",
+      "hash": "0xa5877d563f5e7813a815aa400666ac9172780949fb5d24a5ae057ee48d27b4f7",
+      "block": 5,
+      "gasUsed": "786277",
+      "suffix": true,
+      "address": "0xf1b06077b8467c9d57a2eab32daf979a5d5003be",
+      "contract": "ShareTwap",
+      "ctorArgs": "0x000000000000000000000000c92f17ebd6cf4dfe6c84fd7909855097c881bc910000000000000000000000000000000000000000000000000000000000000040"
+    },
+    {
+      "step": "SNDKc.feed",
+      "from": "deployer",
+      "hash": "0xe4f34966551b8610086f5ef164c03ebd272788f6696382ed82c5af075b7b0462",
+      "block": 6,
+      "gasUsed": "378475",
+      "suffix": true,
+      "address": "0x4006ae1707f0f73309a4a57fdaba6f2ecf5d6204",
+      "contract": "MockFeed",
+      "ctorArgs": "0x0000000000000000000000007e50ac64958d50b28eb330d083cf23e4de896aa800000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000000d436f696e6261736520534e444b00000000000000000000000000000000000000"
+    },
+    {
+      "step": "SNDKc.token",
+      "from": "deployer",
+      "hash": "0xc55e75ce265a80bc816915166d60ae28f310ba70dc3b2ba27f6c0a0ba3641642",
+      "block": 7,
+      "gasUsed": "392660",
+      "suffix": true,
+      "address": "0x58be0ff9cf5a2351680c4895e053f04cf0ded9aa",
+      "contract": "MockB20",
+      "ctorArgs": "0x0000000000000000000000007e50ac64958d50b28eb330d083cf23e4de896aa800000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000006f05b59d3b2000000000000000000000000000000000000000000000000000000000000000000005534e444b63000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "step": "SNDKc.shareFeed",
+      "from": "deployer",
+      "hash": "0xbf5bab3b7a8b5e2f9f987a67ad9343db24037a44b65b0a61951a775d8d8b4f89",
+      "block": 8,
+      "gasUsed": "759118",
+      "suffix": true,
+      "address": "0x83d4d839d3cba3d66c86ed38a18aca291e87be3a",
+      "contract": "ShareFeed",
+      "ctorArgs": "0x0000000000000000000000004006ae1707f0f73309a4a57fdaba6f2ecf5d620400000000000000000000000058be0ff9cf5a2351680c4895e053f04cf0ded9aa000000000000000000000000000000000000000000000000000000000003f480000000000000000000000000000000000000000000000000000000000001518000000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000005534e444b63000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "step": "SNDKc.twap",
+      "from": "deployer",
+      "hash": "0x9bb27ca5ec2ebb77b2f388c65c9d97f01fbfa63c2c16b88c271e7052a3c50c9b",
+      "block": 9,
+      "gasUsed": "786277",
+      "suffix": true,
+      "address": "0x1a380f4e13cf044eae45f60278c642aa006d7826",
+      "contract": "ShareTwap",
+      "ctorArgs": "0x00000000000000000000000083d4d839d3cba3d66c86ed38a18aca291e87be3a0000000000000000000000000000000000000000000000000000000000000040"
+    },
+    {
+      "step": "SNDKc-replay.token",
+      "from": "deployer",
+      "hash": "0x73138b2c58e51d1b296a7c823fb49b50d8365a18b1d5182aca9df3a9f0ad67d9",
+      "block": 10,
+      "gasUsed": "392744",
+      "suffix": true,
+      "address": "0x5b777ef431e49d6e8f84530d2e5ecc057db99bd7",
+      "contract": "MockB20",
+      "ctorArgs": "0x0000000000000000000000007e50ac64958d50b28eb330d083cf23e4de896aa800000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000de0b6b3a7640000000000000000000000000000000000000000000000000000000000000000000c534e444b632d7265706c61790000000000000000000000000000000000000000"
+    },
+    {
+      "step": "SNDKc-replay.shareFeed",
+      "from": "deployer",
+      "hash": "0x691b885e8135d93c36ff59d0749b77cd74a9acd6d23a1470730f66f69cc8bf07",
+      "block": 11,
+      "gasUsed": "759202",
+      "suffix": true,
+      "address": "0xfc4ec10d2b9103df0bcc8d593cf4dfdbee88cc59",
+      "contract": "ShareFeed",
+      "ctorArgs": "0x0000000000000000000000004006ae1707f0f73309a4a57fdaba6f2ecf5d62040000000000000000000000005b777ef431e49d6e8f84530d2e5ecc057db99bd7000000000000000000000000000000000000000000000000000000000003f480000000000000000000000000000000000000000000000000000000000001518000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000000000000c534e444b632d7265706c61790000000000000000000000000000000000000000"
+    },
+    {
+      "step": "SNDKc-replay.twap",
+      "from": "deployer",
+      "hash": "0x20914bc65ea3e52677eb937332611151bdd6ac90fa76370dcba32ebde0ec74fa",
+      "block": 12,
+      "gasUsed": "786277",
+      "suffix": true,
+      "address": "0x0a47947f586af2a6367c1fafbe93c678fa9e81c7",
+      "contract": "ShareTwap",
+      "ctorArgs": "0x000000000000000000000000fc4ec10d2b9103df0bcc8d593cf4dfdbee88cc590000000000000000000000000000000000000000000000000000000000000040"
+    },
+    {
+      "step": "NVDAc.feed.set",
+      "from": "cermin",
+      "hash": "0x697098a265a42db352f2ca382ab566e9a75b58f14d1eb0e60db36927c2c31ac9",
+      "block": 13,
+      "gasUsed": "90807",
+      "suffix": true
+    },
+    {
+      "step": "SNDKc.feed.set",
+      "from": "cermin",
+      "hash": "0xfd7bd56b660c7b898ad06088497603d52e94ee8d1856c7c334e6a129cc043379",
+      "block": 14,
+      "gasUsed": "90795",
+      "suffix": true
+    },
+    {
+      "step": "SNDKc-replay.token.setScheduled",
+      "from": "cermin",
+      "hash": "0xd5edb971c732cd2d7380d59d21f018ddebb9a376ce3cd6c1b27754a3b9ea1a99",
+      "block": 15,
+      "gasUsed": "53340",
+      "suffix": true
+    },
+    {
+      "step": "SNDKc-replay.twap.checkpoint.1",
+      "from": "cermin",
+      "hash": "0x8ba561ed64cd5295fdfaa1c1542e5f3425769b696fcfbe9bb457230176f5f3f8",
+      "block": 16,
+      "gasUsed": "118278",
+      "suffix": true
+    },
+    {
+      "step": "SNDKc-replay.twap.checkpoint.2",
+      "from": "cermin",
+      "hash": "0x57a01580668e83daf2b39a8cd17946bd0bb3f9f6191fb1058a69b3da6e1418aa",
+      "block": 17,
+      "gasUsed": "147925",
+      "suffix": true
+    }
+  ]
+}

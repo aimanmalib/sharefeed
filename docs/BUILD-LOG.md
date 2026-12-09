@@ -26,3 +26,13 @@
   `packages/sdk/test/twap.test.ts` assert the same numbers. Host: vitest 64 (11 files), forge 43.
 - 2026-12-09 21:05 — Sabotage: SDK pending rule → naive `newUIMultiplier != 0` → 6 vitest failed (SNDKc-after-change case,
   shared pending vectors); `toSharePrice` `÷` → `×` → 5 failed. Both restored.
+- 2026-12-09 21:20 — P4 (part): project test wallets created with `cast wallet new` (keys 0600 in `~/.config/sharefeed/keys`,
+  values never printed): deployer `0x3035d5781e8F20f6cFeF01E6D0f6379Adacb7F5e`, mirror `0x7e50AC64958D50b28eb330d083CF23e4de896aA8`.
+  Builder Code `bc_bhch2dwq` registered for the deployer (api.base.dev). Base Sepolia balance 0: every faucet checked needs a
+  login or API key → hand-lane item 9 (`entri.py pemilik 2026-stocks-maxxing-season`), target Fri 11 Dec 12:00 MYT. ADR 0005.
+- 2026-12-09 21:25 — Anvil rehearsal of `scripts/chain/deploy-sepolia.ts` with live mainnet values (mainnet block 68,158,610):
+  17 transactions, all ending with the ERC-8021 suffix; `cast call <SNDKc ShareFeed> latestRoundData()` = 8,766,000,000
+  = mirrored token answer 70,128,000,000 ÷ 8; NVDAc 13,233,999,999 (13,241,119,092 ÷ 1.000537…); `SNDKc-replay`
+  pendingAction = (true, 1e18, 8e18, now + 172,800 s). Rerun resumes and only rewrites the summary.
+  Record: `evidence/anvil-rehearsal-p4.json`. Tests: vitest +14 (`tests/sepolia-plan.test.ts`), forge +2 (`BuilderSuffix.t.sol`).
+- 2026-12-09 21:30 — BIP draft `docs/bip/01-20261209-share-price.md` (266 chars): `entri.py pos … semak` LULUS rc 0.
