@@ -5,7 +5,7 @@
 
 ## Context
 - Base Sepolia has no B20 token and no "Coinbase <TICKER>" feed, so the demo needs `MockB20` + `MockFeed` whose values the
-  project copies from Base mainnet (PELAN facts).
+  project copies from Base mainnet (measured values, `docs/RESEARCH.md`).
 - Only NVDA and SNDK have a documented mainnet feed (`config/tokens.json`, from `lopeselio/base-stocks`). JNJc and PMc have
   none, so there is nothing true to mirror for them.
 - Every faucet checked for Base Sepolia (Alchemy, Coinbase CDP, Chainstack, QuickNode) needs a login, an API key or a mainnet

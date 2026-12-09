@@ -29,7 +29,7 @@
 - 2026-12-09 21:20 — P4 (part): project test wallets created with `cast wallet new` (keys 0600 in `~/.config/sharefeed/keys`,
   values never printed): deployer `0x3035d5781e8F20f6cFeF01E6D0f6379Adacb7F5e`, mirror `0x7e50AC64958D50b28eb330d083CF23e4de896aA8`.
   Builder Code `bc_bhch2dwq` registered for the deployer (api.base.dev). Base Sepolia balance 0: every faucet checked needs a
-  login or API key → hand-lane item 9 (`entri.py pemilik 2026-stocks-maxxing-season`), target Fri 11 Dec 12:00 MYT. ADR 0005.
+  login or API key → a manual faucet step outside the repo, target Fri 11 Dec 12:00 MYT. ADR 0005.
 - 2026-12-09 21:25 — Anvil rehearsal of `scripts/chain/deploy-sepolia.ts` with live mainnet values (mainnet block 68,158,610):
   17 transactions, all ending with the ERC-8021 suffix; `cast call <SNDKc ShareFeed> latestRoundData()` = 8,766,000,000
   = mirrored token answer 70,128,000,000 ÷ 8; NVDAc 13,233,999,999 (13,241,119,092 ÷ 1.000537…); `SNDKc-replay`
@@ -39,3 +39,8 @@
 - 2026-12-09 21:45 — Review fix: `scripts/chain/verify-sepolia.sh` cd'd to `scripts/contracts` (missing). Now resolves
   `contracts/` from its own dir, resolves a relative `$1` before cd, and takes `FORGE`/`VERIFY_GAP_S` for tests. Regression
   `tests/verify-sepolia.test.ts` runs it on `evidence/anvil-rehearsal-p4.json` with a fake forge (2 tests; red on old script).
+- 2026-12-09 21:55 — Internal notes out of the tree: the plan file under `docs/` and the agent notes file at the root are no
+  longer tracked (kept locally and ignored via `.gitignore`: `dalaman/`, the root notes file, the plan-file glob). Internal
+  wording in the Depot workflow comments, ADR 0005, the SDK pending-rule comment and this log was rewritten. Internal-terms
+  scan after the change: two `.gitignore` lines only, both intentional — `.autopilot/` (local runner state must never be
+  committed) and the plan-file glob (stops the plan coming back).

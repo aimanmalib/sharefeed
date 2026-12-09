@@ -11,3 +11,8 @@ state/
 contracts/lcov.info
 coverage/
 .vitest-result.json
+
+# Internal agent notes and the project plan live outside the public tree
+dalaman/
+CLAUDE.md
+docs/PELAN-*.md

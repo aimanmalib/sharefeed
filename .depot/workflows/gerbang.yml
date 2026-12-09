@@ -1,8 +1,8 @@
 # stack=pnpm-web → .depot/workflows/gerbang.yml
-# Gerbang sharefeed di Depot CI (mesin jauh) — dipanggil oleh ~/bin/gerbang-depot.sh (autopilot gerbang_jauh / deploy), bukan push/PR.
-# Dijana `~/bin/depot-workflow.sh` dari ~/ops/depot/templat/gerbang-pnpm-web.yml; P0 menambah submodul + Foundry (contracts/).
-# ⚠ pnpm dipasang GLOBAL (`npx -y pnpm install` tidak meletakkannya di PATH langkah seterusnya — diukur 25 Okt 2026).
-# Tiada rahsia: nilai sintetik dalam `env`; pelari Depot TIADA /etc/machine-id.
+# Sharefeed test gate on Depot CI (remote runner), started by ~/bin/gerbang-depot.sh, not on push/PR.
+# Generated from the pnpm-web gate template; adds the forge-std submodule + Foundry for contracts/.
+# pnpm is installed globally (`npx -y pnpm install` does not put it on PATH for later steps).
+# No secrets: synthetic values in `env`; the Depot runner has no /etc/machine-id.
 name: gerbang
 on: workflow_dispatch
 jobs:
@@ -24,15 +24,15 @@ jobs:
         with:
           version: stable
       - run: npm i -g pnpm@12.9.1 && cd . && pnpm install --frozen-lockfile
-      # Pelayar Playwright (16 Nov 2026, portal-depot-pelayar D-DP3): templat ini dahulu TIADA langkah pasang, jadi gerbang hijau hanya
-      # selagi mesin Depot kebetulan membawa cache pelayar. Bersyarat: repo tanpa Playwright tidak membayar apa-apa. Versi = lockfile.
-      - name: Playwright — pasang pelayar (jika repo memakainya)
+      # Playwright browsers: installed only when the repo depends on Playwright (version from the lockfile),
+      # so the gate never relies on a browser cache that happens to be on the runner.
+      - name: Playwright — install browsers (when the repo uses it)
         run: |
           if [ -x "./node_modules/.bin/playwright" ]; then
             cd "." && pnpm exec playwright install --with-deps chromium webkit
           elif [ -f package-lock.json ] && grep -q '"node_modules/playwright"' package-lock.json; then
             npm ci && npx --no-install playwright install --with-deps chromium webkit
           else
-            echo "Playwright tiada dalam . mahupun package-lock.json akar — langkau pasang pelayar"
+            echo "Playwright not in . nor in the root package-lock.json — skipping browser install"
           fi
       - run: bash scripts/gerbang-ujian.sh
