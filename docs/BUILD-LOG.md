@@ -13,3 +13,9 @@
 - 2026-12-09 20:25 — Sabotage: `isChangePending` → `newUIMultiplier !== 0n` makes `tests/evidence-p1.test.ts` pending-rule test
   fail (1 failed / 7 passed); restored.
 - 2026-12-09 20:35 — Depot gate run `4xkt1cp0l8` (log `l5gqcbb5pp`) on P1: vitest 32, forge 5, coverage 100 %, PASS.
+- 2026-12-09 20:50 — P2 contracts: `ShareFeed` (share-equivalent AggregatorV3, `pendingAction`, `assertNoActionWithin`),
+  `ShareTwap` (split-adjusted TWAP, public `checkpoint()`), `MockB20` + `MockFeed` (mirror-only setters), shared
+  `evidence/vectors.json` (ADR 0003). Host: forge 42 tests (5 fuzz × 1000), `contracts/src` line coverage 100 % (156/156);
+  vitest `tests/vectors.test.ts` 6. SNDKc replay: TWAP across 1 → 8 within 1 % of spot; naive share-price blend > 300 % off.
+- 2026-12-09 20:50 — Sabotage: `÷ multiplier` → `× multiplier` in `ShareFeed.toSharePrice` → forge 9 failed / 33 passed;
+  restored. `grep -E "payable|transfer\(|delegatecall|selfdestruct" contracts/src` = no match.

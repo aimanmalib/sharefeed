@@ -1,0 +1,142 @@
+{
+  "$comment": "Shared vectors for forge (contracts/test/Vectors.t.sol) and vitest (tests/vectors.test.ts; P3 SDK). Inputs copied from evidence/mainnet-p1.json (tests check they match); expected = answer * 1e18 / uiMultiplier rounded down (ADR 0003). Integers are decimal strings.",
+  "sharePrice": {
+    "name": [
+      "SNDKc last round before 1->8, multiplier 1",
+      "SNDKc same round read at effectiveAt, multiplier 8",
+      "SNDKc first round after change, multiplier 8",
+      "SNDKc head round, multiplier 8",
+      "NVDAc head round, dividend multiplier",
+      "NVDAc round before dividend change"
+    ],
+    "answer": [
+      "75984100000",
+      "75984100000",
+      "70921999992",
+      "68576000000",
+      "12856312200",
+      "23025000000"
+    ],
+    "uiMultiplier": [
+      "1000000000000000000",
+      "8000000000000000000",
+      "8000000000000000000",
+      "8000000000000000000",
+      "1000537939576369481",
+      "1000537939576369481"
+    ],
+    "expected": [
+      "75984100000",
+      "9498012500",
+      "8865249999",
+      "8572000000",
+      "12849399999",
+      "23012620600"
+    ]
+  },
+  "pending": {
+    "name": [
+      "NVDAc at head",
+      "SNDKc at head",
+      "JNJc at head",
+      "PMc at head",
+      "SNDKc at announcement block",
+      "SNDKc one second before effectiveAt",
+      "SNDKc at effectiveAt"
+    ],
+    "uiMultiplier": [
+      "1000537939576369481",
+      "8000000000000000000",
+      "1003239311880434782",
+      "1558821201905386994",
+      "1000000000000000000",
+      "1000000000000000000",
+      "8000000000000000000"
+    ],
+    "newUIMultiplier": [
+      "1000537939576369481",
+      "8000000000000000000",
+      "1003239311880434782",
+      "1558821201905386994",
+      "8000000000000000000",
+      "8000000000000000000",
+      "8000000000000000000"
+    ],
+    "effectiveAt": [
+      "0",
+      "1795150800",
+      "0",
+      "0",
+      "1795150800",
+      "1795150800",
+      "1795150800"
+    ],
+    "now": [
+      "1796818700",
+      "1796818700",
+      "1796818700",
+      "1796818700",
+      "1795125205",
+      "1795150799",
+      "1795150800"
+    ],
+    "pending": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  "twapSndkc": {
+    "$comment": "SNDKc samples around the 1->8 change (offsets in config spike.sampleOffsetsSeconds): checkpoint at each timestamp with the feed answer and multiplier read at that block.",
+    "timestamp": [
+      "1794546000",
+      "1794891600",
+      "1795064400",
+      "1795129200",
+      "1795147200",
+      "1795150798",
+      "1795150800",
+      "1795150802",
+      "1795154400",
+      "1795172400",
+      "1795237200",
+      "1795410000",
+      "1795755600"
+    ],
+    "answer": [
+      "92454381107",
+      "82342117632",
+      "78941942766",
+      "75984100000",
+      "75984100000",
+      "75984100000",
+      "75984100000",
+      "75984100000",
+      "75984100000",
+      "75984100000",
+      "64944000000",
+      "66667954056",
+      "64402890536"
+    ],
+    "uiMultiplier": [
+      "1000000000000000000",
+      "1000000000000000000",
+      "1000000000000000000",
+      "1000000000000000000",
+      "1000000000000000000",
+      "1000000000000000000",
+      "8000000000000000000",
+      "8000000000000000000",
+      "8000000000000000000",
+      "8000000000000000000",
+      "8000000000000000000",
+      "8000000000000000000",
+      "8000000000000000000"
+    ],
+    "changeTimestamp": "1795150800"
+  }
+}
