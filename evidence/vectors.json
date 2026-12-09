@@ -137,6 +137,29 @@
       "8000000000000000000",
       "8000000000000000000"
     ],
-    "changeTimestamp": "1795150800"
+    "changeTimestamp": "1795150800",
+    "consult": {
+      "$comment": "Replay ALL samples into a ShareTwap with this capacity, then consult at the last sample's timestamp. expectedToken = consultTokenPrice(window), expectedShare = consult(window) (multiplier 8). windowTooLong must revert WindowTooLong. Values produced by the SDK replay (packages/sdk/src/twap.ts) and asserted by forge (Vectors.t.sol) and vitest.",
+      "capacity": "16",
+      "window": [
+        "7200",
+        "86400",
+        "604800",
+        "1209600"
+      ],
+      "expectedToken": [
+        "66667954056",
+        "66667954056",
+        "67506273746",
+        "77517725570"
+      ],
+      "expectedShare": [
+        "8333494257",
+        "8333494257",
+        "8438284218",
+        "9689715696"
+      ],
+      "windowTooLong": "1209601"
+    }
   }
 }

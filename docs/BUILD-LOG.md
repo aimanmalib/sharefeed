@@ -20,3 +20,9 @@
 - 2026-12-09 20:50 — Sabotage: `÷ multiplier` → `× multiplier` in `ShareFeed.toSharePrice` → forge 9 failed / 33 passed;
   restored. `grep -E "payable|transfer\(|delegatecall|selfdestruct" contracts/src` = no match.
 - 2026-12-09 21:00 — Depot gate run `wc09s7rxb9` (log `1rsp9pqvt0`) on `09b166b`: vitest 38, forge 42, coverage 100 %, PASS.
+- 2026-12-09 21:05 — P3 SDK (ADR 0004): `toSharePrice` + branded `TokenPrice`/`SharePrice`, `pendingAction`/`actionWithin`,
+  `readToken`/`readShareFeed` (viem multicall, one request each), `TwapReplay`/`replayTwap`. New shared vectors
+  `twapSndkc.consult` (2 h / 1 d / 7 d / 14 d at the last SNDKc sample): forge `test_SndkcReplay_ConsultVectors` and vitest
+  `packages/sdk/test/twap.test.ts` assert the same numbers. Host: vitest 64 (11 files), forge 43.
+- 2026-12-09 21:05 — Sabotage: SDK pending rule → naive `newUIMultiplier != 0` → 6 vitest failed (SNDKc-after-change case,
+  shared pending vectors); `toSharePrice` `÷` → `×` → 5 failed. Both restored.
