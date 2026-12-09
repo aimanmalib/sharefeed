@@ -2,7 +2,7 @@
 
 <h1 align="center">Sharefeed</h1>
 
-<p align="center"><img src="https://img.shields.io/badge/network-Base%20Sepolia-ff2f00" alt="Network: Base Sepolia"> <img src="https://img.shields.io/badge/tests-215%20vitest%20%C2%B7%2045%20forge-181818" alt="Tests: 215 vitest, 45 forge"> <img src="https://img.shields.io/badge/licence-MIT-181818" alt="Licence: MIT"></p>
+<p align="center"><img src="https://img.shields.io/badge/network-Base%20Sepolia-ff2f00" alt="Network: Base Sepolia"> <img src="https://img.shields.io/badge/tests-226%20vitest%20%C2%B7%2045%20forge-181818" alt="Tests: 226 vitest, 45 forge"> <img src="https://img.shields.io/badge/licence-MIT-181818" alt="Licence: MIT"></p>
 
 <p align="center"><b>Share-equivalent prices for B20 tokenized stocks on Base, as a feed your contract already knows how to read.</b> · <i>Harga setara saham untuk token saham B20 di Base, dalam bentuk suapan yang kontrak anda sudah tahu baca.</i><br>
 <a href="https://sharefeed.sasateguh.com"><b>live demo</b></a> · <a href="evidence/video/sharefeed-demo.mp4">▶︎ video, 84 s</a> · <a href="#run-it">Run it</a> · <a href="#tests-and-evidence">Tests and evidence</a> · <a href="#limits">Limits</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
@@ -126,7 +126,7 @@ Latest gate run on Depot CI, on the tree of this commit:
 
 | Check | Result |
 |---|---|
-| vitest | 215 tests in 22 files, all passed |
+| vitest | 226 tests in 23 files, all passed |
 | forge | 45 tests in 6 suites, all passed |
 | `contracts/src` line coverage | 100 % (gate minimum 95 %) |
 | Playwright (WebKit iPhone 13, WebKit 320 px, Chromium 1440) | 12 passed |
