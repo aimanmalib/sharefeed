@@ -8,3 +8,6 @@ broadcast/*/31337/
 state/
 .autopilot/
 *.log
+contracts/lcov.info
+coverage/
+.vitest-result.json

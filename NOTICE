@@ -1,0 +1,18 @@
+Sharefeed
+Copyright (c) 2026 Muhammad Aiman. Licensed under the MIT License (see LICENSE).
+
+This project uses or adapts material from the following MIT-licensed works. Their notices are reproduced as required.
+
+1. erc8056-toolkit — https://github.com/Ravenium22/erc8056-toolkit (MIT)
+   Used for: the scheduled-change rule (a change is pending only when effectiveAt is in the future and the new
+   multiplier differs from the current one) and the stale / paused oracle revert pattern.
+
+2. base-stocks — https://github.com/lopeselio/base-stocks (MIT)
+   Used for: B20 token and registry addresses on Base and the list of Chainlink "Coinbase <TICKER>" feeds.
+
+3. forge-std — https://github.com/foundry-rs/forge-std (MIT OR Apache-2.0), included as a git submodule for tests.
+
+Ideas without copied code (no clear licence, so no code was taken): nirholas/robinhood-chain-erc8056 ("feed answer is
+per token; divide by the multiplier") and the separate TokenPrice / SharePrice types.
+
+Full copyright lines of items 1 and 2 are copied from their LICENSE files when code from them is first included.

@@ -1,0 +1,46 @@
+{
+  "$comment": "Runtime values for Sharefeed. Code reads these; change them here, not in code. Decision record: docs/decisions/0001-repo-skeleton.md.",
+  "alerts": {
+    "$comment": "Warn when a scheduled multiplier change takes effect within this many seconds.",
+    "warningWindowSeconds": 86400
+  },
+  "feed": {
+    "$comment": "Stock feeds update on trading days only (24/5), so a weekend gap must not read as stale. 3 days = 259200 s.",
+    "maxStalenessSeconds": 259200
+  },
+  "rpc": {
+    "$comment": "Public RPC only. At most one request every minIntervalMs per host; HTTP 429 = bounded wait then stop; HTTP 403 = stop for that host. No rotating proxies.",
+    "minIntervalMs": 400,
+    "max429Retries": 3,
+    "baseMainnet": {
+      "chainId": 8453,
+      "primary": "https://base-rpc.publicnode.com",
+      "fallbacks": ["https://base.drpc.org", "https://1rpc.io/base", "https://mainnet.base.org"],
+      "explorer": "https://basescan.org"
+    },
+    "baseSepolia": {
+      "chainId": 84532,
+      "primary": "https://sepolia.base.org",
+      "fallbacks": ["https://base-sepolia-rpc.publicnode.com"],
+      "explorer": "https://base-sepolia.blockscout.com"
+    }
+  },
+  "b20": {
+    "$comment": "ERC-8056 multiplier fixed point (WAD). Token decimals per Coinbase B20 tokens.",
+    "multiplierScale": "1000000000000000000",
+    "tokenDecimals": 8
+  },
+  "selectors": {
+    "multiplier": "0x1b3ed722",
+    "uiMultiplier": "0xa60bf13d",
+    "balanceOfUI": "0x437a9958",
+    "newUIMultiplier": "0xdc767007",
+    "effectiveAt": "0x97a4064f"
+  },
+  "topics": {
+    "UIMultiplierUpdated": "0x2205df4534432b2f60654a3fdb48737ffdaf3e9edb1a498bd985bc026b15b055"
+  },
+  "gate": {
+    "contractLineCoverageMinPct": 95
+  }
+}
