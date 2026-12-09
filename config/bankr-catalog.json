@@ -1,0 +1,34 @@
+{
+  "$comment": "Bankr skill catalog entry (ADR 0013). scripts/bankr/catalog.mjs copies skillSource + logoSource and writes catalog.json and README-row.md under outDir/<slug>/; scripts/bankr/pr.sh opens one pull request from fork:branch to upstream. Text here is what the catalog shows.",
+  "slug": "sharefeed",
+  "provider": "Sharefeed",
+  "providerUrl": "https://sharefeed.sasateguh.com",
+  "skillSource": "content/bankr/sharefeed/SKILL.md",
+  "logoSource": "apps/web/public/logo.svg",
+  "outDir": "evidence/bankr-catalog",
+  "readmeDescription": "Read-only share-equivalent prices for Coinbase B20 tokenized stocks on Base: token price ÷ multiplier, and whether a multiplier change is scheduled. eth_call only, no key, no transactions.",
+  "demo": {
+    "title": "sharefeed-share-price.txt",
+    "language": "text",
+    "code": "User: What does one SNDK share cost on Base right now?\n\neth_call 0x388b0dC46C0Fb05A74BeE0994fa5b02c6Fcca2eA latestRoundData()  -> answer, updatedAt\neth_call 0xb200000000000000000000397293cb8cda9a10c5 uiMultiplier()    -> 8000000000000000000\n\nAgent: One SNDKc token is priced at <answer ÷ 1e8> (feed updated <updatedAt>). The multiplier is 8, so one share-equivalent costs <token price ÷ 8>. No multiplier change is scheduled. Check it on https://basescan.org/token/0xb200000000000000000000397293cb8cda9a10c5"
+  },
+  "setup": [
+    "Install: `install the sharefeed skill from https://github.com/BankrBot/skills/tree/main/sharefeed`",
+    "No key, account or wallet signature: the skill only makes eth_call reads on the public Base RPC, at most one request every 400 ms",
+    "Ask about a token such as SNDKc or NVDAc: its share-equivalent price, its multiplier, or whether a change is scheduled",
+    "Source: https://github.com/BankrBot/skills/tree/main/sharefeed"
+  ],
+  "pr": {
+    "upstream": "BankrBot/skills",
+    "fork": "aimanmalib/skills",
+    "branch": "add-sharefeed",
+    "base": "main",
+    "title": "Add sharefeed skill: read-only share-equivalent prices for Coinbase tokenized stocks on Base",
+    "bodyFile": "evidence/bankr-catalog/PR.md",
+    "authorName": "aimanmalib",
+    "intentFile": "~/.local/share/sharefeed/bankr-pr.niat",
+    "$comment": "trailer = extra commit-message line (empty = none). Owner decision pending (ADR 0013): the catalog repo asks for no AI-attribution lines; the house outside-PR check (gilap sumbang, D50) requires 'Co-Authored-By: Claude'. pr.sh refuses to push until 'trailerDecided' is true.",
+    "trailer": "",
+    "trailerDecided": false
+  }
+}

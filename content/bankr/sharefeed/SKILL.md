@@ -10,7 +10,7 @@ referenced. It does not trade, hold funds or give investment advice. Coinbase to
 available only to persons in eligible jurisdictions outside the United States.
 
 A Coinbase B20 token follows ERC-8056: its balance is counted in tokens, and `uiMultiplier()` (18 decimals, 1e18 = one
-share per token) says how many shares one token stands for. The Coinbase price feeds on Base price one TOKEN. So:
+share per token) says how many shares one token stands for. The Coinbase price feeds on Base price one token, not one share. So:
 
     share-equivalent price = feed answer × 1e18 / uiMultiplier      (rounded down, same decimals as the feed)
 

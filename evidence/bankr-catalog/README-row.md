@@ -1,0 +1,1 @@
+| [Sharefeed](https://sharefeed.sasateguh.com) | [sharefeed](sharefeed/) | Read-only share-equivalent prices for Coinbase B20 tokenized stocks on Base: token price ÷ multiplier, and whether a multiplier change is scheduled. eth_call only, no key, no transactions. |

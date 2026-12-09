@@ -109,3 +109,10 @@
   styles) → `bypassCSP`; second take: TWAP caption did not match the chart and the terminal overflowed → fixed. Entry:
   `entri.py repo-lain … tambah ~/sharefeed` + `trek-projek … Programmable ~/sharefeed` rc 0. `gilap readme --profil kod`
   LULUS ⚠1 (no community files).
+- 2026-12-10 03:50 — P7b Bankr catalog entry (ADR 0013): `config/bankr-catalog.json` → `scripts/bankr/catalog.mjs` →
+  `evidence/bankr-catalog/sharefeed/{SKILL.md,catalog.json,logo.svg}` + `README-row.md` + `PR.md`; vitest +8
+  (`tests/bankr-catalog.test.ts`); sabotage slug `share-feed` in catalog.json → 3 red. Upstream format read from
+  BankrBot/skills README at `4bf668a`. `scripts/bankr/pr.sh --dry-run`: 4 files, 110 insertions; without a trailer
+  `gilap sumbang` reports only the missing D50 line and the script blocks; with `Co-Authored-By: Claude …` it passes.
+  Push held until the owner picks the trailer rule. `SKILL.md` "price one TOKEN" → "price one token, not one share"
+  (house style check flags all-caps words).
