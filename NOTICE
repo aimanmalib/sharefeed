@@ -12,6 +12,9 @@ This project uses or adapts material from the following MIT-licensed works. Thei
 
 3. forge-std — https://github.com/foundry-rs/forge-std (MIT OR Apache-2.0), included as a git submodule for tests.
 
+4. Figtree (Erik Kennedy) and Geist Mono (Vercel) fonts — SIL Open Font License 1.1; licence texts in
+   apps/web/mockups/fonts/OFL-*.txt. Self-hosted for the demo site.
+
 Ideas without copied code (no clear licence, so no code was taken): nirholas/robinhood-chain-erc8056 ("feed answer is
 per token; divide by the multiplier") and the separate TokenPrice / SharePrice types.
 

@@ -44,3 +44,11 @@
   wording in the Depot workflow comments, ADR 0005, the SDK pending-rule comment and this log was rewritten. Internal-terms
   scan after the change: two `.gitignore` lines only, both intentional — `.autopilot/` (local runner state must never be
   committed) and the plan-file glob (stops the plan coming back).
+- 2026-12-09 22:00 — Demo-site directions, before building `apps/web`: three static mockups in `apps/web/mockups/{a,b,c}`
+  with real recorded numbers (SNDKc 685.76 ÷ 8 = 85.72; naive 14-day share TWAP 479.84 against 96.90 from the shared
+  vectors; the 25,595 s notice before the 1 → 8 change). A = the division set huge over a ribbon that fans into eight
+  strands; B = dark oscilloscope with the struck naive average; C = countdown replay with a token-block field. Each page
+  switches EN / BM (`?lang=ms`). Checked in WebKit at iPhone 13, 320 px and 1440 px: no horizontal overflow, no console
+  errors. Owner-taste scan: A clean; B one warning (device frame inside the scope counts as a nested card); C clean after
+  the clock digits stopped being bare two-digit leaves. Fonts are self-hosted (OFL, see NOTICE). The chosen direction is
+  carried into `apps/web`; the other two are deleted then.
