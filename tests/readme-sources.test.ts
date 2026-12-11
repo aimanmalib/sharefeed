@@ -3,12 +3,17 @@
 //   (a copy of the manual lane's posting log, made by scripts/hantar/copy-bip-urls.py);
 // - the Traction paragraph quotes the outside-caller count and block of evidence/traction-base-sepolia.json;
 // - both READMEs quote the same vitest and forge counts.
+// P10e: the counts (badge + table) and run id come from evidence/gate-run.json, and the README head (first 60 lines)
+//   points at one video only (PL-40): the YouTube upload, with the repo mp4 named further down.
 import { readFileSync } from "node:fs";
+// @ts-expect-error plain ESM script without type declarations
+import { countForgeTests } from "../scripts/judge-pack.mjs";
 import { describe, expect, it } from "vitest";
 
 const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const bip = JSON.parse(read("evidence/build-in-public.json"));
 const traction = JSON.parse(read("evidence/traction-base-sepolia.json"));
+const gate = JSON.parse(read("evidence/gate-run.json"));
 const readmes = { "README.md": read("README.md"), "README.ms.md": read("README.ms.md") };
 
 const SOCIAL = /https?:\/\/(?:www\.)?(?:x\.com|twitter\.com|youtu\.be|youtube\.com)\/[^\s)"'<>]+/g;
@@ -26,6 +31,26 @@ export function unsourcedUrls(text: string, record: typeof bip): string[] {
 export function headerVideoHref(text: string): string | undefined {
   const head = text.split("\n").slice(0, 25).join("\n");
   return head.match(/<a href="([^"]+)">▶︎ video/)?.[1];
+}
+
+const VIDEO = /(?:https?:\/\/(?:youtu\.be|(?:www\.)?youtube\.com|(?:www\.)?loom\.com)\/[^\s)"'<>]+|[\w./-]+\.(?:mp4|mov|webm))/g;
+
+/** Distinct video targets linked in the first `lines` lines (PL-40: a judge should see one video, not two). */
+export function headVideos(text: string, lines = 60): string[] {
+  const head = text.split("\n").slice(0, lines).join("\n");
+  return [...new Set([...head.matchAll(VIDEO)].map((m) => m[0]))];
+}
+
+/** Every number the README quotes about the latest gate run. */
+export function quotedGate(text: string) {
+  const badge = text.match(/badge\/(?:tests|ujian)-(\d+)%20vitest%20%C2%B7%20(\d+)%20forge/);
+  return {
+    badge: badge ? { vitest: Number(badge[1]), forge: Number(badge[2]) } : undefined,
+    vitest: text.match(/vitest[^\d]{0,20}(\d+)\s+(?:tests|ujian)\s+(?:in|dalam)\s+(\d+)/i)?.slice(1).map(Number),
+    forge: text.match(/forge[^\d]{0,20}(\d+)\s+(?:tests|ujian)\s+(?:in|dalam)\s+(\d+)/i)?.slice(1).map(Number),
+    playwright: Number(text.match(/Playwright[^|\n]*?\|?\s*(\d+)\s+(?:passed|lulus)/)?.[1]),
+    run: text.includes(`\`${gate.run}\``),
+  };
 }
 
 const testCounts = (t: string) => ({
@@ -67,6 +92,32 @@ describe("README sources", () => {
     const fake = '<a href="evidence/video/sharefeed-demo.mp4">▶︎ video, 84 s</a>';
     expect(headerVideoHref(fake)).toBe("evidence/video/sharefeed-demo.mp4");
     expect(headerVideoHref(fake)).not.toBe(bip.youtube.at(-1)?.url);
+  });
+
+  for (const [name, text] of Object.entries(readmes)) {
+    it(`${name}: the README head links one video only`, () => {
+      expect(headVideos(text)).toEqual(bip.youtube.length ? [bip.youtube.at(-1).url] : headVideos(text).slice(0, 1));
+    });
+    it(`${name}: badge, counts and run id match evidence/gate-run.json`, () => {
+      const q = quotedGate(text);
+      expect(q.badge).toEqual({ vitest: gate.vitest.tests, forge: gate.forge.tests });
+      expect(q.vitest).toEqual([gate.vitest.tests, gate.vitest.files]);
+      expect(q.forge).toEqual([gate.forge.tests, gate.forge.suites]);
+      expect(q.playwright).toBe(gate.playwright.passed);
+      expect(q.run).toBe(true);
+    });
+  }
+
+  it("the gate record's forge count is the number of Foundry tests in contracts/test", () => {
+    expect(gate.forge.tests).toBe(countForgeTests());
+  });
+
+  it("sabotage: a second video in the head and a stale badge are caught", () => {
+    const two = '<a href="https://youtu.be/x">▶︎ video</a>\n[file](evidence/video/sharefeed-demo.mp4)';
+    expect(headVideos(two)).toHaveLength(2);
+    const stale = "badge/tests-247%20vitest%20%C2%B7%2045%20forge";
+    expect(quotedGate(stale).badge).toEqual({ vitest: 247, forge: 45 });
+    expect(quotedGate(stale).badge).not.toEqual({ vitest: gate.vitest.tests, forge: gate.forge.tests });
   });
 
   it("both READMEs quote the same test counts", () => {

@@ -2,7 +2,7 @@
 
 <h1 align="center">Sharefeed</h1>
 
-<p align="center"><img src="https://img.shields.io/badge/network-Base%20Sepolia-ff2f00" alt="Network: Base Sepolia"> <img src="https://img.shields.io/badge/tests-247%20vitest%20%C2%B7%2045%20forge-181818" alt="Tests: 247 vitest, 45 forge"> <img src="https://img.shields.io/badge/licence-MIT-181818" alt="Licence: MIT"></p>
+<p align="center"><img src="https://img.shields.io/badge/network-Base%20Sepolia-ff2f00" alt="Network: Base Sepolia"> <img src="https://img.shields.io/badge/tests-280%20vitest%20%C2%B7%2045%20forge-181818" alt="Tests: 280 vitest, 45 forge"> <img src="https://img.shields.io/badge/licence-MIT-181818" alt="Licence: MIT"></p>
 
 <p align="center"><b>Share-equivalent prices for B20 tokenized stocks on Base, as a feed your contract already knows how to read.</b> · <i>Harga setara saham untuk token saham B20 di Base, dalam bentuk suapan yang kontrak anda sudah tahu baca.</i><br>
 <a href="https://sharefeed.sasateguh.com"><b>live demo</b></a> · <a href="https://youtu.be/aJZMUDmgT7I">▶︎ video, 84 s</a> · <a href="content/judge-pack.pdf">Judge pack (PDF, 2 pages)</a> · <a href="#run-it">Run it</a> · <a href="#tests-and-evidence">Tests and evidence</a> · <a href="#limits">Limits</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
@@ -17,8 +17,7 @@ Built for Stocks Maxxing Season on Base, Programmable Stock Markets track.
 ## Judges in 2 minutes
 
 - **Watch:** [demo video on YouTube, 84 s, captioned, no sound](https://youtu.be/aJZMUDmgT7I): the live site reading
-  Base mainnet, the TWAP across the SNDKc 1 → 8 split, and real `cast call`s on the Base Sepolia contracts. The same file is in
-  the repo: [evidence/video/sharefeed-demo.mp4](evidence/video/sharefeed-demo.mp4).
+  Base mainnet, the TWAP across the SNDKc 1 → 8 split, and real `cast call`s on the Base Sepolia contracts.
 - **Try:** [sharefeed.sasateguh.com](https://sharefeed.sasateguh.com): pick a token; every number is read from Base mainnet in
   your browser.
 - **Check on chain:** [ShareFeed SNDKc on Blockscout](https://base-sepolia.blockscout.com/address/0x83d4d839d3cba3d66c86ed38a18aca291e87be3a)
@@ -149,11 +148,11 @@ Posts from the owner's X account, copied from the posting log by `scripts/hantar
 
 ## Tests and evidence
 
-Latest gate run on Depot CI (run `3t6hx5jnc6`, 11 Dec 2026), on the tree of this commit:
+Latest gate run on Depot CI (run `rv439vwtdd`, 11 Dec 2026), on the tree of this commit:
 
 | Check | Result |
 |---|---|
-| vitest | 247 tests in 25 files, all passed |
+| vitest | 280 tests in 28 files, all passed |
 | forge | 45 tests in 6 suites, all passed |
 | `contracts/src` line coverage | 100 % (gate minimum 95 %) |
 | Playwright (WebKit iPhone 13, WebKit 320 px, Chromium 1440) | 12 passed |
@@ -161,7 +160,8 @@ Latest gate run on Depot CI (run `3t6hx5jnc6`, 11 Dec 2026), on the tree of this
 The mainnet recording behind the per-token answer is replayed offline by `tests/evidence-p1.test.ts`, so the tests do not
 touch the network. The deployment record is checked by `tests/deployment-sepolia.test.ts`. Decisions, each with a
 rollback path, are in [docs/decisions/](docs/decisions/), and a dated log of what was built and measured is in
-[docs/BUILD-LOG.md](docs/BUILD-LOG.md).
+[docs/BUILD-LOG.md](docs/BUILD-LOG.md). The demo video file is also kept in the repo:
+[evidence/video/sharefeed-demo.mp4](evidence/video/sharefeed-demo.mp4).
 
 ## Limits
 

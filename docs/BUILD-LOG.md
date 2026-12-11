@@ -170,3 +170,8 @@
 - `.depot/workflows/gerbang.yml` builds GNU bash 3.2.57 from source (pinned sha256 in `config/sharefeed.json`) and runs
   `scripts/gerbang-ujian.sh` under it; the gate prints the bash version. `tests/gate-bash32.test.ts` +5 tests (red on the
   previous workflow).
+
+## 2026-12-11 (Fri) ±21:45 MYT — P10e: counts from the gate record, one video in the README head (ADR 0018)
+- Depot run `rv439vwtdd` (bash 3.2.57): vitest 280 in 28 files, forge 45 in 6 suites, `contracts/src` 100 %, Playwright 12.
+  Written to `evidence/gate-run.json`, then into README ×2 + HANTAR.md by `scripts/readme-gate-counts.mjs`.
+- `tests/readme-sources.test.ts` +6 tests (red on the previous README: badge 247 ≠ record).

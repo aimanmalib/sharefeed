@@ -1,0 +1,20 @@
+{
+  "$comment": "Counts of the latest full gate run on Depot CI (scripts/gerbang-ujian.sh). README.md, README.ms.md and the badge quote these numbers; tests/readme-sources.test.ts checks them. Update after each gate run that changes the test files.",
+  "run": "rv439vwtdd",
+  "date": "2026-12-11",
+  "vitest": {
+    "tests": 280,
+    "files": 28
+  },
+  "forge": {
+    "tests": 45,
+    "suites": 6
+  },
+  "coverage": {
+    "contractsSrcLines": 100,
+    "gateMinimum": 95
+  },
+  "playwright": {
+    "passed": 12
+  }
+}

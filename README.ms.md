@@ -2,7 +2,7 @@
 
 <h1 align="center">Sharefeed</h1>
 
-<p align="center"><img src="https://img.shields.io/badge/rangkaian-Base%20Sepolia-ff2f00" alt="Rangkaian: Base Sepolia"> <img src="https://img.shields.io/badge/ujian-247%20vitest%20%C2%B7%2045%20forge-181818" alt="Ujian: 247 vitest, 45 forge"> <img src="https://img.shields.io/badge/lesen-MIT-181818" alt="Lesen: MIT"></p>
+<p align="center"><img src="https://img.shields.io/badge/rangkaian-Base%20Sepolia-ff2f00" alt="Rangkaian: Base Sepolia"> <img src="https://img.shields.io/badge/ujian-280%20vitest%20%C2%B7%2045%20forge-181818" alt="Ujian: 280 vitest, 45 forge"> <img src="https://img.shields.io/badge/lesen-MIT-181818" alt="Lesen: MIT"></p>
 
 <p align="center"><b>Harga setara saham untuk token saham B20 di Base, dalam bentuk suapan yang kontrak anda sudah tahu baca.</b> · <i>Share-equivalent prices for B20 tokenized stocks on Base.</i><br>
 <a href="https://sharefeed.sasateguh.com/ms/"><b>demo hidup</b></a> · <a href="https://youtu.be/aJZMUDmgT7I">▶︎ video, 84 s</a> · <a href="content/judge-pack.pdf">Pek juri (PDF Inggeris, 2 halaman)</a> · <a href="#cara-jalankan">Cara jalankan</a> · <a href="#ujian-dan-bukti">Ujian dan bukti</a> · <a href="#had">Had</a> · <a href="README.md">English</a><br>
@@ -17,8 +17,7 @@ Dibina untuk Stocks Maxxing Season di Base, trek Programmable Stock Markets.
 ## Untuk juri, 2 minit
 
 - **Tonton:** [video demo di YouTube, 84 s, berkapsyen EN, tanpa bunyi](https://youtu.be/aJZMUDmgT7I): laman hidup
-  membaca Base mainnet, TWAP merentas pecahan SNDKc 1 → 8, dan `cast call` sebenar pada kontrak Base Sepolia. Fail yang sama
-  ada dalam repo: [evidence/video/sharefeed-demo.mp4](evidence/video/sharefeed-demo.mp4).
+  membaca Base mainnet, TWAP merentas pecahan SNDKc 1 → 8, dan `cast call` sebenar pada kontrak Base Sepolia.
 - **Cuba:** [sharefeed.sasateguh.com/ms/](https://sharefeed.sasateguh.com/ms/): pilih token; setiap nombor dibaca dari Base
   mainnet dalam pelayar anda.
 - **Semak di rantaian:** [ShareFeed SNDKc di Blockscout](https://base-sepolia.blockscout.com/address/0x83d4d839d3cba3d66c86ed38a18aca291e87be3a).
@@ -100,8 +99,9 @@ Pos dari akaun X pemilik, disalin dari log pengeposan oleh `scripts/hantar/copy-
 
 ## Ujian dan bukti
 
-Larian gerbang terkini di Depot CI: vitest 247 ujian dalam 25 fail, semua lulus; forge 45 ujian dalam 6 suite, semua lulus;
-liputan baris `contracts/src` 100 %; Playwright 12 lulus (WebKit iPhone 13, WebKit 320 px, Chromium 1440).
+Larian gerbang terkini di Depot CI (larian `rv439vwtdd`): vitest 280 ujian dalam 28 fail, semua lulus; forge 45 ujian dalam
+6 suite, semua lulus; liputan baris `contracts/src` 100 %; Playwright 12 lulus (WebKit iPhone 13, WebKit 320 px, Chromium 1440).
+Fail video demo juga disimpan dalam repo: [evidence/video/sharefeed-demo.mp4](evidence/video/sharefeed-demo.mp4).
 
 ## Had
 
