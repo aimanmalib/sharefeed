@@ -107,7 +107,7 @@ Optional field. Sharefeed has no token.
 Sharefeed is infrastructure: it has no token, no trading and no fees, so there is no volume and there are no holders.
 - Contracts: 11 on Base Sepolia since 9 Dec (6 Sharefeed contracts, 4 mock tokens and feeds, all verified on Sourcify).
 - checkpoint() calls on ShareTwap from wallets outside the project: {outside_callers} (counted at block {count_block}). Calls from the project's two wallets are project work and are left out; the wallets are listed on the site.
-- Tests: 45 Solidity tests (100 % line coverage of the contracts) and 226 TypeScript tests, run on every change.
+- Tests: 45 Solidity tests (100 % line coverage of the contracts) and 247 TypeScript tests, run on every change.
 Sources: https://sharefeed.sasateguh.com (honest counter section) · https://base-sepolia.blockscout.com/address/0x0a47947f586af2a6367c1fafbe93c678fa9e81c7 · https://github.com/aimanmalib/sharefeed
 ```
 

@@ -123,3 +123,22 @@
   https://github.com/BankrBot/skills/pull/923 (OPEN, head `add-sharefeed`, author `aimanmalib`, no trailer in the message).
 - vitest `tests/bankr-catalog.test.ts` 11 passed (+2: recorded choice, check before push; both red on the old config/script).
 - "open-source" dropped from the skill file and PR body (repo still private). URL recorded in HANTAR.md and both READMEs.
+
+## 2026-12-11 (Fri) ±20:50 MYT — P10a: README for judges (criteria, honest Traction, Build in public)
+
+- Both READMEs gain "How this entry meets the three judging criteria" (50 % Traction / 25 % Product / 25 % Build in public,
+  one paragraph each) and a dated "Build in public" list.
+- Traction measured by the new `scripts/chain/count-outside-callers.py` (same rule as `countCallers()` on the site):
+  Base Sepolia block 70,357,332, outside `checkpoint()` callers **0**; project callers 1 wallet, 2 txs (left out).
+  Record: `evidence/traction-base-sepolia.json`.
+- BIP URLs copied (not typed) by `scripts/hantar/copy-bip-urls.py` from the manual lane's `bip-urls.json` / `youtube.json`
+  into `evidence/build-in-public.json`: 1 Sharefeed post (10 Dec), no submission post yet, no Sharefeed YouTube URL yet.
+- Head video link: the YouTube Unlisted URL for Sharefeed is not recorded yet, so the relative mp4 link stays until it is
+  (PELAN P10a part 1 ⏸).
+- `tests/readme-sources.test.ts` (10 tests): every X/YouTube URL in both READMEs is in the copy, the Traction paragraph
+  quotes the recorded block and count, both READMEs quote the same test counts. Sabotage (unknown x.com URL + wrong block
+  in README.md) = 2 red.
+- README.ms.md test line reworded ("N ujian dalam M fail, semua lulus") so `semak_pl` P38 no longer reads the two suites
+  as two different counts.
+- Depot gate run `3t6hx5jnc6` LULUS: vitest 247 in 25 files, forge 45 in 6 suites, `contracts/src` coverage 100 %,
+  Playwright 12. Counts updated in both READMEs and HANTAR.md (226 was stale since P7b).

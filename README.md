@@ -2,7 +2,7 @@
 
 <h1 align="center">Sharefeed</h1>
 
-<p align="center"><img src="https://img.shields.io/badge/network-Base%20Sepolia-ff2f00" alt="Network: Base Sepolia"> <img src="https://img.shields.io/badge/tests-226%20vitest%20%C2%B7%2045%20forge-181818" alt="Tests: 226 vitest, 45 forge"> <img src="https://img.shields.io/badge/licence-MIT-181818" alt="Licence: MIT"></p>
+<p align="center"><img src="https://img.shields.io/badge/network-Base%20Sepolia-ff2f00" alt="Network: Base Sepolia"> <img src="https://img.shields.io/badge/tests-247%20vitest%20%C2%B7%2045%20forge-181818" alt="Tests: 247 vitest, 45 forge"> <img src="https://img.shields.io/badge/licence-MIT-181818" alt="Licence: MIT"></p>
 
 <p align="center"><b>Share-equivalent prices for B20 tokenized stocks on Base, as a feed your contract already knows how to read.</b> · <i>Harga setara saham untuk token saham B20 di Base, dalam bentuk suapan yang kontrak anda sudah tahu baca.</i><br>
 <a href="https://sharefeed.sasateguh.com"><b>live demo</b></a> · <a href="evidence/video/sharefeed-demo.mp4">▶︎ video, 84 s</a> · <a href="#run-it">Run it</a> · <a href="#tests-and-evidence">Tests and evidence</a> · <a href="#limits">Limits</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
@@ -29,6 +29,24 @@ Built for Stocks Maxxing Season on Base, Programmable Stock Markets track.
   stays continuous across a split.
 - **For agents:** a [read-only Bankr skill file](content/bankr/sharefeed/SKILL.md), offered to the Bankr skills catalog in
   [pull request #923](https://github.com/BankrBot/skills/pull/923) (open).
+
+### How this entry meets the three judging criteria
+
+**Traction, 50 % (real usage, verified onchain).** On 11 Dec 2026 at Base Sepolia block 70,357,332, **0** wallets outside
+the project had called `checkpoint()` on the three ShareTwap contracts. Every call so far came from the project's own
+wallets (listed in `config/sharefeed.json` under `sepoliaDemo.projectWallets`); they are project work and are left out.
+Nobody was paid, rewarded or asked to call. Anyone can repeat the count with
+`python3 scripts/chain/count-outside-callers.py`; the result is saved in
+[evidence/traction-base-sepolia.json](evidence/traction-base-sepolia.json), and the live site shows the same counter.
+Sharefeed is infrastructure with no token and no fees, so it has no volume and no holders to report.
+
+**Product, 25 % (utility, creativity, execution).** One measured fact drives the product: the Coinbase stock feeds on Base
+price one token, not one share. Sharefeed turns that into a drop-in AggregatorV3 feed, a guard for the hours before a
+scheduled multiplier change, and a TWAP that stays continuous across a split. Eleven contracts on Base Sepolia are verified
+on Sourcify, the contracts have 100 % line coverage, and the site is tested on WebKit iPhone 13 in English and Bahasa Melayu.
+
+**Build in public, 25 % (dated progress posts and community growth).** The dated posts are listed under
+[Build in public](#build-in-public), and every build step is logged with its date in [docs/BUILD-LOG.md](docs/BUILD-LOG.md).
 
 ## The problem
 
@@ -121,13 +139,20 @@ Every value that may change lives in `config/`: the warning window and staleness
 tokens and feed addresses (`tokens.json`), RPC hosts and selectors, and every line of site text in English and Bahasa
 Melayu (`i18n/en.json`, `i18n/ms.json`).
 
+## Build in public
+
+Posts from the owner's X account, copied from the posting log by `scripts/hantar/copy-bip-urls.py` into
+[evidence/build-in-public.json](evidence/build-in-public.json):
+
+- 10 Dec 2026: [public demo live, six Sharefeed contracts verified on Base Sepolia](https://x.com/aimanmalib_/status/2130890681745105206)
+
 ## Tests and evidence
 
-Latest gate run on Depot CI, on the tree of this commit:
+Latest gate run on Depot CI (run `3t6hx5jnc6`, 11 Dec 2026), on the tree of this commit:
 
 | Check | Result |
 |---|---|
-| vitest | 226 tests in 23 files, all passed |
+| vitest | 247 tests in 25 files, all passed |
 | forge | 45 tests in 6 suites, all passed |
 | `contracts/src` line coverage | 100 % (gate minimum 95 %) |
 | Playwright (WebKit iPhone 13, WebKit 320 px, Chromium 1440) | 12 passed |

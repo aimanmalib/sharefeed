@@ -2,7 +2,7 @@
 
 <h1 align="center">Sharefeed</h1>
 
-<p align="center"><img src="https://img.shields.io/badge/rangkaian-Base%20Sepolia-ff2f00" alt="Rangkaian: Base Sepolia"> <img src="https://img.shields.io/badge/ujian-226%20vitest%20%C2%B7%2045%20forge-181818" alt="Ujian: 226 vitest, 45 forge"> <img src="https://img.shields.io/badge/lesen-MIT-181818" alt="Lesen: MIT"></p>
+<p align="center"><img src="https://img.shields.io/badge/rangkaian-Base%20Sepolia-ff2f00" alt="Rangkaian: Base Sepolia"> <img src="https://img.shields.io/badge/ujian-247%20vitest%20%C2%B7%2045%20forge-181818" alt="Ujian: 247 vitest, 45 forge"> <img src="https://img.shields.io/badge/lesen-MIT-181818" alt="Lesen: MIT"></p>
 
 <p align="center"><b>Harga setara saham untuk token saham B20 di Base, dalam bentuk suapan yang kontrak anda sudah tahu baca.</b> · <i>Share-equivalent prices for B20 tokenized stocks on Base.</i><br>
 <a href="https://sharefeed.sasateguh.com/ms/"><b>demo hidup</b></a> · <a href="evidence/video/sharefeed-demo.mp4">▶︎ video, 84 s</a> · <a href="#cara-jalankan">Cara jalankan</a> · <a href="#ujian-dan-bukti">Ujian dan bukti</a> · <a href="#had">Had</a> · <a href="README.md">English</a><br>
@@ -28,6 +28,24 @@ Dibina untuk Stocks Maxxing Season di Base, trek Programmable Stock Markets.
   dan TWAP yang selanjar merentas pecahan saham.
 - **Untuk ejen:** [fail skill Bankr baca-sahaja](content/bankr/sharefeed/SKILL.md), ditawarkan kepada katalog skill Bankr dalam
   [pull request #923](https://github.com/BankrBot/skills/pull/923) (terbuka).
+
+### Bagaimana entri ini memenuhi tiga kriteria penilaian
+
+**Traction, 50 % (penggunaan sebenar, disahkan di rantaian).** Pada 11 Dis 2026, blok Base Sepolia 70,357,332, **0** dompet
+di luar projek telah memanggil `checkpoint()` pada tiga kontrak ShareTwap. Setiap panggilan setakat ini datang dari dompet
+projek sendiri (disenarai dalam `config/sharefeed.json` di bawah `sepoliaDemo.projectWallets`); itu kerja projek dan tidak
+dikira. Tiada siapa dibayar, diberi ganjaran atau diminta memanggil. Sesiapa boleh mengulang kiraan dengan
+`python3 scripts/chain/count-outside-callers.py`; hasilnya disimpan dalam
+[evidence/traction-base-sepolia.json](evidence/traction-base-sepolia.json), dan laman hidup memaparkan pembilang yang sama.
+Sharefeed ialah infrastruktur tanpa token dan tanpa yuran, jadi tiada volum dan tiada pemegang untuk dilaporkan.
+
+**Product, 25 % (kegunaan, kreativiti, pelaksanaan).** Satu fakta terukur menggerakkan produk ini: suapan saham Coinbase di
+Base menilai satu token, bukan satu saham. Sharefeed menjadikannya suapan AggregatorV3 sedia pasang, pengawal untuk jam
+sebelum perubahan multiplier berjadual, dan TWAP yang selanjar merentas pecahan saham. Sebelas kontrak di Base Sepolia
+disahkan di Sourcify, liputan baris kontrak 100 %, dan laman diuji pada WebKit iPhone 13 dalam Bahasa Inggeris dan Melayu.
+
+**Build in public, 25 % (pos kemajuan bertarikh dan pertumbuhan komuniti).** Pos bertarikh disenarai di bawah
+[Build in public](#build-in-public), dan setiap langkah binaan direkod bertarikh dalam [docs/BUILD-LOG.md](docs/BUILD-LOG.md).
 
 ## Masalah
 
@@ -72,10 +90,17 @@ pnpm --filter @sharefeed/web dev   # laman demo di http://localhost:5173
 
 Semua nilai yang boleh berubah ada dalam `config/`, termasuk setiap baris teks laman (`config/i18n/ms.json`).
 
+## Build in public
+
+Pos dari akaun X pemilik, disalin dari log pengeposan oleh `scripts/hantar/copy-bip-urls.py` ke dalam
+[evidence/build-in-public.json](evidence/build-in-public.json):
+
+- 10 Dis 2026: [demo awam hidup, enam kontrak Sharefeed disahkan di Base Sepolia](https://x.com/aimanmalib_/status/2130890681745105206)
+
 ## Ujian dan bukti
 
-Larian gerbang terkini di Depot CI: vitest 226 ujian lulus, forge 45 ujian lulus, liputan baris `contracts/src` 100 %,
-Playwright 12 lulus (WebKit iPhone 13, WebKit 320 px, Chromium 1440).
+Larian gerbang terkini di Depot CI: vitest 247 ujian dalam 25 fail, semua lulus; forge 45 ujian dalam 6 suite, semua lulus;
+liputan baris `contracts/src` 100 %; Playwright 12 lulus (WebKit iPhone 13, WebKit 320 px, Chromium 1440).
 
 ## Had
 
