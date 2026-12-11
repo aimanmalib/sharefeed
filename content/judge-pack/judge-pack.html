@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+{{base}}
+<title>Sharefeed, judge pack</title>
+<style>
+{{fontFaces}}
+@page { size: A4; margin: 0; }
+:root {
+  --paper: #fffcf6; --ink: #181818; --soft: #ffdfd4; --line: #e3e1db; --muted: #5a5853;
+  --accent: #ff2f00; --frame: #121414; --code: #f6f2ea;
+  --sans: "Figtree", system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { background: var(--paper); color: var(--ink); font: 400 10.5pt/1.45 var(--sans); }
+.page { width: 210mm; height: 297mm; padding: 15mm 16mm 13mm; position: relative; overflow: hidden; break-after: page; display: flex; flex-direction: column; }
+.page:last-child { break-after: auto; }
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 2px; }
+code, .mono { font-family: var(--mono); font-size: .86em; font-variant-numeric: tabular-nums; }
+h1 { font-weight: 900; font-size: 46pt; line-height: .95; letter-spacing: -.035em; }
+h2 { font-weight: 800; font-size: 15pt; line-height: 1.15; letter-spacing: -.015em; margin: 0 0 2.2mm; }
+p + p { margin-top: 2mm; }
+.top { display: flex; align-items: center; gap: 4mm; }
+.top img { width: 13mm; height: 13mm; }
+.top .name { font-weight: 800; font-size: 15pt; letter-spacing: -.01em; }
+.top .where { margin-left: auto; color: var(--muted); font-size: 9pt; text-align: right; }
+.lede { font-size: 13pt; line-height: 1.35; max-width: 150mm; margin-top: 4mm; }
+.hero { display: grid; grid-template-columns: 1fr 72mm; gap: 8mm; margin-top: 8mm; align-items: start; }
+.proof { border: 1px solid var(--line); border-radius: 3mm; padding: 5mm 5mm 4mm; background: #fff; }
+.proof svg { display: block; width: 100%; height: auto; }
+.proof .cap { font-size: 9pt; color: var(--muted); margin-top: 2mm; }
+.phones { display: flex; gap: 4mm; }
+.phone { flex: 1; background: var(--frame); border-radius: 5.5mm; padding: 1.6mm; box-shadow: 0 8mm 14mm -8mm rgba(24, 24, 24, .45); }
+.phone img { display: block; width: 100%; aspect-ratio: 390 / 760; object-fit: cover; object-position: top; border-radius: 4.2mm; }
+.phones-cap { font-size: 8.5pt; color: var(--muted); margin-top: 3mm; }
+.rule { height: 1.2mm; background: var(--accent); width: 22mm; margin: 8mm 0 5mm; }
+ol.path { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 4mm 8mm; counter-reset: s; }
+ol.path li { counter-increment: s; padding-left: 9mm; position: relative; }
+ol.path li::before { content: counter(s); position: absolute; left: 0; top: .2mm; width: 6mm; height: 6mm; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: 9pt; display: grid; place-items: center; }
+ol.path b { display: block; font-weight: 800; }
+.foot { margin-top: auto; padding-top: 4mm; border-top: 1px solid var(--line); display: flex; justify-content: space-between; color: var(--muted); font-size: 8.5pt; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm 9mm; margin-top: 6mm; }
+.wide { grid-column: 1 / -1; }
+table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+th { text-align: left; font-weight: 700; color: var(--muted); padding: 0 0 1.5mm; border-bottom: 1px solid var(--ink); }
+td { padding: 1.6mm 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.mono { font-size: 7.6pt; }
+td:first-child { white-space: nowrap; padding-right: 4mm; font-weight: 700; }
+.count { background: var(--soft); border-radius: 3mm; padding: 4mm 5mm; }
+.count .n { font-weight: 900; font-size: 30pt; line-height: 1; letter-spacing: -.03em; }
+ul.plain { padding-left: 4mm; }
+ul.plain li + li { margin-top: 1.2mm; }
+.small { font-size: 9pt; color: var(--muted); }
+</style>
+</head>
+<body>
+<section class="page">
+  <header class="top">
+    <img src="{{logo}}" alt="">
+    <span class="name">Sharefeed</span>
+    <span class="where">Stocks Maxxing Season<br>Programmable Stock Markets track</span>
+  </header>
+
+  <h1 style="margin-top:9mm">One token is not<br>one share.</h1>
+  <p class="lede">Sharefeed gives B20 tokenized stocks on Base a share-equivalent price: the token price divided by the
+  live ERC-8056 multiplier, served as a Chainlink AggregatorV3 feed, with a warning before a scheduled change and a TWAP
+  that stays continuous across a split.</p>
+
+  <div class="hero">
+    <figure class="proof">
+      <h2>What happened to SNDKc on {{changeDay}}</h2>
+      {{proofSvg}}
+      <figcaption class="cap">Base mainnet, read only. The multiplier went from {{fromMult}} to {{toMult}} at block
+      {{changeBlock}} with no log. The Coinbase SNDK feed moved × {{ratio}}, not × {{naiveRatio}}: the feed prices one
+      token, so one share costs the answer ÷ {{toMult}}. Recorded in <code>evidence/mainnet-p1.json</code>.</figcaption>
+    </figure>
+    <div>
+      <div class="phones">
+        <div class="phone"><img src="{{shotLight}}" alt="Sharefeed on an iPhone 13, light"></div>
+        <div class="phone"><img src="{{shotDark}}" alt="Sharefeed on an iPhone 13, dark"></div>
+      </div>
+      <p class="phones-cap">The live site on WebKit, iPhone 13: token price, multiplier and share price read from Base
+      mainnet in the browser.</p>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+  <h2>Judges in 2 minutes</h2>
+  <ol class="path">
+    <li><b>Open the site</b><a href="{{site}}">{{siteHost}}</a>. Pick a token; every number is read from Base mainnet
+    in your browser, no wallet needed.</li>
+    <li><b>Check a contract</b>ShareFeed SNDKc on Base Sepolia, <a href="{{explorer}}/address/{{sndkFeed}}"><code>{{sndkFeedShort}}</code></a>,
+    one of {{verified}} contracts with an exact Sourcify match.</li>
+    <li><b>Read the guard</b><code>pendingAction()</code> and <code>assertNoActionWithin(window)</code> let a protocol
+    refuse new positions in the hours before a change.</li>
+    <li><b>Run the tests</b><code>pnpm install &amp;&amp; pnpm test</code> and <code>forge test</code> in
+    <code>contracts/</code>: {{forgeTests}} Foundry tests.</li>
+  </ol>
+
+  <footer class="foot"><span>{{site}}</span><span>Built in Malaysia by Aiman Malib · page 1 of 2</span></footer>
+</section>
+
+<section class="page">
+  <header class="top">
+    <img src="{{logo}}" alt="">
+    <span class="name">Sharefeed</span>
+    <span class="where">Printed {{printedAt}}<br>after commit <code>{{commit}}</code></span>
+  </header>
+
+  <div class="cols">
+    <div class="wide">
+      <h2>Live contracts, Base Sepolia (chain {{chainId}})</h2>
+      <table>
+        <thead><tr><th>Token</th><th>ShareFeed (AggregatorV3)</th><th>ShareTwap</th></tr></thead>
+        <tbody>{{contractRows}}</tbody>
+      </table>
+      <p class="small" style="margin-top:2mm">The tokens and price feeds behind them are mocks that hold values copied
+      from Base mainnet by the project's mirror wallet. {{sharefeedContracts}} Sharefeed contracts and {{mockContracts}}
+      mocks, all verified on Sourcify. Testnet only: there is no Sharefeed contract on Base mainnet.</p>
+    </div>
+
+    <div>
+      <h2>Traction, counted honestly</h2>
+      <div class="count">
+        <div class="n">{{outsideCallers}}</div>
+        <p>wallets outside the project had called <code>checkpoint()</code> on the three ShareTwap contracts at block
+        {{tractionBlock}} ({{tractionAt}}).</p>
+      </div>
+      <p style="margin-top:3mm">The project's own wallets made {{projectTxs}} checkpoint calls; they are project work
+      and are left out. Nobody was paid, rewarded or asked to call. Anyone can repeat the count with
+      <code>scripts/chain/count-outside-callers.py</code>.</p>
+    </div>
+
+    <div>
+      <h2>What is new here</h2>
+      <p><code>Ravenium22/erc8056-toolkit</code> and <code>lopeselio/base-stocks</code> (MIT, credited in
+      <code>NOTICE</code>) give the ERC-8056 interface, a pending-change rule and the feed list.</p>
+      <ul class="plain" style="margin-top:2mm">
+        <li>The measured answer that the Coinbase feeds price one token.</li>
+        <li>A drop-in AggregatorV3 that divides by the live multiplier.</li>
+        <li>A guard for the hours before a scheduled change, which applies by time alone.</li>
+        <li>A TWAP that stays continuous across a split.</li>
+        <li>A TypeScript SDK with the same rounding, and a read-only Bankr skill file.</li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Limits</h2>
+      <ul class="plain">
+        <li>Testnet contracts; mainnet is read, never written.</li>
+        <li>Past rounds revert in <code>getRoundData()</code>: a past price cannot be paired with the multiplier of
+        that moment.</li>
+        <li>No keeper: anyone may call <code>checkpoint()</code>.</li>
+        <li>Stock feeds update on trading days; past the staleness limit the feed reverts on purpose.</li>
+        <li>Not audited. No trading, lending, swaps or token transfers anywhere in the code.</li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Where to look</h2>
+      <ul class="plain">
+        <li>Site: <a href="{{site}}">{{siteHost}}</a></li>
+        <li>Source: <a href="{{repoUrl}}">{{repoHost}}</a></li>
+        <li>Measurements: <code>docs/RESEARCH.md</code></li>
+        <li>Decisions: <code>docs/decisions/</code>, dated log <code>docs/BUILD-LOG.md</code></li>
+        <li>First commit {{firstCommit}}, during the Quest.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer class="foot"><span>An independent project, with no link to Base, Coinbase, Bankr or any issuer.</span><span>page 2 of 2</span></footer>
+</section>
+</body>
+</html>

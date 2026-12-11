@@ -149,3 +149,11 @@
   `evidence/`. Filled copy for the manual lane: `~/portal/uploads/sharefeed-HANTAR-filled.md`.
 - Core metrics: Quest period line; contract split fixed to 6 Sharefeed + 5 mocks (was "4 mock tokens and feeds").
 - `POS-HANTAR.md` = reviewed T4 text. `tests/form-fill.test.ts` 11 tests; sabotage runs red (2 / 2 / 1).
+
+## 2026-12-11 (Fri) ±21:10 MYT — P10c: two-page judge pack PDF (ADR 0016)
+
+- `content/judge-pack.pdf` printed by `scripts/judge-pack.mjs` from `content/judge-pack/judge-pack.html`; every value from
+  `evidence/`, `deployments/`, `config/` and `contracts/test` (45 Foundry tests, 11 Sourcify exact matches, 0 outside callers
+  at block 70,357,332). README header rows (EN + BM) link it. `tests/judge-pack.test.ts` 8 tests; the README-link and
+  page-count tests are red on the previous commit (no PDF, no link).
+- Gate warning P10 (PDF link in the first 25 README lines) cleared.
