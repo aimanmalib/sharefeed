@@ -157,3 +157,11 @@
   at block 70,357,332). README header rows (EN + BM) link it. `tests/judge-pack.test.ts` 8 tests; the README-link and
   page-count tests are red on the previous commit (no PDF, no link).
 - Gate warning P10 (PDF link in the first 25 README lines) cleared.
+
+## 2026-12-11 (Fri) ±21:20 MYT — P9d: YouTube demo link in both READMEs
+- The manual lane recorded the Unlisted YouTube upload of the 84 s demo (`youtube.json`, sent 13:03 UTC);
+  `scripts/hantar/copy-bip-urls.py` copied it into `evidence/build-in-public.json`.
+- README.md and README.ms.md: the ▶︎ header link and the "Watch" line now play the YouTube upload; the mp4 stays in the repo,
+  linked as a file. `tests/readme-sources.test.ts` +3 tests (header link = last recorded upload; sabotage); the header test
+  is red on the previous README (repo-relative mp4).
+- Build-in-public posts recorded for Sharefeed: still 1.

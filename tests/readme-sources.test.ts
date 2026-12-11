@@ -22,6 +22,12 @@ export function unsourcedUrls(text: string, record: typeof bip): string[] {
   return [...text.matchAll(SOCIAL)].map((m) => m[0]).filter((u) => !known.has(u));
 }
 
+// P9d: once the manual lane records a YouTube upload, the ▶︎ header link (first 25 lines) plays it, not a repo-relative mp4.
+export function headerVideoHref(text: string): string | undefined {
+  const head = text.split("\n").slice(0, 25).join("\n");
+  return head.match(/<a href="([^"]+)">▶︎ video/)?.[1];
+}
+
 const testCounts = (t: string) => ({
   vitest: t.match(/vitest[^\d]{0,20}(\d+)/i)?.[1],
   forge: t.match(/forge[^\d]{0,20}(\d+)\s+(?:tests|ujian)/i)?.[1],
@@ -41,6 +47,10 @@ describe("README sources", () => {
     it(`${name}: every recorded Build-in-public post is listed`, () => {
       for (const p of bip.buildInPublic) expect(text).toContain(p.url);
     });
+    it(`${name}: the ▶︎ header link is the recorded YouTube upload`, () => {
+      if (bip.youtube.length === 0) return;
+      expect(headerVideoHref(text)).toBe(bip.youtube[bip.youtube.length - 1].url);
+    });
     it(`${name}: Traction quotes the recorded outside-caller count and block`, () => {
       const block = Number(traction.block).toLocaleString("en-US");
       const para = text.split("**Traction, 50 %")[1]?.split("\n\n")[0] ?? "";
@@ -51,6 +61,12 @@ describe("README sources", () => {
 
   it("sabotage: a URL that is not in the copy is caught", () => {
     expect(unsourcedUrls("see https://x.com/someone/status/1", bip)).toEqual(["https://x.com/someone/status/1"]);
+  });
+
+  it("sabotage: a repo-relative mp4 in the header is not the YouTube upload", () => {
+    const fake = '<a href="evidence/video/sharefeed-demo.mp4">▶︎ video, 84 s</a>';
+    expect(headerVideoHref(fake)).toBe("evidence/video/sharefeed-demo.mp4");
+    expect(headerVideoHref(fake)).not.toBe(bip.youtube.at(-1)?.url);
   });
 
   it("both READMEs quote the same test counts", () => {

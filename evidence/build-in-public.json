@@ -1,6 +1,6 @@
 {
   "$comment": "Copied by scripts/hantar/copy-bip-urls.py from the manual lane's records (bip-urls.json, youtube.json). Do not edit by hand; rerun the script.",
-  "copiedAt": "2026-12-11T12:48:29Z",
+  "copiedAt": "2026-12-11T13:12:58Z",
   "buildInPublic": [
     {
       "url": "https://x.com/aimanmalib_/status/2130890681745105206",
@@ -8,5 +8,11 @@
     }
   ],
   "submissionPost": null,
-  "youtube": []
+  "youtube": [
+    {
+      "url": "https://youtu.be/aJZMUDmgT7I",
+      "sentAt": "2026-12-11T13:03:38Z",
+      "seconds": 83.6
+    }
+  ]
 }

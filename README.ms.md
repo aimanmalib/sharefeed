@@ -5,7 +5,7 @@
 <p align="center"><img src="https://img.shields.io/badge/rangkaian-Base%20Sepolia-ff2f00" alt="Rangkaian: Base Sepolia"> <img src="https://img.shields.io/badge/ujian-247%20vitest%20%C2%B7%2045%20forge-181818" alt="Ujian: 247 vitest, 45 forge"> <img src="https://img.shields.io/badge/lesen-MIT-181818" alt="Lesen: MIT"></p>
 
 <p align="center"><b>Harga setara saham untuk token saham B20 di Base, dalam bentuk suapan yang kontrak anda sudah tahu baca.</b> · <i>Share-equivalent prices for B20 tokenized stocks on Base.</i><br>
-<a href="https://sharefeed.sasateguh.com/ms/"><b>demo hidup</b></a> · <a href="evidence/video/sharefeed-demo.mp4">▶︎ video, 84 s</a> · <a href="content/judge-pack.pdf">Pek juri (PDF Inggeris, 2 halaman)</a> · <a href="#cara-jalankan">Cara jalankan</a> · <a href="#ujian-dan-bukti">Ujian dan bukti</a> · <a href="#had">Had</a> · <a href="README.md">English</a><br>
+<a href="https://sharefeed.sasateguh.com/ms/"><b>demo hidup</b></a> · <a href="https://youtu.be/aJZMUDmgT7I">▶︎ video, 84 s</a> · <a href="content/judge-pack.pdf">Pek juri (PDF Inggeris, 2 halaman)</a> · <a href="#cara-jalankan">Cara jalankan</a> · <a href="#ujian-dan-bukti">Ujian dan bukti</a> · <a href="#had">Had</a> · <a href="README.md">English</a><br>
 Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 Pada 20 Nov 2026 multiplier SNDKc bertukar dari 1 ke 8 dan suapan Coinbase SNDK bergerak × 0.933, bukan × 0.125: suapan itu menilai satu token, jadi satu saham berharga jawapan ÷ 8.
@@ -16,8 +16,9 @@ Dibina untuk Stocks Maxxing Season di Base, trek Programmable Stock Markets.
 
 ## Untuk juri, 2 minit
 
-- **Tonton:** [video demo, 84 s, berkapsyen EN, tanpa bunyi](evidence/video/sharefeed-demo.mp4): laman hidup membaca Base mainnet, TWAP merentas
-  pecahan SNDKc 1 → 8, dan `cast call` sebenar pada kontrak Base Sepolia.
+- **Tonton:** [video demo di YouTube, 84 s, berkapsyen EN, tanpa bunyi](https://youtu.be/aJZMUDmgT7I): laman hidup
+  membaca Base mainnet, TWAP merentas pecahan SNDKc 1 → 8, dan `cast call` sebenar pada kontrak Base Sepolia. Fail yang sama
+  ada dalam repo: [evidence/video/sharefeed-demo.mp4](evidence/video/sharefeed-demo.mp4).
 - **Cuba:** [sharefeed.sasateguh.com/ms/](https://sharefeed.sasateguh.com/ms/): pilih token; setiap nombor dibaca dari Base
   mainnet dalam pelayar anda.
 - **Semak di rantaian:** [ShareFeed SNDKc di Blockscout](https://base-sepolia.blockscout.com/address/0x83d4d839d3cba3d66c86ed38a18aca291e87be3a).
