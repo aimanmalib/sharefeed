@@ -2,7 +2,7 @@
 
 <h1 align="center">Sharefeed</h1>
 
-<p align="center"><img src="https://img.shields.io/badge/network-Base%20Sepolia-ff2f00" alt="Network: Base Sepolia"> <img src="https://img.shields.io/badge/tests-280%20vitest%20%C2%B7%2045%20forge-181818" alt="Tests: 280 vitest, 45 forge"> <img src="https://img.shields.io/badge/licence-MIT-181818" alt="Licence: MIT"></p>
+<p align="center"><img src="https://img.shields.io/badge/network-Base%20Sepolia-ff2f00" alt="Network: Base Sepolia"> <img src="https://img.shields.io/badge/tests-285%20vitest%20%C2%B7%2045%20forge-181818" alt="Tests: 285 vitest, 45 forge"> <img src="https://img.shields.io/badge/licence-MIT-181818" alt="Licence: MIT"></p>
 
 <p align="center"><b>Share-equivalent prices for B20 tokenized stocks on Base, as a feed your contract already knows how to read.</b> · <i>Harga setara saham untuk token saham B20 di Base, dalam bentuk suapan yang kontrak anda sudah tahu baca.</i><br>
 <a href="https://sharefeed.sasateguh.com"><b>live demo</b></a> · <a href="https://youtu.be/aJZMUDmgT7I">▶︎ video, 84 s</a> · <a href="content/judge-pack.pdf">Judge pack (PDF, 2 pages)</a> · <a href="#run-it">Run it</a> · <a href="#tests-and-evidence">Tests and evidence</a> · <a href="#limits">Limits</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
@@ -12,7 +12,7 @@ On 20 Nov 2026 the SNDKc multiplier went from 1 to 8 and the Coinbase SNDK feed 
 
 Built for Stocks Maxxing Season on Base, Programmable Stock Markets track.
 
-<p align="center"><img src="evidence/shots/live-webkit-iphone13-en.jpg" width="300" alt="The live Sharefeed site on an iPhone 13 (WebKit), reading SNDKc from Base mainnet: token price, multiplier 8 and the share-equivalent price"> <img src="evidence/shots/webkit-iphone13-en-dark.jpg" width="300" alt="The Sharefeed demo in dark mode on an iPhone 13: token picker, scheduled-change warning and the TWAP chart across the 1 to 8 change"></p>
+<p align="center"><img src="evidence/shots/live-webkit-iphone13-en.jpg" width="300" alt="The live Sharefeed site on an iPhone 13 (WebKit), light mode, reading SNDKc from Base mainnet: token price, multiplier 8 and the share-equivalent price"> <img src="evidence/shots/live-webkit-iphone13-en-dark.jpg" width="300" alt="The same live page in dark mode on an iPhone 13 (WebKit): the SNDKc token price divided by its multiplier 8 gives the share-equivalent price"></p>
 
 ## Judges in 2 minutes
 
@@ -148,11 +148,11 @@ Posts from the owner's X account, copied from the posting log by `scripts/hantar
 
 ## Tests and evidence
 
-Latest gate run on Depot CI (run `rv439vwtdd`, 11 Dec 2026), on the tree of this commit:
+Latest gate run on Depot CI (run `tsbfd5x3kr`, 11 Dec 2026), on the tree of this commit:
 
 | Check | Result |
 |---|---|
-| vitest | 280 tests in 28 files, all passed |
+| vitest | 285 tests in 29 files, all passed |
 | forge | 45 tests in 6 suites, all passed |
 | `contracts/src` line coverage | 100 % (gate minimum 95 %) |
 | Playwright (WebKit iPhone 13, WebKit 320 px, Chromium 1440) | 12 passed |

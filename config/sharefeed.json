@@ -173,6 +173,21 @@
         "jpegQuality": 84,
         "settleMs": 1200,
         "maxKb": 250
+      },
+      "liveShots": {
+        "$comment": "scripts/site/live-shots.mjs: README screenshots of the live site (P10f, ADR 0019). Playwright device, languages, themes, how long to wait for a value read from mainnet just now, wait after fonts, JPEG quality.",
+        "device": "iPhone 13",
+        "langs": [
+          "en",
+          "ms"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ],
+        "liveTimeoutMs": 45000,
+        "settleMs": 1200,
+        "jpegQuality": 80
       }
     }
   }

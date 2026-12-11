@@ -175,3 +175,15 @@
 - Depot run `rv439vwtdd` (bash 3.2.57): vitest 280 in 28 files, forge 45 in 6 suites, `contracts/src` 100 %, Playwright 12.
   Written to `evidence/gate-run.json`, then into README ×2 + HANTAR.md by `scripts/readme-gate-counts.mjs`.
 - `tests/readme-sources.test.ts` +6 tests (red on the previous README: badge 247 ≠ record).
+
+## 2026-12-11 (Fri) ±22:00 MYT — P10f: README shots captured from the live site again (ADR 0019)
+- `scripts/site/live-shots.mjs` via `ujian-pelayar.sh`: 4 WebKit iPhone 13 captures of sharefeed.sasateguh.com
+  (deployed `e06d350-202612091659`), EN/BM × light/dark, each after the frame showed a fresh Base mainnet read.
+- README ×2 heads: live light + live dark (dark was the offline e2e capture). `evidence/shots/live-shots.json` binds
+  each image to its sha256 and the UI source hash; `tests/live-shots.test.ts` +5 (red on the previous README heads;
+  red when `styles.css` changes without a new capture).
+- Depot run `tsbfd5x3kr`: vitest 285 in 29 files, forge 45, `contracts/src` 100 %, Playwright 12 → `evidence/gate-run.json`,
+  README ×2 + HANTAR.md by `scripts/readme-gate-counts.mjs`.
+- P22 proxy still lists two files, kept on purpose: `logo.svg` = unchanged source mark, not a capture (ADR 0019);
+  `evidence/video/sharefeed-demo.mp4` (9 Dec 17:53 UTC) was recorded after the last UI-source commit `8909d9a`
+  (9 Dec 16:57 UTC), so it shows the current page; the trigger is the judge-pack template (ADR 0016), not the site.

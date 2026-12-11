@@ -1,0 +1,34 @@
+{
+  "$comment": "Written by scripts/site/live-shots.mjs; checked by tests/live-shots.test.ts. Do not edit by hand.",
+  "url": "https://sharefeed.sasateguh.com",
+  "device": "iPhone 13",
+  "deployedTag": "e06d350-202612091659",
+  "takenAt": "2026-12-11T13:47:19.080Z",
+  "uiSourceHash": "7d81b7496cd496f89be39792ce70ba4d2b73a222fda6004b44cebe138e5a31dc",
+  "files": {
+    "live-webkit-iphone13-en.jpg": {
+      "lang": "en",
+      "theme": "light",
+      "bytes": 178965,
+      "sha256": "1dfee6041d6d1cc2f050ec3e83fb90222d1d6884983aa4aa4eb9cd5d42304560"
+    },
+    "live-webkit-iphone13-en-dark.jpg": {
+      "lang": "en",
+      "theme": "dark",
+      "bytes": 173456,
+      "sha256": "825ea86487660e5ec99cd60c18238db2719bcc7019e3e4ee7667a981b85581c9"
+    },
+    "live-webkit-iphone13-ms.jpg": {
+      "lang": "ms",
+      "theme": "light",
+      "bytes": 197780,
+      "sha256": "10c8c35577d11fd9765b993b313f3a12c43c75487d9ba7c0fed547c809577be6"
+    },
+    "live-webkit-iphone13-ms-dark.jpg": {
+      "lang": "ms",
+      "theme": "dark",
+      "bytes": 194145,
+      "sha256": "40e57bfca19527af00dcc8737c17d2e5e9265639a5303e95adce87fa48161c00"
+    }
+  }
+}

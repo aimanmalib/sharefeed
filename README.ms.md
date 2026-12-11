@@ -2,7 +2,7 @@
 
 <h1 align="center">Sharefeed</h1>
 
-<p align="center"><img src="https://img.shields.io/badge/rangkaian-Base%20Sepolia-ff2f00" alt="Rangkaian: Base Sepolia"> <img src="https://img.shields.io/badge/ujian-280%20vitest%20%C2%B7%2045%20forge-181818" alt="Ujian: 280 vitest, 45 forge"> <img src="https://img.shields.io/badge/lesen-MIT-181818" alt="Lesen: MIT"></p>
+<p align="center"><img src="https://img.shields.io/badge/rangkaian-Base%20Sepolia-ff2f00" alt="Rangkaian: Base Sepolia"> <img src="https://img.shields.io/badge/ujian-285%20vitest%20%C2%B7%2045%20forge-181818" alt="Ujian: 285 vitest, 45 forge"> <img src="https://img.shields.io/badge/lesen-MIT-181818" alt="Lesen: MIT"></p>
 
 <p align="center"><b>Harga setara saham untuk token saham B20 di Base, dalam bentuk suapan yang kontrak anda sudah tahu baca.</b> · <i>Share-equivalent prices for B20 tokenized stocks on Base.</i><br>
 <a href="https://sharefeed.sasateguh.com/ms/"><b>demo hidup</b></a> · <a href="https://youtu.be/aJZMUDmgT7I">▶︎ video, 84 s</a> · <a href="content/judge-pack.pdf">Pek juri (PDF Inggeris, 2 halaman)</a> · <a href="#cara-jalankan">Cara jalankan</a> · <a href="#ujian-dan-bukti">Ujian dan bukti</a> · <a href="#had">Had</a> · <a href="README.md">English</a><br>
@@ -12,7 +12,7 @@ Pada 20 Nov 2026 multiplier SNDKc bertukar dari 1 ke 8 dan suapan Coinbase SNDK 
 
 Dibina untuk Stocks Maxxing Season di Base, trek Programmable Stock Markets.
 
-<p align="center"><img src="evidence/shots/live-webkit-iphone13-ms.jpg" width="300" alt="Laman Sharefeed hidup dalam Bahasa Melayu pada iPhone 13 (WebKit), membaca SNDKc dari Base mainnet"> <img src="evidence/shots/webkit-iphone13-ms-dark.jpg" width="300" alt="Demo Sharefeed mod gelap dalam Bahasa Melayu pada iPhone 13"></p>
+<p align="center"><img src="evidence/shots/live-webkit-iphone13-ms.jpg" width="300" alt="Laman Sharefeed hidup dalam Bahasa Melayu pada iPhone 13 (WebKit), membaca SNDKc dari Base mainnet"> <img src="evidence/shots/live-webkit-iphone13-ms-dark.jpg" width="300" alt="Laman hidup yang sama dalam mod gelap pada iPhone 13 (WebKit): harga token SNDKc dibahagi multiplier"></p>
 
 ## Untuk juri, 2 minit
 
@@ -99,7 +99,7 @@ Pos dari akaun X pemilik, disalin dari log pengeposan oleh `scripts/hantar/copy-
 
 ## Ujian dan bukti
 
-Larian gerbang terkini di Depot CI (larian `rv439vwtdd`): vitest 280 ujian dalam 28 fail, semua lulus; forge 45 ujian dalam
+Larian gerbang terkini di Depot CI (larian `tsbfd5x3kr`): vitest 285 ujian dalam 29 fail, semua lulus; forge 45 ujian dalam
 6 suite, semua lulus; liputan baris `contracts/src` 100 %; Playwright 12 lulus (WebKit iPhone 13, WebKit 320 px, Chromium 1440).
 Fail video demo juga disimpan dalam repo: [evidence/video/sharefeed-demo.mp4](evidence/video/sharefeed-demo.mp4).
 
