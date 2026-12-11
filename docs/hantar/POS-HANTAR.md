@@ -1,5 +1,5 @@
-Sharefeed: a Chainlink-style feed for B20 stocks on Base. Token price ÷ multiplier = one share's price, a warning before a scheduled change, and a TWAP that stays continuous across a 1 → 8 split.
+20 Nov: the SNDKc multiplier went from 1 to 8. Coinbase's feed read 709.22, not about 95. It prices a token, not a share.
 
-https://sharefeed.sasateguh.com
+Sharefeed gives the share price, warns before a scheduled change and keeps a TWAP across splits.
 
-@buildonbase #StocksMaxxing
+sharefeed.sasateguh.com @buildonbase #StocksMaxxing

@@ -142,3 +142,10 @@
   as two different counts.
 - Depot gate run `3t6hx5jnc6` LULUS: vitest 247 in 25 files, forge 45 in 6 suites, `contracts/src` coverage 100 %,
   Playwright 12. Counts updated in both READMEs and HANTAR.md (226 was stale since P7b).
+
+## 2026-12-11 (Fri) ±21:10 MYT — P9b: form text filled from records (ADR 0015)
+- `scripts/hantar/fill-form.mjs` + `config/submission.json`: repository link only while the repo is PUBLIC (today PRIVATE →
+  GitHub field = https://sharefeed.sasateguh.com, 0 repository links in the filled form); traction and post slots from
+  `evidence/`. Filled copy for the manual lane: `~/portal/uploads/sharefeed-HANTAR-filled.md`.
+- Core metrics: Quest period line; contract split fixed to 6 Sharefeed + 5 mocks (was "4 mock tokens and feeds").
+- `POS-HANTAR.md` = reviewed T4 text. `tests/form-fill.test.ts` 11 tests; sabotage runs red (2 / 2 / 1).

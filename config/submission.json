@@ -1,0 +1,8 @@
+{
+  "$comment": "Links for docs/hantar/HANTAR.md, filled by scripts/hantar/fill-form.mjs. The repo link is used only while the repo is PUBLIC (gh repo view); while it is private every repo link becomes the public docs site, so the form never points a judge at a 404.",
+  "repoSlug": "aimanmalib/sharefeed",
+  "repoUrl": "https://github.com/aimanmalib/sharefeed",
+  "docsUrl": "https://sharefeed.sasateguh.com",
+  "socials": ["https://x.com/aimanmalib_"],
+  "topPostsMax": 3
+}
