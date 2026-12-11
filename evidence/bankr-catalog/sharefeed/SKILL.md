@@ -5,7 +5,7 @@ description: Read-only share-equivalent prices for Coinbase B20 tokenized stocks
 
 # Sharefeed (read-only)
 
-Sharefeed is an independent open-source project with no link to Base, Coinbase, Bankr or any company whose stock is
+Sharefeed is an independent project with no link to Base, Coinbase, Bankr or any company whose stock is
 referenced. It does not trade, hold funds or give investment advice. Coinbase tokenized stocks are
 available only to persons in eligible jurisdictions outside the United States.
 

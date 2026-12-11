@@ -40,13 +40,10 @@ N=$(git diff --cached --name-only | wc -l); git diff --cached --stat | tail -1
 [ "$N" = 4 ] || { echo "expected 4 changed files, got $N"; exit 1; }
 ID=$(gh api "users/$AUTHOR" --jq .id)
 git -c user.name="$AUTHOR" -c user.email="$ID+$AUTHOR@users.noreply.github.com" commit -q -m "$TITLE" ${TRAILER:+-m "$TRAILER"}
-# House outside-PR check. With no trailer by recorded choice, its only allowed finding is the missing D50 trailer line.
-if ! CHK=$(cd "$HOME/gilap" && python3 -m gilap sumbang --periksa "$TMP/skills" --asas "upstream/$BASE" 2>&1); then
-  echo "$CHK"
-  OTHER=$(printf '%s\n' "$CHK" | grep '✗' | grep -v "tiada trailer 'Co-Authored-By: Claude' (D50)" || true)
-  if [ -n "$OTHER" ] || [ -n "$TRAILER" ] || [ "$DECIDED" != true ]; then echo "gilap sumbang blocks this commit"; exit 1; fi
-  echo "accepted: no trailer by recorded choice (ADR 0013)"
-else echo "$CHK"; fi
+# House outside-PR check (gilap sumbang). It must pass as is: for this upstream it forbids an AI-attribution trailer (ADR 0014).
+CHK=$(cd "$HOME/gilap" && python3 -m gilap sumbang --periksa "$TMP/skills" --asas "upstream/$BASE" 2>&1) || {
+  echo "$CHK"; echo "gilap sumbang blocks this commit"; exit 1; }
+echo "$CHK"
 [ "$DRY" = 1 ] && { echo "dry run: commit $(git rev-parse --short HEAD) checked, nothing pushed"; exit 0; }
 
 [ "$DECIDED" = true ] || { echo "trailer choice not recorded (config pr.trailerDecided); not pushing"; exit 1; }

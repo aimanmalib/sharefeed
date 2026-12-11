@@ -15,7 +15,7 @@ Every answer quotes the feed's `updatedAt` time and links the token on Basescan.
 - Read-only: the skill only makes `eth_call` reads on the public Base RPC (at most one request every 400 ms; stop on 429 or 403).
 - No key, no account, no wallet signature. It never builds, signs or sends a transaction, and never asks for a private key.
 - No trading, swaps, orders, lending or links to trading venues. No advice: it never says whether to buy, sell or hold.
-- Sharefeed is an independent open-source project and is not affiliated with or endorsed by Bankr, Coinbase, Base or any
+- Sharefeed is an independent project and is not affiliated with or endorsed by Bankr, Coinbase, Base or any
   company whose stock is referenced.
 
 ## Files

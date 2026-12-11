@@ -27,7 +27,8 @@ Built for Stocks Maxxing Season on Base, Programmable Stock Markets track.
   rule and the feed list. Sharefeed adds the measured answer that the Coinbase feeds price one token, a drop-in
   AggregatorV3 that divides by the live multiplier, a guard for the hours before a scheduled change, and a TWAP that
   stays continuous across a split.
-- **For agents:** a [read-only Bankr skill file](content/bankr/sharefeed/SKILL.md).
+- **For agents:** a [read-only Bankr skill file](content/bankr/sharefeed/SKILL.md), offered to the Bankr skills catalog in
+  [pull request #923](https://github.com/BankrBot/skills/pull/923) (open).
 
 ## The problem
 

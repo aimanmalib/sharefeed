@@ -54,7 +54,8 @@ Programmable Stock Markets
 
 Bankr
 
-Sharefeed ships a read-only Bankr skill file in its repository (`content/bankr/sharefeed/SKILL.md`). Choosing Bankr in this
+Sharefeed ships a read-only Bankr skill file in its repository (`content/bankr/sharefeed/SKILL.md`) and has offered it to the Bankr
+skills catalog in a pull request: https://github.com/BankrBot/skills/pull/923 (open, not yet reviewed). Choosing Bankr in this
 field is a form option, not a claim that Bankr reviewed or supports Sharefeed.
 
 ## Deployment status

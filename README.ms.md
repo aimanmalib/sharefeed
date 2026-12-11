@@ -26,7 +26,8 @@ Dibina untuk Stocks Maxxing Season di Base, trek Programmable Stock Markets.
   perubahan menunggu dan senarai suapan. Sharefeed menambah jawapan terukur bahawa suapan Coinbase menilai satu token,
   AggregatorV3 sedia pasang yang membahagi dengan multiplier semasa, pengawal untuk jam sebelum perubahan berjadual,
   dan TWAP yang selanjar merentas pecahan saham.
-- **Untuk ejen:** [fail skill Bankr baca-sahaja](content/bankr/sharefeed/SKILL.md).
+- **Untuk ejen:** [fail skill Bankr baca-sahaja](content/bankr/sharefeed/SKILL.md), ditawarkan kepada katalog skill Bankr dalam
+  [pull request #923](https://github.com/BankrBot/skills/pull/923) (terbuka).
 
 ## Masalah
 

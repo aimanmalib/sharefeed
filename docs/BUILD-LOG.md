@@ -116,3 +116,10 @@
   `gilap sumbang` reports only the missing D50 line and the script blocks; with `Co-Authored-By: Claude …` it passes.
   Push held until the owner picks the trailer rule. `SKILL.md` "price one TOKEN" → "price one token, not one share"
   (house style check flags all-caps words).
+
+## 2026-12-11 20:45 MYT — Bankr catalog PR opened without trailer (ADR 0014)
+- `config/bankr-catalog.json` trailer decided: none (D366 + gilap D212). `pr.sh` requires `gilap sumbang --periksa` to pass;
+  dry run commit `518574d`: "pengarang, trailer, fail dan semakan bebas lulus — boleh push". Real run opened
+  https://github.com/BankrBot/skills/pull/923 (OPEN, head `add-sharefeed`, author `aimanmalib`, no trailer in the message).
+- vitest `tests/bankr-catalog.test.ts` 11 passed (+2: recorded choice, check before push; both red on the old config/script).
+- "open-source" dropped from the skill file and PR body (repo still private). URL recorded in HANTAR.md and both READMEs.

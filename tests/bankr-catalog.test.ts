@@ -72,4 +72,16 @@ describe("pull request guard", () => {
     expect(guard).toBeGreaterThan(0);
     expect(guard).toBeLessThan(sh.indexOf("git push"));
   });
+  it("records the decided choice: no AI-attribution trailer (ADR 0014)", () => {
+    expect(cfg.pr.trailerDecided).toBe(true);
+    expect(cfg.pr.trailer).toBe("");
+    expect(cfg.pr.$comment).toMatch(/ADR 0014/);
+  });
+  it("needs the house outside-PR check to pass before any push", () => {
+    const sh = read("scripts/bankr/pr.sh");
+    const chk = sh.indexOf("gilap sumbang --periksa");
+    expect(chk).toBeGreaterThan(0);
+    expect(chk).toBeLessThan(sh.indexOf("git push"));
+    expect(sh).not.toMatch(/accepted: no trailer/);
+  });
 });

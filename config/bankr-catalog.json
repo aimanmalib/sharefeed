@@ -27,8 +27,8 @@
     "bodyFile": "evidence/bankr-catalog/PR.md",
     "authorName": "aimanmalib",
     "intentFile": "~/.local/share/sharefeed/bankr-pr.niat",
-    "$comment": "trailer = extra commit-message line (empty = none). Owner decision pending (ADR 0013): the catalog repo asks for no AI-attribution lines; the house outside-PR check (gilap sumbang, D50) requires 'Co-Authored-By: Claude'. pr.sh refuses to push until 'trailerDecided' is true.",
+    "$comment": "trailer = extra commit-message line (empty = none). Decided (ADR 0014): no trailer. The catalog repo asks for no AI-attribution lines, the event package carries no voluntary AI disclosure (house decision D366), and the house outside-PR check (gilap sumbang, D212) now forbids the trailer for bankrbot/skills. pr.sh refuses to push unless 'trailerDecided' is true.",
     "trailer": "",
-    "trailerDecided": false
+    "trailerDecided": true
   }
 }
