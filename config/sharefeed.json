@@ -54,7 +54,13 @@
     "UIMultiplierUpdated": "0x2205df4534432b2f60654a3fdb48737ffdaf3e9edb1a498bd985bc026b15b055"
   },
   "gate": {
-    "contractLineCoverageMinPct": 95
+    "contractLineCoverageMinPct": 95,
+    "bash32": {
+      "$comment": "macOS ships GNU bash 3.2; CI builds this exact source and runs the gate under it (scripts/ci/bash32.sh).",
+      "version": "3.2.57",
+      "url": "https://ftp.gnu.org/gnu/bash/bash-3.2.57.tar.gz",
+      "sha256": "3fa9daf85ebf35068f090ce51283ddeeb3c75eb5bc70b1a4a7cb05868bfe06a4"
+    }
   },
   "feedSelectors": {
     "$comment": "Chainlink AggregatorV3 view selectors used by read-only scripts.",

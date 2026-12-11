@@ -7,6 +7,7 @@ set -euo pipefail
 while IFS= read -r v; do unset "$v"; done < <(env | sed -n 's/^\(GIT_[A-Z_]*\)=.*/\1/p')
 
 cd "$(dirname "$0")/.."
+echo "gerbang-ujian: bash $BASH_VERSION"
 [ -d "$HOME/.foundry/bin" ] && PATH="$HOME/.foundry/bin:$PATH"
 step() { printf '\n== %s\n' "$*"; }
 need_tests() {  # $1 = runner, $2 = count

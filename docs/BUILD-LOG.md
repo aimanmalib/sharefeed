@@ -165,3 +165,8 @@
   linked as a file. `tests/readme-sources.test.ts` +3 tests (header link = last recorded upload; sabotage); the header test
   is red on the previous README (repo-relative mp4).
 - Build-in-public posts recorded for Sharefeed: still 1.
+
+## 2026-12-11 (Fri) ±21:40 MYT — P10d: gate under bash 3.2 (ADR 0017)
+- `.depot/workflows/gerbang.yml` builds GNU bash 3.2.57 from source (pinned sha256 in `config/sharefeed.json`) and runs
+  `scripts/gerbang-ujian.sh` under it; the gate prints the bash version. `tests/gate-bash32.test.ts` +5 tests (red on the
+  previous workflow).

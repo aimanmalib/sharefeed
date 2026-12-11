@@ -35,4 +35,12 @@ jobs:
           else
             echo "Playwright not in . nor in the root package-lock.json — skipping browser install"
           fi
-      - run: bash scripts/gerbang-ujian.sh
+      # macOS ships GNU bash 3.2 and the README tells judges to run `bash scripts/gerbang-ujian.sh`, so the gate runs under
+      # bash 3.2 built from the pinned GNU source (config/sharefeed.json gate.bash32; set -u + empty arrays differ there).
+      - name: Gate under bash 3.2 (macOS shell)
+        run: |
+          sudo apt-get install -y -q bison >/dev/null || { sudo apt-get update -q >/dev/null && sudo apt-get install -y -q bison >/dev/null; }
+          bash -n scripts/gerbang-ujian.sh
+          BASH32=$(bash scripts/ci/bash32.sh "$HOME/bash32" | tail -1)
+          "$BASH32" -n scripts/gerbang-ujian.sh
+          "$BASH32" scripts/gerbang-ujian.sh
