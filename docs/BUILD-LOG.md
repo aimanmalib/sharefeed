@@ -223,3 +223,8 @@
 - `packages/sdk` 0.1.0 builds `dist/` and packs through `publishConfig`; still `"private": true`, nothing on npm.
 - `bash scripts/sdk/pack-check.sh`: tarball 8,663 bytes; clean-folder `npm i` + import → `toSharePrice(759.84, 8e18) = 9498000000`, rc 0.
 - Install line on the site and READMEs comes from `config/sharefeed.json` `web.sdk.installUrl` (`tests/sdk-install.test.ts`).
+
+## 2026-12-12 18:45 MYT — P11e: site deployed with the SDK install line
+- Disk 21 GB free; `deploy/deploy.sh` → tag `767da70-202612121045`, public `/` and `/ms/` 200 (3 × 10 s re-check 200), `meta-awam` LULUS (og:image 86 KB).
+- Live bundle carries `npm i https://github.com/aimanmalib/sharefeed/releases/download/v0.1.0/sharefeed-sdk-0.1.0.tgz`; WebKit iPhone 13 and 320 px, EN + BM: `scrollWidth == clientWidth` (390/390, 320/320).
+- README live screenshots re-captured from the deployed site (`scripts/site/live-shots.mjs`); `tests/live-shots.test.ts` green again (the red gate since `767da70`).
