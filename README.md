@@ -147,6 +147,7 @@ Posts from the owner's X account, copied from the posting log by `scripts/hantar
 - 10 Dec 2026: [public demo live, six Sharefeed contracts verified on Base Sepolia](https://x.com/aimanmalib_/status/2130890681745105206)
 - 11 Dec 2026: [SNDKc reads 8, so one token holds 8 shares; Sharefeed serves the price of one share](https://x.com/aimanmalib_/status/2131366255726837800)
 - 11 Dec 2026, submission post with the demo video (83.6 s): [the Coinbase feed read 709.22 for SNDKc after the change to 8, not about 95](https://x.com/aimanmalib_/status/2131396605228282008)
+- 12 Dec 2026: [a lending market reading the SNDKc feed as a share price would have been off by 8x; Sharefeed divides by the live multiplier and has a `pendingAction()` check](https://x.com/aimanmalib_/status/2131630473684349191)
 
 ## Tests and evidence
 

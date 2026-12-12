@@ -98,6 +98,7 @@ Pos dari akaun X pemilik, disalin dari log pengeposan oleh `scripts/hantar/copy-
 - 10 Dis 2026: [demo awam hidup, enam kontrak Sharefeed disahkan di Base Sepolia](https://x.com/aimanmalib_/status/2130890681745105206)
 - 11 Dis 2026: [SNDKc membaca 8, jadi satu token memegang 8 saham; Sharefeed memberi harga satu saham](https://x.com/aimanmalib_/status/2131366255726837800)
 - 11 Dis 2026, pos hantar bersama video demo (83.6 s): [suapan Coinbase membaca 709.22 bagi SNDKc selepas perubahan ke 8, bukan sekitar 95](https://x.com/aimanmalib_/status/2131396605228282008)
+- 12 Dis 2026: [pasaran pinjaman yang membaca suapan SNDKc sebagai harga saham akan tersasar 8x; Sharefeed membahagi dengan multiplier semasa dan ada semakan `pendingAction()`](https://x.com/aimanmalib_/status/2131630473684349191)
 
 ## Ujian dan bukti
 
