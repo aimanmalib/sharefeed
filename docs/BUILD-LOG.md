@@ -228,3 +228,9 @@
 - Disk 21 GB free; `deploy/deploy.sh` → tag `767da70-202612121045`, public `/` and `/ms/` 200 (3 × 10 s re-check 200), `meta-awam` LULUS (og:image 86 KB).
 - Live bundle carries `npm i https://github.com/aimanmalib/sharefeed/releases/download/v0.1.0/sharefeed-sdk-0.1.0.tgz`; WebKit iPhone 13 and 320 px, EN + BM: `scrollWidth == clientWidth` (390/390, 320/320).
 - README live screenshots re-captured from the deployed site (`scripts/site/live-shots.mjs`); `tests/live-shots.test.ts` green again (the red gate since `767da70`).
+
+## 2026-12-12 19:10 MYT — P9d: narrated video v2 and the new submission post copied in
+- `scripts/hantar/copy-bip-urls.py` re-run: YouTube v2 https://youtu.be/2SVrwqV0M5M (90.1 s, narrated) and submission post 2131698618382119074 (12 Dec 10:32 UTC) from the manual lane's records; the replaced 11 Dec post is kept as `earlierSubmissionPosts` (from the record's `ganti` field), so the README still lists it as history.
+- README ×2: ▶︎ header and "Watch" now play v2 ("90 s, narrated and captioned"); dated list gains the 12 Dec submission post.
+- `docs/hantar/HANTAR.md` re-filled: the repository is now public, so the GitHub field and socials carry https://github.com/aimanmalib/sharefeed; X submission post = the v2 post.
+- `tests/readme-sources.test.ts`: new check that the head quotes the recorded video length and the current submission post is listed; 6 red on the old README, green after.

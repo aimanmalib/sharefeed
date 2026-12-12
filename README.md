@@ -5,7 +5,7 @@
 <p align="center"><img src="https://img.shields.io/badge/network-Base%20Sepolia-ff2f00" alt="Network: Base Sepolia"> <img src="https://img.shields.io/badge/tests-285%20vitest%20%C2%B7%2045%20forge-181818" alt="Tests: 285 vitest, 45 forge"> <img src="https://img.shields.io/badge/licence-MIT-181818" alt="Licence: MIT"></p>
 
 <p align="center"><b>Share-equivalent prices for B20 tokenized stocks on Base, as a feed your contract already knows how to read.</b> · <i>Harga setara saham untuk token saham B20 di Base, dalam bentuk suapan yang kontrak anda sudah tahu baca.</i><br>
-<a href="https://sharefeed.sasateguh.com"><b>live demo</b></a> · <a href="https://youtu.be/aJZMUDmgT7I">▶︎ video, 84 s</a> · <a href="content/judge-pack.pdf">Judge pack (PDF, 2 pages)</a> · <a href="#run-it">Run it</a> · <a href="#tests-and-evidence">Tests and evidence</a> · <a href="#limits">Limits</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
+<a href="https://sharefeed.sasateguh.com"><b>live demo</b></a> · <a href="https://youtu.be/2SVrwqV0M5M">▶︎ video, 90 s</a> · <a href="content/judge-pack.pdf">Judge pack (PDF, 2 pages)</a> · <a href="#run-it">Run it</a> · <a href="#tests-and-evidence">Tests and evidence</a> · <a href="#limits">Limits</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 On 20 Nov 2026 the SNDKc multiplier went from 1 to 8 and the Coinbase SNDK feed moved × 0.933, not × 0.125: the feed prices one token, so one share costs the answer ÷ 8.
@@ -16,7 +16,7 @@ Built for Stocks Maxxing Season on Base, Programmable Stock Markets track.
 
 ## Judges in 2 minutes
 
-- **Watch:** [demo video on YouTube, 84 s, captioned, no sound](https://youtu.be/aJZMUDmgT7I): the live site reading
+- **Watch:** [demo video on YouTube, 90 s, narrated and captioned](https://youtu.be/2SVrwqV0M5M): the live site reading
   Base mainnet, the TWAP across the SNDKc 1 → 8 split, and real `cast call`s on the Base Sepolia contracts.
 - **Try:** [sharefeed.sasateguh.com](https://sharefeed.sasateguh.com): pick a token; every number is read from Base mainnet in
   your browser.
@@ -148,8 +148,9 @@ Posts from the owner's X account, copied from the posting log by `scripts/hantar
 
 - 10 Dec 2026: [public demo live, six Sharefeed contracts verified on Base Sepolia](https://x.com/aimanmalib_/status/2130890681745105206)
 - 11 Dec 2026: [SNDKc reads 8, so one token holds 8 shares; Sharefeed serves the price of one share](https://x.com/aimanmalib_/status/2131366255726837800)
-- 11 Dec 2026, submission post with the demo video (83.6 s): [the Coinbase feed read 709.22 for SNDKc after the change to 8, not about 95](https://x.com/aimanmalib_/status/2131396605228282008)
+- 11 Dec 2026, first submission post with the silent demo video (83.6 s): [the Coinbase feed read 709.22 for SNDKc after the change to 8, not about 95](https://x.com/aimanmalib_/status/2131396605228282008)
 - 12 Dec 2026: [a lending market reading the SNDKc feed as a share price would have been off by 8x; Sharefeed divides by the live multiplier and has a `pendingAction()` check](https://x.com/aimanmalib_/status/2131630473684349191)
+- 12 Dec 2026, submission post with the narrated demo video (90.1 s): [the Coinbase SNDK feed prices one token; since 20 Nov one SNDKc token stands for 8 shares, and Sharefeed returns the price per share](https://x.com/aimanmalib_/status/2131698618382119074)
 
 ## Tests and evidence
 

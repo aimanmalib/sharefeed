@@ -22,6 +22,7 @@ export function unsourcedUrls(text: string, record: typeof bip): string[] {
   const known = new Set<string>([
     ...record.buildInPublic.map((p: { url: string }) => p.url),
     ...(record.submissionPost ? [record.submissionPost.url] : []),
+    ...(record.earlierSubmissionPosts ?? []).map((p: { url: string }) => p.url),
     ...record.youtube.map((y: { url: string }) => y.url),
   ]);
   return [...text.matchAll(SOCIAL)].map((m) => m[0]).filter((u) => !known.has(u));
@@ -75,6 +76,12 @@ describe("README sources", () => {
     it(`${name}: the ▶︎ header link is the recorded YouTube upload`, () => {
       if (bip.youtube.length === 0) return;
       expect(headerVideoHref(text)).toBe(bip.youtube[bip.youtube.length - 1].url);
+    });
+    it(`${name}: the head quotes the length of the recorded video and lists the current submission post`, () => {
+      if (bip.youtube.length === 0) return;
+      const head = text.split("\n").slice(0, 25).join("\n");
+      expect(head).toContain(`▶︎ video, ${Math.round(bip.youtube.at(-1).seconds)} s`);
+      if (bip.submissionPost) expect(text).toContain(bip.submissionPost.url);
     });
     it(`${name}: Traction quotes the recorded outside-caller count and block`, () => {
       const block = Number(traction.block).toLocaleString("en-US");

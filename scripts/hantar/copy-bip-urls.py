@@ -21,6 +21,9 @@ rec = {
     "copiedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     "buildInPublic": [pick(x) for x in bip.get("sharefeed", [])],
     "submissionPost": pick(bip["sharefeedSubmission"]) if bip.get("sharefeedSubmission") else None,
+    # A re-post (e.g. the narrated video v2) names the post it replaces in `ganti`; the older post stays public on X,
+    # so the README may still list it as dated history.
+    "earlierSubmissionPosts": [{"url": bip["sharefeedSubmission"]["ganti"]}] if (bip.get("sharefeedSubmission") or {}).get("ganti") else [],
     "youtube": [dict(pick(x), seconds=x.get("tempoh_s")) for x in yt.get("sharefeed", [])],
 }
 out = ROOT / "evidence/build-in-public.json"

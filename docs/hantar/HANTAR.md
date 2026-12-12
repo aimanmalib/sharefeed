@@ -1,6 +1,6 @@
 # Submission form: Stocks Maxxing Season (Sharefeed)
 
-Filled on 12 Dec 2026 by `scripts/hantar/fill-form.mjs` from `content/hantar/HANTAR.template.md` and the records in `evidence/` (repository visibility at fill time: private). Edit the template, then run the script again.
+Filled on 12 Dec 2026 by `scripts/hantar/fill-form.mjs` from `content/hantar/HANTAR.template.md` and the records in `evidence/` (repository visibility at fill time: public). Edit the template, then run the script again.
 
 One section for each field of the final submission form, in the order the form asks for them (form read on 9 December 2026).
 The form is filled once, in a browser, from the owner's own account, the same identity as X @aimanmalib_. Sharefeed is a
@@ -36,7 +36,7 @@ Sharefeed is a per-share price feed for Coinbase tokenized stocks on Base. The C
 
 ## Project socials
 
-https://x.com/aimanmalib_
+https://x.com/aimanmalib_ · https://github.com/aimanmalib/sharefeed
 
 Filled by `scripts/hantar/fill-form.mjs`: the X profile, plus the repository link only while the repository is public.
 
@@ -112,7 +112,7 @@ Quest period: 5 Nov to 12 Dec 2026. Sharefeed is infrastructure: it has no token
 - Contracts: 11 on Base Sepolia since 9 Dec (6 Sharefeed contracts: 3 ShareFeed and 3 ShareTwap; 5 mocks: 3 B20 tokens and 2 price feeds; all verified on Sourcify).
 - checkpoint() calls on ShareTwap from wallets outside the project: 0 (counted at block 70,698,622 on 12 Dec 2026). Calls from the project's two wallets are project work and are left out; the wallets are listed on the site.
 - Tests: 45 Solidity tests (100 % line coverage of the contracts) and 285 TypeScript tests, run on every change.
-Sources: https://sharefeed.sasateguh.com (honest counter section) · https://base-sepolia.blockscout.com/address/0x0a47947f586af2a6367c1fafbe93c678fa9e81c7
+Sources: https://sharefeed.sasateguh.com (honest counter section) · https://base-sepolia.blockscout.com/address/0x0a47947f586af2a6367c1fafbe93c678fa9e81c7 · https://github.com/aimanmalib/sharefeed
 ```
 
 `0` and `70,698,622` are filled by `scripts/hantar/fill-form.mjs` from
@@ -126,7 +126,7 @@ https://sharefeed.sasateguh.com
 
 ## GitHub repo or technical docs
 
-https://sharefeed.sasateguh.com
+https://github.com/aimanmalib/sharefeed
 
 Filled by `scripts/hantar/fill-form.mjs` at the moment the form is prepared: the repository URL only when
 `gh repo view aimanmalib/sharefeed` reports the repository as public, otherwise the public docs site https://sharefeed.sasateguh.com. A private
@@ -134,7 +134,7 @@ repository link would show a judge a 404.
 
 ## X submission post URL
 
-https://x.com/aimanmalib_/status/2131396605228282008
+https://x.com/aimanmalib_/status/2131698618382119074
 
 The owner's X post with the demo video attached and the @buildonbase tag; text in [POS-HANTAR.md](POS-HANTAR.md).
 Filled from `evidence/build-in-public.json` once the post is recorded; until then the slot stays as it is.

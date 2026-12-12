@@ -5,7 +5,7 @@
 <p align="center"><img src="https://img.shields.io/badge/rangkaian-Base%20Sepolia-ff2f00" alt="Rangkaian: Base Sepolia"> <img src="https://img.shields.io/badge/ujian-285%20vitest%20%C2%B7%2045%20forge-181818" alt="Ujian: 285 vitest, 45 forge"> <img src="https://img.shields.io/badge/lesen-MIT-181818" alt="Lesen: MIT"></p>
 
 <p align="center"><b>Harga setara saham untuk token saham B20 di Base, dalam bentuk suapan yang kontrak anda sudah tahu baca.</b> · <i>Share-equivalent prices for B20 tokenized stocks on Base.</i><br>
-<a href="https://sharefeed.sasateguh.com/ms/"><b>demo hidup</b></a> · <a href="https://youtu.be/aJZMUDmgT7I">▶︎ video, 84 s</a> · <a href="content/judge-pack.pdf">Pek juri (PDF Inggeris, 2 halaman)</a> · <a href="#cara-jalankan">Cara jalankan</a> · <a href="#ujian-dan-bukti">Ujian dan bukti</a> · <a href="#had">Had</a> · <a href="README.md">English</a><br>
+<a href="https://sharefeed.sasateguh.com/ms/"><b>demo hidup</b></a> · <a href="https://youtu.be/2SVrwqV0M5M">▶︎ video, 90 s</a> · <a href="content/judge-pack.pdf">Pek juri (PDF Inggeris, 2 halaman)</a> · <a href="#cara-jalankan">Cara jalankan</a> · <a href="#ujian-dan-bukti">Ujian dan bukti</a> · <a href="#had">Had</a> · <a href="README.md">English</a><br>
 Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 Pada 20 Nov 2026 multiplier SNDKc bertukar dari 1 ke 8 dan suapan Coinbase SNDK bergerak × 0.933, bukan × 0.125: suapan itu menilai satu token, jadi satu saham berharga jawapan ÷ 8.
@@ -16,7 +16,7 @@ Dibina untuk Stocks Maxxing Season di Base, trek Programmable Stock Markets.
 
 ## Untuk juri, 2 minit
 
-- **Tonton:** [video demo di YouTube, 84 s, berkapsyen EN, tanpa bunyi](https://youtu.be/aJZMUDmgT7I): laman hidup
+- **Tonton:** [video demo di YouTube, 90 s, bernarasi dan berkapsyen EN](https://youtu.be/2SVrwqV0M5M): laman hidup
   membaca Base mainnet, TWAP merentas pecahan SNDKc 1 → 8, dan `cast call` sebenar pada kontrak Base Sepolia.
 - **Cuba:** [sharefeed.sasateguh.com/ms/](https://sharefeed.sasateguh.com/ms/): pilih token; setiap nombor dibaca dari Base
   mainnet dalam pelayar anda.
@@ -99,8 +99,9 @@ Pos dari akaun X pemilik, disalin dari log pengeposan oleh `scripts/hantar/copy-
 
 - 10 Dis 2026: [demo awam hidup, enam kontrak Sharefeed disahkan di Base Sepolia](https://x.com/aimanmalib_/status/2130890681745105206)
 - 11 Dis 2026: [SNDKc membaca 8, jadi satu token memegang 8 saham; Sharefeed memberi harga satu saham](https://x.com/aimanmalib_/status/2131366255726837800)
-- 11 Dis 2026, pos hantar bersama video demo (83.6 s): [suapan Coinbase membaca 709.22 bagi SNDKc selepas perubahan ke 8, bukan sekitar 95](https://x.com/aimanmalib_/status/2131396605228282008)
+- 11 Dis 2026, pos hantar pertama bersama video demo tanpa bunyi (83.6 s): [suapan Coinbase membaca 709.22 bagi SNDKc selepas perubahan ke 8, bukan sekitar 95](https://x.com/aimanmalib_/status/2131396605228282008)
 - 12 Dis 2026: [pasaran pinjaman yang membaca suapan SNDKc sebagai harga saham akan tersasar 8x; Sharefeed membahagi dengan multiplier semasa dan ada semakan `pendingAction()`](https://x.com/aimanmalib_/status/2131630473684349191)
+- 12 Dis 2026, pos hantar bersama video demo bernarasi (90.1 s): [suapan Coinbase SNDK memberi harga satu token; sejak 20 Nov satu token SNDKc mewakili 8 saham, dan Sharefeed memberi harga sesaham](https://x.com/aimanmalib_/status/2131698618382119074)
 
 ## Ujian dan bukti
 
