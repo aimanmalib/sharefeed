@@ -1,0 +1,7 @@
+{
+ "_comment": "Narration settings for the v2 demo video (narrated). Same voice and model as the Pegang v4 demo. Read by `vp suara content/video-v2`; audio goes to work/ (git-ignored, never committed).",
+ "video": {
+  "nama": "sharefeed-demo-v2",
+  "suara": { "id": "Ote1SdIQw1HEueVQdGnX", "model": "eleven_v3", "bahasa": "en" }
+ }
+}

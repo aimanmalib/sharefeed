@@ -1,0 +1,25 @@
+{
+  "$comment": "Narrated demo video v2 (ADR 0021). Keeps the pictures of evidence/video/sharefeed-demo.mp4 and adds the voice from content/video-v2 (one line per caption cue). A scene is held on its last frame when its line runs longer than the scene. sourceEndS = where v2 ends in the source (end of the last caption cue; v1 ran 5.7 s of silent end card after it). Change timings, loudness, the re-burned caption or the end-card cover here, not in code.",
+  "source": "evidence/video/sharefeed-demo.mp4",
+  "sourceSrt": "evidence/video/sharefeed-demo.srt",
+  "sourceEndS": 77.927,
+  "narration": "content/video-v2",
+  "leadS": 0.3,
+  "tailS": 0.45,
+  "edgeS": 0.1,
+  "maxDurationS": 120,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "audio": { "targetLufs": -16, "toleranceLu": 1, "truePeakDb": -1.5, "lra": 11, "sampleRate": 48000, "bitrate": "192k" },
+  "captionReburn": [{ "line": "b02", "png": "caption-b02.png" }],
+  "caption": { "fontPx": 36, "maxWidthPx": 1500 },
+  "endCard": {
+    "$comment": "The recorded end card lists the repository link. While the repository is private, a box in the end-card background colour covers that line from the moment the end card appears (source time). Measured on the source frame at 80 s: link text rows 656-699, columns 655-1263; background rgb(10,16,17).",
+    "fromSourceS": 71.72,
+    "cover": { "x": 620, "y": 640, "w": 680, "h": 80, "color": "0x0a1011" },
+    "repoLink": "github.com/aimanmalib/sharefeed"
+  },
+  "output": "sharefeed-demo-v2-bersuara.mp4",
+  "outputSrt": "sharefeed-demo-v2-bersuara.srt"
+}

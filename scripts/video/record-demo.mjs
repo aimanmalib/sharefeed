@@ -6,7 +6,7 @@
 import { chromium } from "@playwright/test";
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { toSrt, toVtt } from "./captions.mjs";
+import { captionCss, toSrt, toVtt } from "./captions.mjs";
 
 const [castFile, outDir] = process.argv.slice(2);
 if (!castFile || !outDir) throw new Error("usage: record-demo.mjs <cast-calls.json> <out-dir>");
@@ -25,11 +25,7 @@ function terminalHtml() {
   return `<div class="hdr">Base Sepolia · chain ${cast.chainId} · block ${Number(cast.block).toLocaleString("en-US")} · read ${esc(cast.readAt)}</div>${rows}`;
 }
 
-const OVERLAY_CSS = `
-#vid-cap{position:fixed;left:50%;bottom:56px;transform:translateX(-50%);z-index:2147483647;max-width:${cfg.caption.maxWidthPx}px;
- background:#181818;color:#fafafa;font:600 ${cfg.caption.fontPx}px/1.3 Figtree,system-ui,sans-serif;padding:18px 30px;border-radius:14px;
- border-left:8px solid #ff2f00;box-shadow:0 10px 40px rgba(0,0,0,.35);text-align:left}
-#vid-cap.top{top:120px;bottom:auto}
+const OVERLAY_CSS = `${captionCss(cfg.caption)}
 #vid-full{position:fixed;inset:0;z-index:2147483646;background:#0b1010;color:#fafafa;display:flex;flex-direction:column;justify-content:flex-start;
  padding:48px 160px 0;font-family:"Geist Mono",ui-monospace,monospace}
 #vid-full .hdr{color:#ff8a6b;font-size:22px;margin-bottom:10px}

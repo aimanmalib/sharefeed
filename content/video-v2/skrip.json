@@ -1,0 +1,55 @@
+{
+ "_comment": "One line per caption cue of evidence/video/sharefeed-demo.mp4, in order. sari = caption text (burned in), baca = what the voice reads. Line 2 adds the two feed rounds around the SNDKc change (ADR 0002, README); its caption is re-burned. Line 10 drops the repository link while the repository is private.",
+ "baris": [
+  {
+   "id": "b01",
+   "sari": "Coinbase B20 tokenized stocks on Base count tokens. A multiplier says how many shares one token is.",
+   "baca": "Coinbase B-twenty tokenized stocks on Base count tokens. A multiplier says how many shares one token is."
+  },
+  {
+   "id": "b02",
+   "sari": "On 20 Nov the SNDKc multiplier went from 1 to 8. The Coinbase feed read 759.84 before and 709.22 after: it prices one token, so one share = price ÷ 8.",
+   "baca": "On November twentieth, the S.N.D.K.c multiplier went from 1 to 8. The Coinbase feed read 759.84 before, and 709.22 after. It prices one token, so one share is the price divided by 8."
+  },
+  {
+   "id": "b03",
+   "sari": "Live from Base mainnet, in your browser: token price, multiplier, share-equivalent price.",
+   "baca": "Live from the Base main network, in your browser. Token price, multiplier, and share-equivalent price."
+  },
+  {
+   "id": "b04",
+   "sari": "NVDAc sits a little above 1 after dividends. Any scheduled change shows here before it applies.",
+   "baca": "N.V.D.A.c sits a little above one after dividends. Any scheduled change shows here, before it applies."
+  },
+  {
+   "id": "b05",
+   "sari": "Across the 1 → 8 split, a naive share TWAP blends old and new shares. Sharefeed averages in today's shares.",
+   "baca": "Across the one to eight split, a naive share T.W.A.P. blends old and new shares. Sharefeed averages, in today's shares."
+  },
+  {
+   "id": "b06",
+   "sari": "ShareFeed on Base Sepolia speaks AggregatorV3: swap the feed address, keep your code.",
+   "baca": "Sharefeed, on Base Sepolia, speaks Aggregator V3. Swap the feed address, keep your code."
+  },
+  {
+   "id": "b07",
+   "sari": "Real calls: ShareFeed answer = mirrored token price ÷ 8. pendingAction() warns before the replay split.",
+   "baca": "These are real calls. The Share Feed answer is the mirrored token price, divided by 8. pending Action warns before the split in the replay."
+  },
+  {
+   "id": "b08",
+   "sari": "Solidity and a TypeScript SDK share one test-vector file. Stale or non-positive prices revert by name.",
+   "baca": "Solidity and a TypeScript S.D.K. share one test vector file. Stale or non-positive prices revert by name."
+  },
+  {
+   "id": "b09",
+   "sari": "No trading, no token, no transfers. Read-only on mainnet; testnet contracts only.",
+   "baca": "No trading, no token, no transfers. Read-only on mainnet, testnet contracts only."
+  },
+  {
+   "id": "b10",
+   "sari": "sharefeed.sasateguh.com",
+   "baca": "sharefeed dot sasa teguh dot com."
+  }
+ ]
+}

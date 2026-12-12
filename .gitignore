@@ -24,3 +24,6 @@ playwright-report/
 deploy/hos.env
 deploy/CURRENT_TAG
 deploy/PREVIOUS_TAG
+
+# Narration audio (owner voice) stays on the host, never in git
+content/video-v2/work/

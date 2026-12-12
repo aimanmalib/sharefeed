@@ -207,3 +207,14 @@
 - The fill note now writes the visibility in lower case («private»/«public») and the template note says «reports the repository
   as public»: `gilap sumbang --gaya` flagged the all-caps words (rc 1 on the previous HANTAR.md too); now rc 0. `legasi semak
   --kandidat docs/hantar/HANTAR.md` rc 0.
+
+## 2026-12-12 17:50 MYT — narrated demo video v2 (ADR 0021)
+- `sharefeed-demo-v2-bersuara.mp4` (owner file drop): v1 pictures + narration, 90.1 s, AAC 48 kHz, -16.0 LUFS, true peak
+  -2.3 dBFS, sha256 81a38015ec41…; rendered on a pool machine through `berat --resepi ffmpeg`. Measurements, transcription
+  and frames: `evidence/video-v2.md`.
+- Ten lines in the Pegang v4 voice; Scribe transcription has all ten in order, 759.84 and 709.22 exact, the change spoken
+  «from one to eight». Line 2 caption re-burned with the two feed rounds.
+- Repository PUBLIC at render time (09:42 UTC), so the end card keeps the repository line.
+- `tests/video-v2.test.ts` (15): script follows the v1 captions except the two named lines, spoken rounds equal the mainnet
+  record, no line cut short, re-burn and end-card cover follow config and visibility. The first render (video 76.9 s vs
+  audio 90.1 s on ffmpeg 7.1) is what the `stop=` frame-count assertion guards.
