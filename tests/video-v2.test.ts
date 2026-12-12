@@ -34,12 +34,13 @@ describe("narration script", () => {
   it("line 2 speaks the feed rounds around the SNDKc change exactly as recorded on mainnet", () => {
     // Every feed answer in the mainnet record (8 decimals) at 2 decimals.
     const answers = [...JSON.stringify(p1).matchAll(/"answer":"(\d+)"/g)].map((m) => (Number(m[1]) / 1e8).toFixed(2));
+    const line2 = lines[1]!;
     for (const n of ["759.84", "709.22"]) {
       expect(answers).toContain(n);
-      expect(lines[1].sari).toContain(n);
-      expect(lines[1].baca).toContain(n);
+      expect(line2.sari).toContain(n);
+      expect(line2.baca).toContain(n);
     }
-    expect(lines[1].baca).toContain("from 1 to 8");
+    expect(line2.baca).toContain("from 1 to 8");
   });
   it("same voice and model as the Pegang v4 demo; no audio committed", () => {
     expect(garis.video.suara).toEqual({ id: "Ote1SdIQw1HEueVQdGnX", model: "eleven_v3", bahasa: "en" });
