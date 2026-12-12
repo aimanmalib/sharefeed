@@ -218,3 +218,8 @@
 - `tests/video-v2.test.ts` (15): script follows the v1 captions except the two named lines, spoken rounds equal the mainnet
   record, no line cut short, re-burn and end-card cover follow config and visibility. The first render (video 76.9 s vs
   audio 90.1 s on ffmpeg 7.1) is what the `stop=` frame-count assertion guards.
+
+## 12 Dec 2026 18:15 MYT — P11d: SDK installable from a release tarball (ADR 0022)
+- `packages/sdk` 0.1.0 builds `dist/` and packs through `publishConfig`; still `"private": true`, nothing on npm.
+- `bash scripts/sdk/pack-check.sh`: tarball 8,663 bytes; clean-folder `npm i` + import → `toSharePrice(759.84, 8e18) = 9498000000`, rc 0.
+- Install line on the site and READMEs comes from `config/sharefeed.json` `web.sdk.installUrl` (`tests/sdk-install.test.ts`).

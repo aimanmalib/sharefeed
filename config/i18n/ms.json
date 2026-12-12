@@ -66,6 +66,7 @@
   "count.error": "Kiraan tidak tersedia sekarang ({reason}).",
   "build.h": "Untuk pembina",
   "build.p": "Halakan mana-mana pengguna AggregatorV3 ke ShareFeed dan ia mendapat harga saham. Atau guna SDK TypeScript untuk membaca nilai yang sama.",
+  "build.pInstall": "Halakan mana-mana pengguna AggregatorV3 ke ShareFeed dan ia mendapat harga saham. Atau pasang SDK TypeScript dari keluaran GitHub (ia tiada di npm) dan baca nilai yang sama.",
   "build.sol": "Solidity",
   "build.ts": "TypeScript",
   "build.repo": "Baca kod sumber",

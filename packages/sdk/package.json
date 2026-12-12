@@ -1,6 +1,6 @@
 {
   "name": "@sharefeed/sdk",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "description": "Share-equivalent prices for B20 tokenized stocks (multiplier-aware). Not published to npm.",
@@ -8,8 +8,23 @@
   "exports": {
     ".": "./src/index.ts"
   },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      }
+    },
+    "types": "./dist/index.d.ts"
+  },
   "scripts": {
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && sed -i -E 's/(from \"\\.\\/[a-z0-9-]+)\\.ts\"/\\1.js\"/' dist/*.d.ts",
+    "prepack": "pnpm run build"
   },
   "dependencies": {
     "viem": "^2.58.10"

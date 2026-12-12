@@ -66,6 +66,7 @@
   "count.error": "Count unavailable right now ({reason}).",
   "build.h": "For builders",
   "build.p": "Point any AggregatorV3 consumer at a ShareFeed and it gets share prices. Or use the TypeScript SDK to read the same values.",
+  "build.pInstall": "Point any AggregatorV3 consumer at a ShareFeed and it gets share prices. Or install the TypeScript SDK from the GitHub release (it is not on npm) and read the same values.",
   "build.sol": "Solidity",
   "build.ts": "TypeScript",
   "build.repo": "Read the source",

@@ -5,6 +5,7 @@ import { cfg, changeTimestamp, deployment, recordedSnapshot, ribbonSamples, toke
 import { dateText, duration, fixed, multiplierText } from "./format.ts";
 import { apply, getLang, initialLang, setLang, setText, t, units } from "./i18n.ts";
 import { viewOf } from "./view.ts";
+import { builderLedeKey, tsSample } from "./builders.ts";
 
 const $ = <T extends HTMLElement = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 const $$ = (sel: string, root: ParentNode = document) => [...root.querySelectorAll<HTMLElement>(sel)];
@@ -257,12 +258,9 @@ function renderCode(): void {
 
 // reverts when a multiplier change is this close
 feed.assertNoActionWithin(1 days);`;
-  $("#code-ts")!.textContent = `import { readToken, pendingAction, toSharePrice }
-  from "@sharefeed/sdk";
-
-const t = await readToken(client, "${tokens.tokens.find((x) => x.symbol === "SNDKc")!.address}");
-const share = toSharePrice(tokenAnswer, t.uiMultiplier);
-const next = pendingAction(t, now);`;
+  const sdk = cfg.web.sdk.installUrl;
+  $("#code-ts")!.textContent = tsSample(sdk, tokens.tokens.find((x) => x.symbol === "SNDKc")!.address);
+  $("#build-p")!.dataset.i = builderLedeKey(sdk);
   $<HTMLAnchorElement>("#repo")!.href = cfg.web.repoUrl;
 }
 

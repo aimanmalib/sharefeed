@@ -1,0 +1,12 @@
+{
+  "$comment": "Build for the release tarball (pnpm pack). Emits dist/*.js + .d.ts; .ts import paths are rewritten to .js. Workspace code keeps importing src/ through package.json exports.",
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": "dist",
+    "rootDir": "src",
+    "declaration": true,
+    "rewriteRelativeImportExtensions": true
+  },
+  "include": ["src/**/*.ts"]
+}
