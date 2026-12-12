@@ -102,9 +102,10 @@ describe("posts come from the posting records", () => {
 
 // P10b: the manual lane reads docs/hantar/HANTAR.md from origin/main, so the committed file is the filled form itself.
 describe("committed form = template filled from today's records", () => {
-  const vis = filled.match(/repository visibility at fill time: (PUBLIC|PRIVATE)\)/)?.[1];
-  it("names the visibility it was filled with", () => {
+  const vis = filled.match(/repository visibility at fill time: (public|private)\)/)?.[1]?.toUpperCase();
+  it("names the visibility it was filled with, in lower case (the public-text style check flags all-caps words)", () => {
     expect(vis).toBeDefined();
+    expect(filled).not.toMatch(/\b(PUBLIC|PRIVATE)\b/);
   });
   it("equals a fresh fill of the template from the records in the repo", () => {
     expect(filled).toBe(fill(vis ?? ""));
@@ -124,5 +125,37 @@ describe("committed form = template filled from today's records", () => {
   it("sabotage: a stale record or an unfilled template is caught", () => {
     expect(fill(vis ?? "", { ...bip, submissionPost: { url: "https://x.com/a/status/1", sentAt: "2026-12-12T00:00:00Z" } })).not.toBe(filled);
     expect(template).not.toBe(filled);
+  });
+});
+
+// P11a: the One liner is the round-7 text (PH10 §6-A), and its SNDKc date and share count are the recorded mainnet change.
+describe("one liner", () => {
+  const p1 = JSON.parse(read("evidence/mainnet-p1.json"));
+  const sndk = p1.tokens.find((t: { symbol: string }) => t.symbol === "SNDKc");
+  const liner = field(template, "One liner") ?? "";
+  it("the committed form carries the template's one liner", () => {
+    expect(field(filled, "One liner")).toBe(liner);
+  });
+  it("is one short plain-language paragraph (≤ 40 words, ≤ 240 characters)", () => {
+    expect(liner).not.toContain("\n");
+    expect(liner.split(/\s+/).length).toBeLessThanOrEqual(40);
+    expect(liner.length).toBeLessThanOrEqual(240);
+  });
+  const recorded = () => {
+    const day = new Date(sndk.change.timestamp * 1000);
+    const date = `${day.getUTCDate()} ${day.toLocaleString("en-US", { month: "short", timeZone: "UTC" })}`;
+    const shares = BigInt(sndk.change.uiMultiplierAfter) / 10n ** 18n;
+    return `since ${date} one SNDKc token stands for ${shares} shares`;
+  };
+  it("its SNDKc date and share count equal the recorded multiplier change", () => {
+    expect(liner).toContain(recorded());
+  });
+  it("sabotage: a hand-edited form, the old one liner or a wrong share count is caught", () => {
+    const edited = filled.replace(`${liner}\n`, `${liner} Extra.\n`);
+    expect(edited).not.toBe(filled);
+    expect(field(edited, "One liner")).not.toBe(liner);
+    const old = "Share-equivalent prices for Coinbase B20 tokenized stocks on Base: token price ÷ multiplier as a Chainlink-style feed.";
+    expect(old).not.toContain(recorded());
+    expect(liner.replace("for 8 shares", "for 1 shares")).not.toContain(recorded());
   });
 });

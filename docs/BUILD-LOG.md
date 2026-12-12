@@ -196,3 +196,14 @@
   while the repo is private); template in `content/hantar/HANTAR.template.md`. README ×2 Traction line and judge-pack PDF
   re-filled from the same record. `tests/form-fill.test.ts` +6 (red on the previous HANTAR.md: 4),
   `tests/readme-sources.test.ts` date check (red with the 11 Dec line).
+
+## 2026-12-12 (Sat) ±17:25 MYT — P11a: plain-language one liner (round-7 review)
+- Form field «One liner» in `content/hantar/HANTAR.template.md` = review text PH10 §6-A verbatim (39 words, 239 characters):
+  what Sharefeed is, the SNDKc 1 token = 8 shares fact, and the Chainlink interface. `docs/hantar/HANTAR.md` re-filled
+  with `node scripts/hantar/fill-form.mjs --visibility PRIVATE` (ADR 0020 step).
+- `tests/form-fill.test.ts` +4: committed form carries the template's one liner; ≤ 40 words / ≤ 240 characters; «since 20 Nov …
+  8 shares» equals the SNDKc change in `evidence/mainnet-p1.json` (timestamp 1795150800, uiMultiplier 8e18); sabotage. Red on
+  the previous template (1 failed).
+- The fill note now writes the visibility in lower case («private»/«public») and the template note says «reports the repository
+  as public»: `gilap sumbang --gaya` flagged the all-caps words (rc 1 on the previous HANTAR.md too); now rc 0. `legasi semak
+  --kandidat docs/hantar/HANTAR.md` rc 0.

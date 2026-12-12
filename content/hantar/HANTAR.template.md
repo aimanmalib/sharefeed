@@ -32,7 +32,7 @@ Sharefeed
 
 ## One liner
 
-Share-equivalent prices for Coinbase B20 tokenized stocks on Base: token price ÷ multiplier as a Chainlink-style feed, a warning before a scheduled multiplier change, and a TWAP that stays continuous across splits.
+Sharefeed is a per-share price feed for Coinbase tokenized stocks on Base. The Coinbase feed prices one token, and since 20 Nov one SNDKc token stands for 8 shares. Contracts read Sharefeed through the Chainlink interface they already use.
 
 ## Project socials
 
@@ -129,7 +129,7 @@ https://sharefeed.sasateguh.com
 {repo_or_docs}
 
 Filled by `scripts/hantar/fill-form.mjs` at the moment the form is prepared: the repository URL only when
-`gh repo view aimanmalib/sharefeed` reports PUBLIC, otherwise the public docs site https://sharefeed.sasateguh.com. A private
+`gh repo view aimanmalib/sharefeed` reports the repository as public, otherwise the public docs site https://sharefeed.sasateguh.com. A private
 repository link would show a judge a 404.
 
 ## X submission post URL

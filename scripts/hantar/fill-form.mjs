@@ -32,7 +32,7 @@ export function countDate(measuredAt) {
 }
 
 export function fillNote(visibility, traction) {
-  const vis = visibility === "PUBLIC" ? "PUBLIC" : "PRIVATE";
+  const vis = visibility === "PUBLIC" ? "public" : "private";
   return (
     `Filled on ${countDate(traction.measuredAt)} by \`scripts/hantar/fill-form.mjs\` from \`${TEMPLATE}\` and the records in ` +
     `\`evidence/\` (repository visibility at fill time: ${vis}). Edit the template, then run the script again.`
