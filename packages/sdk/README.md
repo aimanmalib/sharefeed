@@ -3,10 +3,10 @@
 TypeScript helpers for share-equivalent prices of ERC-8056 tokenized stocks (Coinbase B20 on Base). Same rules and
 rounding as the Sharefeed contracts; shared test vectors (`evidence/vectors.json`) are asserted by both forge and vitest.
 
-Not published to npm (`"private": true`). Install from git once the repository is public:
+Not published to npm (`"private": true`). Install the tarball attached to GitHub release v0.1.0:
 
 ```sh
-pnpm add "github:aimanmalib/sharefeed#path:/packages/sdk"
+npm i https://github.com/aimanmalib/sharefeed/releases/download/v0.1.0/sharefeed-sdk-0.1.0.tgz
 ```
 
 ## What it does

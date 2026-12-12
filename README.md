@@ -23,6 +23,8 @@ Built for Stocks Maxxing Season on Base, Programmable Stock Markets track.
 - **Check on chain:** [ShareFeed SNDKc on Blockscout](https://base-sepolia.blockscout.com/address/0x83d4d839d3cba3d66c86ed38a18aca291e87be3a)
   and the two `cast call` lines under [Live contracts](#live-contracts-base-sepolia-chain-84532).
 - **Run the tests:** `pnpm install && pnpm test && (cd contracts && forge test)`, see [Run it](#run-it).
+- **Use the SDK:** `npm i https://github.com/aimanmalib/sharefeed/releases/download/v0.1.0/sharefeed-sdk-0.1.0.tgz` (GitHub release v0.1.0; not on npm), then
+  `import { toSharePrice, readToken } from "@sharefeed/sdk"`.
 - **What is new here:** `Ravenium22/erc8056-toolkit` and `lopeselio/base-stocks` give the ERC-8056 interface, a pending-change
   rule and the feed list. Sharefeed adds the measured answer that the Coinbase feeds price one token, a drop-in
   AggregatorV3 that divides by the live multiplier, a guard for the hours before a scheduled change, and a TWAP that
@@ -177,7 +179,7 @@ rollback path, are in [docs/decisions/](docs/decisions/), and a dated log of wha
 - Stock feeds update on trading days. Over a weekend the answer ages, and past the staleness limit the feed reverts on
   purpose.
 - Not audited. No trading, lending, swaps or token transfers anywhere in the code.
-- The SDK is not on npm; install it from git.
+- The SDK is not on npm; install it from the GitHub release tarball (see [Judges in 2 minutes](#judges-in-2-minutes)).
 - Unofficial: an independent project with no link to Base, Coinbase, Bankr or any issuer.
 
 ## Credits

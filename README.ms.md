@@ -22,6 +22,8 @@ Dibina untuk Stocks Maxxing Season di Base, trek Programmable Stock Markets.
   mainnet dalam pelayar anda.
 - **Semak di rantaian:** [ShareFeed SNDKc di Blockscout](https://base-sepolia.blockscout.com/address/0x83d4d839d3cba3d66c86ed38a18aca291e87be3a).
 - **Jalankan ujian:** `pnpm install && pnpm test && (cd contracts && forge test)`.
+- **Pasang SDK:** `npm i https://github.com/aimanmalib/sharefeed/releases/download/v0.1.0/sharefeed-sdk-0.1.0.tgz` (keluaran GitHub v0.1.0; tiada di npm), kemudian
+  `import { toSharePrice, readToken } from "@sharefeed/sdk"`.
 - **Apa yang baharu:** `Ravenium22/erc8056-toolkit` dan `lopeselio/base-stocks` memberi antara muka ERC-8056, peraturan
   perubahan menunggu dan senarai suapan. Sharefeed menambah jawapan terukur bahawa suapan Coinbase menilai satu token,
   AggregatorV3 sedia pasang yang membahagi dengan multiplier semasa, pengawal untuk jam sebelum perubahan berjadual,

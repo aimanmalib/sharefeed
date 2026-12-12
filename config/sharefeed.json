@@ -159,7 +159,7 @@
     "repoUrl": "https://github.com/aimanmalib/sharefeed",
     "sdk": {
       "$comment": "SDK tarball (P11d, ADR 0022). installUrl = GitHub release asset made by scripts/sdk/pack-check.sh + gh release (repo public only); empty = site and README keep the earlier text. The site shows `npm i <installUrl>`; tests/sdk-install.test.ts checks README.md, README.ms.md and packages/sdk/README.md quote the same URL.",
-      "installUrl": ""
+      "installUrl": "https://github.com/aimanmalib/sharefeed/releases/download/v0.1.0/sharefeed-sdk-0.1.0.tgz"
     },
     "site": {
       "$comment": "Public address of the demo site (P6, ADR 0009). url = canonical origin used in og:url, og:image, hreflang and the sitemap; msPath = the BM page; ogImage = preview card per language (files in apps/web/public, made by scripts/site/og-capture.mjs, versioned with ?v=<content hash> at build). extraConnect = hosts the page may fetch besides the RPC hosts and blockscoutApi (CSP connect-src).",
