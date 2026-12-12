@@ -81,6 +81,8 @@ describe("README sources", () => {
       const para = text.split("**Traction, 50 %")[1]?.split("\n\n")[0] ?? "";
       expect(para).toContain(block);
       expect(para).toContain(`**${traction.outsideCallers}**`);
+      const day = new Date(traction.measuredAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+      expect(para).toContain(name.endsWith("ms.md") ? day.replace("Dec", "Dis") : day);
     });
   }
 

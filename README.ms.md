@@ -31,7 +31,7 @@ Dibina untuk Stocks Maxxing Season di Base, trek Programmable Stock Markets.
 
 ### Bagaimana entri ini memenuhi tiga kriteria penilaian
 
-**Traction, 50 % (penggunaan sebenar, disahkan di rantaian).** Pada 11 Dis 2026, blok Base Sepolia 70,357,332, **0** dompet
+**Traction, 50 % (penggunaan sebenar, disahkan di rantaian).** Pada 12 Dis 2026, blok Base Sepolia 70,698,622, **0** dompet
 di luar projek telah memanggil `checkpoint()` pada tiga kontrak ShareTwap. Setiap panggilan setakat ini datang dari dompet
 projek sendiri (disenarai dalam `config/sharefeed.json` di bawah `sepoliaDemo.projectWallets`); itu kerja projek dan tidak
 dikira. Tiada siapa dibayar, diberi ganjaran atau diminta memanggil. Sesiapa boleh mengulang kiraan dengan

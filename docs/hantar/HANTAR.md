@@ -1,5 +1,7 @@
 # Submission form: Stocks Maxxing Season (Sharefeed)
 
+Filled on 12 Dec 2026 by `scripts/hantar/fill-form.mjs` from `content/hantar/HANTAR.template.md` and the records in `evidence/` (repository visibility at fill time: PRIVATE). Edit the template, then run the script again.
+
 One section for each field of the final submission form, in the order the form asks for them (form read on 9 December 2026).
 The form is filled once, in a browser, from the owner's own account, the same identity as X @aimanmalib_. Sharefeed is a
 separate entry from Pegang, in a different track.
@@ -34,7 +36,7 @@ Share-equivalent prices for Coinbase B20 tokenized stocks on Base: token price �
 
 ## Project socials
 
-{socials}
+https://x.com/aimanmalib_
 
 Filled by `scripts/hantar/fill-form.mjs`: the X profile, plus the repository link only while the repository is public.
 
@@ -108,12 +110,12 @@ Optional field. Sharefeed has no token.
 ```
 Quest period: 5 Nov to 12 Dec 2026. Sharefeed is infrastructure: it has no token, no trading and no fees, so there is no volume and there are no holders.
 - Contracts: 11 on Base Sepolia since 9 Dec (6 Sharefeed contracts: 3 ShareFeed and 3 ShareTwap; 5 mocks: 3 B20 tokens and 2 price feeds; all verified on Sourcify).
-- checkpoint() calls on ShareTwap from wallets outside the project: {outside_callers} (counted at block {count_block}). Calls from the project's two wallets are project work and are left out; the wallets are listed on the site.
+- checkpoint() calls on ShareTwap from wallets outside the project: 0 (counted at block 70,698,622 on 12 Dec 2026). Calls from the project's two wallets are project work and are left out; the wallets are listed on the site.
 - Tests: 45 Solidity tests (100 % line coverage of the contracts) and 285 TypeScript tests, run on every change.
-Sources: https://sharefeed.sasateguh.com (honest counter section) · https://base-sepolia.blockscout.com/address/0x0a47947f586af2a6367c1fafbe93c678fa9e81c7 · {repo_or_docs}
+Sources: https://sharefeed.sasateguh.com (honest counter section) · https://base-sepolia.blockscout.com/address/0x0a47947f586af2a6367c1fafbe93c678fa9e81c7
 ```
 
-`{outside_callers}` and `{count_block}` are filled by `scripts/hantar/fill-form.mjs` from
+`0` and `70,698,622` are filled by `scripts/hantar/fill-form.mjs` from
 `evidence/traction-base-sepolia.json`, which `scripts/chain/count-outside-callers.py` writes. Run the counter again on the day
 the form is sent; the project's own wallets are never counted. While the repository is private the last source (the repo
 link) is dropped, because the site is already the first source.
@@ -124,7 +126,7 @@ https://sharefeed.sasateguh.com
 
 ## GitHub repo or technical docs
 
-{repo_or_docs}
+https://sharefeed.sasateguh.com
 
 Filled by `scripts/hantar/fill-form.mjs` at the moment the form is prepared: the repository URL only when
 `gh repo view aimanmalib/sharefeed` reports PUBLIC, otherwise the public docs site https://sharefeed.sasateguh.com. A private
@@ -132,14 +134,16 @@ repository link would show a judge a 404.
 
 ## X submission post URL
 
-{submission_post_url}
+https://x.com/aimanmalib_/status/2131396605228282008
 
 The owner's X post with the demo video attached and the @buildonbase tag; text in [POS-HANTAR.md](POS-HANTAR.md).
 Filled from `evidence/build-in-public.json` once the post is recorded; until then the slot stays as it is.
 
 ## Top 3 Build in Public progress posts
 
-{top_posts}
+https://x.com/aimanmalib_/status/2131630473684349191
+https://x.com/aimanmalib_/status/2131366255726837800
+https://x.com/aimanmalib_/status/2130890681745105206
 
 Filled from `evidence/build-in-public.json` (copied from the posting records by `scripts/hantar/copy-bip-urls.py`): the sent
 progress posts, newest first, at most three. The submission post is not one of them. If fewer than three were sent, the ones

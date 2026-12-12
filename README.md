@@ -32,7 +32,7 @@ Built for Stocks Maxxing Season on Base, Programmable Stock Markets track.
 
 ### How this entry meets the three judging criteria
 
-**Traction, 50 % (real usage, verified onchain).** On 11 Dec 2026 at Base Sepolia block 70,357,332, **0** wallets outside
+**Traction, 50 % (real usage, verified onchain).** On 12 Dec 2026 at Base Sepolia block 70,698,622, **0** wallets outside
 the project had called `checkpoint()` on the three ShareTwap contracts. Every call so far came from the project's own
 wallets (listed in `config/sharefeed.json` under `sepoliaDemo.projectWallets`); they are project work and are left out.
 Nobody was paid, rewarded or asked to call. Anyone can repeat the count with

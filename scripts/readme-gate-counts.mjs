@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Writes the counts of evidence/gate-run.json into README.md, README.ms.md (badge, Tests table, Ujian paragraph) and
-// the form text docs/hantar/HANTAR.md («N Solidity tests», «N TypeScript tests»).
+// the form template content/hantar/HANTAR.template.md («N Solidity tests», «N TypeScript tests»).
 // Usage: node scripts/readme-gate-counts.mjs   — then tests/readme-sources.test.ts checks the result.
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -25,7 +25,7 @@ export function applyGate(text, gate) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  for (const f of ["README.md", "README.ms.md", "docs/hantar/HANTAR.md"]) {
+  for (const f of ["README.md", "README.ms.md", "content/hantar/HANTAR.template.md"]) {
     const p = `${root}${f}`;
     writeFileSync(p, applyGate(readFileSync(p, "utf8"), g));
   }

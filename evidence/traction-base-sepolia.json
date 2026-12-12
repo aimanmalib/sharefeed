@@ -1,8 +1,8 @@
 {
   "$comment": "Written by scripts/chain/count-outside-callers.py. Unique successful checkpoint() callers on the three ShareTwap contracts; project wallets (config/sharefeed.json sepoliaDemo.projectWallets) are project work, never usage.",
-  "measuredAt": "2026-12-11T12:48:57Z",
+  "measuredAt": "2026-12-12T07:46:36Z",
   "chainId": 84532,
-  "block": 70357332,
+  "block": 70698622,
   "outsideCallers": 0,
   "outsideCallerAddresses": [],
   "projectCallers": 1,

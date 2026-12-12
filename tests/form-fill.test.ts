@@ -4,10 +4,11 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 // @ts-expect-error plain ESM helper without type declarations
-import { fillForm, linkValues } from "../scripts/hantar/fill-form.mjs";
+import { countDate, fillForm, linkValues, OUTPUT, TEMPLATE } from "../scripts/hantar/fill-form.mjs";
 
 const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
-const template = read("docs/hantar/HANTAR.md");
+const template = read(TEMPLATE);
+const filled = read(OUTPUT);
 const cfg = JSON.parse(read("config/submission.json"));
 const traction = JSON.parse(read("evidence/traction-base-sepolia.json"));
 const bip = JSON.parse(read("evidence/build-in-public.json"));
@@ -44,7 +45,9 @@ describe("form numbers come from records", () => {
   const out = fill("PRIVATE");
   const metrics = field(out, "Core metrics and analytics source");
   it("outside checkpoint() callers and block are the counter's record", () => {
-    expect(metrics).toContain(`outside the project: ${traction.outsideCallers} (counted at block ${traction.block.toLocaleString("en-US")})`);
+    expect(metrics).toContain(
+      `outside the project: ${traction.outsideCallers} (counted at block ${traction.block.toLocaleString("en-US")} on ${countDate(traction.measuredAt)})`,
+    );
   });
   it("the contract count equals the distinct addresses in the deployment record", () => {
     type Group = { b20: string; feed: string; shareFeed: string; twap: string };
@@ -94,5 +97,32 @@ describe("posts come from the posting records", () => {
     expect(readme).toContain("the first round after read 709.22");
     expect(post).toContain("709.22");
     expect(post.length).toBeLessThanOrEqual(280);
+  });
+});
+
+// P10b: the manual lane reads docs/hantar/HANTAR.md from origin/main, so the committed file is the filled form itself.
+describe("committed form = template filled from today's records", () => {
+  const vis = filled.match(/repository visibility at fill time: (PUBLIC|PRIVATE)\)/)?.[1];
+  it("names the visibility it was filled with", () => {
+    expect(vis).toBeDefined();
+  });
+  it("equals a fresh fill of the template from the records in the repo", () => {
+    expect(filled).toBe(fill(vis ?? ""));
+  });
+  it("leaves only the personal slots for the person filling the form", () => {
+    const slots = [...new Set(filled.match(/\{[a-z_]+\}/g) ?? [])].sort();
+    expect(slots).toEqual(["{legal_name}", "{telegram_handle}"]);
+  });
+  it("carries the submission post, the recorded progress posts and the dated count", () => {
+    if (bip.submissionPost) expect(field(filled, "X submission post URL")).toBe(bip.submissionPost.url);
+    for (const p of bip.buildInPublic.slice(-cfg.topPostsMax)) expect(filled).toContain(p.url);
+    expect(filled).toContain(`on ${countDate(traction.measuredAt)})`);
+  });
+  it("count date is the UTC day of the measurement", () => {
+    expect(countDate("2026-12-12T23:59:59Z")).toBe("12 Dec 2026");
+  });
+  it("sabotage: a stale record or an unfilled template is caught", () => {
+    expect(fill(vis ?? "", { ...bip, submissionPost: { url: "https://x.com/a/status/1", sentAt: "2026-12-12T00:00:00Z" } })).not.toBe(filled);
+    expect(template).not.toBe(filled);
   });
 });

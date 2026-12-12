@@ -187,3 +187,12 @@
 - P22 proxy still lists two files, kept on purpose: `logo.svg` = unchanged source mark, not a capture (ADR 0019);
   `evidence/video/sharefeed-demo.mp4` (9 Dec 17:53 UTC) was recorded after the last UI-source commit `8909d9a`
   (9 Dec 16:57 UTC), so it shows the current page; the trigger is the judge-pack template (ADR 0016), not the site.
+
+## 2026-12-12 (Sat) ±15:50 MYT — P10b: the committed form text is the filled form (ADR 0020)
+
+- Counter again: 0 wallets outside the project called `checkpoint()`
+  at Base Sepolia block 70,698,622 (12 Dec 07:46 UTC); project wallets: 1 wallet, 2 txs, left out. `docs/hantar/HANTAR.md`
+  is now the filled form (submission post, three progress posts newest first, dated count, docs site in the GitHub field
+  while the repo is private); template in `content/hantar/HANTAR.template.md`. README ×2 Traction line and judge-pack PDF
+  re-filled from the same record. `tests/form-fill.test.ts` +6 (red on the previous HANTAR.md: 4),
+  `tests/readme-sources.test.ts` date check (red with the 11 Dec line).
