@@ -40,6 +40,8 @@ wallets (listed in `config/sharefeed.json` under `sepoliaDemo.projectWallets`); 
 Nobody was paid, rewarded or asked to call. Anyone can repeat the count with
 `python3 scripts/chain/count-outside-callers.py`; the result is saved in
 [evidence/traction-base-sepolia.json](evidence/traction-base-sepolia.json), and the live site shows the same counter.
+Counted again after the form was submitted, at block 70,867,928 (12 Dec 2026 17:10 UTC): still **0** outside
+callers ([evidence/traction-base-sepolia-after-submit.json](evidence/traction-base-sepolia-after-submit.json)).
 Sharefeed is infrastructure with no token and no fees, so it has no volume and no holders to report.
 
 **Product, 25 % (utility, creativity, execution).** One measured fact drives the product: the Coinbase stock feeds on Base
@@ -151,6 +153,9 @@ Posts from the owner's X account, copied from the posting log by `scripts/hantar
 - 11 Dec 2026, first submission post with the silent demo video (83.6 s): [the Coinbase feed read 709.22 for SNDKc after the change to 8, not about 95](https://x.com/aimanmalib_/status/2131396605228282008)
 - 12 Dec 2026: [a lending market reading the SNDKc feed as a share price would have been off by 8x; Sharefeed divides by the live multiplier and has a `pendingAction()` check](https://x.com/aimanmalib_/status/2131630473684349191)
 - 12 Dec 2026, submission post with the narrated demo video (90.1 s): [the Coinbase SNDK feed prices one token; since 20 Nov one SNDKc token stands for 8 shares, and Sharefeed returns the price per share](https://x.com/aimanmalib_/status/2131698618382119074)
+
+Submitted on 12 Dec 2026 at 17:06 UTC through the official form, track Programmable Stock Markets, deployment Base
+Sepolia Testnet ([evidence/submission.json](evidence/submission.json)).
 
 ## Tests and evidence
 

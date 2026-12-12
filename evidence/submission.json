@@ -1,0 +1,9 @@
+{
+  "$comment": "P8: the submission as recorded by the manual lane (Google Form, one response per track, Rules §5). Copied from the hand-lane log entry 'hantar' (status selesai); the form's edit link and the confirmation screenshot stay outside the repo because they carry the owner's account.",
+  "track": "Programmable Stock Markets",
+  "deployment": "Base Sepolia Testnet",
+  "submittedAt": "2026-12-12T17:06:00Z",
+  "confirmation": "Your final submission has been received.",
+  "submissionPost": "https://x.com/aimanmalib_/status/2131698618382119074",
+  "outsideCountAfterSubmit": "evidence/traction-base-sepolia-after-submit.json"
+}

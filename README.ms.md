@@ -39,6 +39,8 @@ projek sendiri (disenarai dalam `config/sharefeed.json` di bawah `sepoliaDemo.pr
 dikira. Tiada siapa dibayar, diberi ganjaran atau diminta memanggil. Sesiapa boleh mengulang kiraan dengan
 `python3 scripts/chain/count-outside-callers.py`; hasilnya disimpan dalam
 [evidence/traction-base-sepolia.json](evidence/traction-base-sepolia.json), dan laman hidup memaparkan pembilang yang sama.
+Dikira semula selepas borang dihantar, pada blok 70,867,928 (12 Dis 2026 17:10 UTC): masih **0** pemanggil luar
+([evidence/traction-base-sepolia-after-submit.json](evidence/traction-base-sepolia-after-submit.json)).
 Sharefeed ialah infrastruktur tanpa token dan tanpa yuran, jadi tiada volum dan tiada pemegang untuk dilaporkan.
 
 **Product, 25 % (kegunaan, kreativiti, pelaksanaan).** Satu fakta terukur menggerakkan produk ini: suapan saham Coinbase di
@@ -102,6 +104,9 @@ Pos dari akaun X pemilik, disalin dari log pengeposan oleh `scripts/hantar/copy-
 - 11 Dis 2026, pos hantar pertama bersama video demo tanpa bunyi (83.6 s): [suapan Coinbase membaca 709.22 bagi SNDKc selepas perubahan ke 8, bukan sekitar 95](https://x.com/aimanmalib_/status/2131396605228282008)
 - 12 Dis 2026: [pasaran pinjaman yang membaca suapan SNDKc sebagai harga saham akan tersasar 8x; Sharefeed membahagi dengan multiplier semasa dan ada semakan `pendingAction()`](https://x.com/aimanmalib_/status/2131630473684349191)
 - 12 Dis 2026, pos hantar bersama video demo bernarasi (90.1 s): [suapan Coinbase SNDK memberi harga satu token; sejak 20 Nov satu token SNDKc mewakili 8 saham, dan Sharefeed memberi harga sesaham](https://x.com/aimanmalib_/status/2131698618382119074)
+
+Dihantar pada 12 Dis 2026 jam 17:06 UTC melalui borang rasmi, trek Programmable Stock Markets, deployment Base
+Sepolia Testnet ([evidence/submission.json](evidence/submission.json)).
 
 ## Ujian dan bukti
 

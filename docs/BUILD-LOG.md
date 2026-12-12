@@ -234,3 +234,11 @@
 - README ×2: ▶︎ header and "Watch" now play v2 ("90 s, narrated and captioned"); dated list gains the 12 Dec submission post.
 - `docs/hantar/HANTAR.md` re-filled: the repository is now public, so the GitHub field and socials carry https://github.com/aimanmalib/sharefeed; X submission post = the v2 post.
 - `tests/readme-sources.test.ts`: new check that the head quotes the recorded video length and the current submission post is listed; 6 red on the old README, green after.
+
+## 2026-12-13 01:15 MYT — P8: submission recorded, outside callers counted again
+- The manual lane submitted the Sharefeed form response at 12 Dec 17:06 UTC (track Programmable Stock Markets, Base Sepolia
+  Testnet, submission post 2131698618382119074; form answered «Your final submission has been received.»). Recorded in
+  `evidence/submission.json`; the edit link and screenshot stay outside the repo (owner's account).
+- `count-outside-callers.py --out evidence/traction-base-sepolia-after-submit.json` at block 70,867,928: 0 outside callers,
+  project wallet 1 (2 txs). `evidence/traction-base-sepolia.json` is left as the count the submitted form quotes, so
+  `docs/hantar/HANTAR.md` stays the submitted text. README ×2 quote both; `tests/after-submit.test.ts` ties them to the records.
